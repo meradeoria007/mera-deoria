@@ -5,163 +5,393 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="मेरा देवरिया" />
-  <meta property="og:title" content="मेरा देवरिया — अब सब कुछ हुआ आसान!" />
-  <meta property="og:description" content="क्लिक करें और सब कुछ आसानी से पाएँ — नंबर सेव करें या सीधे WhatsApp पर 'Hi' भेजें" />
+  <meta property="og:title" content="नंबर सेव करें: Mera Deoria (+91 91402 91472)" />
+  <meta property="og:description" content="अपने देवरिया का काम का नंबर — डॉक्टर, प्लंबर, मैकेनिक, दुकानें, नौकरी और शादी बायोडाटा एक ही जगह, बिल्कुल मुफ़्त" />
   <meta property="og:url" content="https://meradeoria007.github.io/mera-deoria/chat.html" />
   <meta property="og:image" content="https://meradeoria007.github.io/mera-deoria/og-card.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="मेरा देवरिया — अब सब कुछ हुआ आसान!" />
+  <meta property="og:image:alt" content="Mera Deoria - मेरा देवरिया (+91 91402 91472)" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="logo-512.png" />
   <link rel="apple-touch-icon" href="logo-512.png" />
-  <title>मेरा देवरिया — अब सब कुछ हुआ आसान!</title>
-  <meta name="description" content="क्लिक करें और सब कुछ आसानी से पाएँ — नंबर सेव करें या सीधे WhatsApp पर 'Hi' भेजें" />
-  <meta name="theme-color" content="#075E54" />
+  <title>नंबर सेव करें: Mera Deoria (+91 91402 91472)</title>
+  <meta name="description" content="अपने देवरिया का काम का नंबर — डॉक्टर, प्लंबर, मैकेनिक, दुकानें, नौकरी और शादी बायोडाटा एक ही जगह, बिल्कुल मुफ़्त" />
+  <meta name="theme-color" content="#064E3B" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       min-height: 100dvh;
       font-family: "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 16% 12%, rgba(74, 222, 128, 0.28), transparent 45%),
-        radial-gradient(circle at 86% 88%, rgba(16, 185, 129, 0.26), transparent 48%),
-        linear-gradient(155deg, #043B35 0%, #075E54 52%, #007A66 100%);
+        radial-gradient(circle at 14% 10%, rgba(52, 211, 153, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 88%, rgba(251, 191, 36, 0.16), transparent 46%),
+        radial-gradient(circle at 50% 45%, rgba(6, 95, 70, 0.45), transparent 72%),
+        linear-gradient(155deg, #022C22 0%, #064E3B 50%, #065F46 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      color: #0B141A;
+      padding: 14px;
+      color: #F0FDF4;
     }
-    .card {
+    .glass-card {
       width: 100%;
-      max-width: 400px;
-      border-radius: 32px;
-      padding: 26px 20px 22px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90), rgba(240, 251, 246, 0.82));
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 24px 60px rgba(2, 34, 28, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+      max-width: 404px;
+      border-radius: 30px;
+      padding: 18px 18px 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(4, 47, 46, 0.44) 100%);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1.5px solid rgba(253, 230, 138, 0.34);
+      box-shadow:
+        0 24px 58px rgba(1, 24, 19, 0.56),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+        0 0 28px rgba(16, 185, 129, 0.16);
       text-align: center;
+      position: relative;
+      overflow: hidden;
     }
-    .avatar-ring {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 14px;
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 96px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FEF3C7;
+      background: rgba(2, 44, 34, 0.55);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+    }
+    .logo-ring {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 10px;
       border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, #25D366, #075E54);
-      box-shadow: 0 12px 26px rgba(7, 94, 84, 0.28);
+      padding: 3.5px;
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 52%, #D97706 100%);
+      box-shadow: 0 10px 26px rgba(2, 44, 34, 0.52), 0 0 18px rgba(251, 191, 36, 0.25);
     }
-    .avatar-ring img {
+    .logo-ring img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: contain;
-      background: #ffffff;
+      background: #FFFFFF;
+      padding: 1px;
       display: block;
     }
     h1 {
-      font-size: 21px;
+      font-size: 19.5px;
       font-weight: 800;
-      color: #064E3B;
-      line-height: 1.28;
-      margin-bottom: 6px;
+      color: #FFFFFF;
+      line-height: 1.26;
+      margin-bottom: 5px;
+      text-shadow: 0 2px 10px rgba(2, 44, 34, 0.45);
     }
-    .sub {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #334155;
-      line-height: 1.45;
-      margin-bottom: 20px;
+    .subline {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #D1FAE5;
+      line-height: 1.4;
+      margin-bottom: 13px;
     }
-    .btn-stack {
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .tile {
+      padding: 8px 8px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(167, 243, 208, 0.24);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ECFDF5;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hero-save {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-    .btn {
-      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
       width: 100%;
-      padding: 13px 16px;
-      border-radius: 18px;
+      min-height: 66px;
+      padding: 12px 16px;
+      border-radius: 20px;
       text-decoration: none;
-      font-size: 14px;
+      background: linear-gradient(135deg, #FEF08A 0%, #FBBF24 48%, #F59E0B 100%);
+      color: #042F2E;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 14px 30px rgba(245, 158, 11, 0.34),
+        inset 0 2px 0 rgba(255, 255, 255, 0.72);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .hero-save:active {
+      transform: scale(0.97);
+      filter: brightness(0.96);
+    }
+    .hero-main {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #022C22;
+    }
+    .hero-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #064E3B;
+      margin-top: 2px;
+      letter-spacing: 0.01em;
+    }
+    .helper {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #A7F3D0;
+      margin: 7px 0 12px;
+      line-height: 1.35;
+    }
+    .copy-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px 7px 14px;
+      border-radius: 14px;
+      background: rgba(2, 44, 34, 0.48);
+      border: 1px solid rgba(167, 243, 208, 0.22);
+      margin-bottom: 8px;
+    }
+    .phone-num {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #FEF3C7;
+      letter-spacing: 0.02em;
+    }
+    .btn-copy {
+      border: 0;
+      border-radius: 10px;
+      padding: 6px 11px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 11.5px;
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
-      border: 0;
-      transition: transform 0.12s ease, filter 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
-    .btn:active { transform: scale(0.97); }
+    .btn-copy:active { transform: scale(0.94); background: rgba(255, 255, 255, 0.28); }
+    .sec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .btn-sec {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      padding: 10px 8px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: transform 0.12s ease;
+    }
+    .btn-sec:active { transform: scale(0.96); }
     .btn-wa {
-      background: linear-gradient(135deg, #25D366, #128C7E);
-      color: #ffffff;
-      box-shadow: 0 10px 22px rgba(37, 211, 102, 0.32);
-    }
-    .btn-vcf {
-      background: linear-gradient(135deg, #075E54, #0F766E);
-      color: #ffffff;
-      box-shadow: 0 8px 18px rgba(7, 94, 84, 0.24);
+      background: rgba(37, 211, 102, 0.22);
+      color: #ECFDF5;
+      border-color: rgba(74, 222, 128, 0.42);
     }
     .btn-share {
-      background: linear-gradient(135deg, #F97316, #EA580C);
-      color: #ffffff;
-      box-shadow: 0 8px 18px rgba(249, 115, 22, 0.26);
+      background: rgba(255, 255, 255, 0.13);
+      color: #FEF3C7;
+      border-color: rgba(253, 230, 138, 0.30);
     }
-    .btn-dir {
-      background: rgba(255, 255, 255, 0.85);
-      color: #064E3B;
-      border: 1.5px solid rgba(7, 94, 84, 0.22);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-    }
-    .foot {
-      margin-top: 16px;
-      font-size: 11px;
+    .vcf-share-link {
+      display: none;
+      margin-top: 9px;
+      background: none;
+      border: 0;
+      color: #FDE68A;
+      font-size: 11.5px;
       font-weight: 700;
-      color: #64748B;
+      font-family: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .bottom-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #A7F3D0;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .bottom-link:hover { color: #FFFFFF; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(2, 44, 34, 0.96);
+      color: #FEF3C7;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+      z-index: 50;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="avatar-ring">
-      <img src="logo-512.png" alt="मेरा देवरिया लोगो" />
-    </div>
-    <h1>मेरा देवरिया — अब सब कुछ हुआ आसान!</h1>
-    <p class="sub">क्लिक करें और सब कुछ आसानी से पाएँ</p>
+  <main class="glass-card">
+    <div class="top-pill">मेरा देवरिया • 670+ सेवाएँ • बिल्कुल मुफ़्त</div>
 
-    <div class="btn-stack">
-      <a class="btn btn-wa" href="https://wa.me/919140291472?text=Hi" target="_blank" rel="noopener noreferrer">
+    <div class="logo-ring">
+      <img src="logo-512.png" alt="Mera Deoria - मेरा देवरिया" />
+    </div>
+
+    <h1>देवरिया का एक नंबर, जो कभी भी काम आए</h1>
+    <p class="subline">फ़ोन में सेव करके रख लें — ज़रूरत के वक़्त ढूँढना नहीं पड़ेगा</p>
+
+    <div class="tiles">
+      <div class="tile">🏥 डॉक्टर / मेडिकल</div>
+      <div class="tile">🔧 लाइट, प्लंबर, मैकेनिक</div>
+      <div class="tile">🛍️ सस्ती डील / ख़रीद-बिक्री</div>
+      <div class="tile">💍 नौकरी • शादी बायोडाटा</div>
+    </div>
+
+    <a id="heroSaveBtn" class="hero-save" href="mera-deoria.vcf" download="mera-deoria.vcf">
+      <span class="hero-main">📥 1-क्लिक में नंबर सेव करें</span>
+      <span class="hero-sub">Mera Deoria - मेरा देवरिया • +91 91402 91472</span>
+    </a>
+    <div class="helper">Android: खुलते ही Save दबाएँ • iPhone: Create New Contact दबाएँ</div>
+
+    <div class="copy-bar">
+      <span class="phone-num">📞 +91 91402 91472</span>
+      <button type="button" id="copyNumBtn" class="btn-copy">📋 कॉपी</button>
+    </div>
+
+    <div class="sec-grid">
+      <a class="btn-sec btn-wa" href="https://wa.me/919140291472?text=Hi" target="_blank" rel="noopener noreferrer">
         <span>💬</span><span>WhatsApp पर 'Hi' भेजें</span>
       </a>
-      <a class="btn btn-vcf" href="mera-deoria.vcf" download="mera-deoria.vcf">
-        <span>📇</span><span>नंबर सेव करें (Save Contact)</span>
-      </a>
-      <button type="button" id="shareFriendsBtn" class="btn btn-share">
-        <span>📲</span><span>दोस्तों को आगे भेजें (Share)</span>
+      <button type="button" id="shareGroupBtn" class="btn-sec btn-share">
+        <span>📤</span><span>दोस्तों या ग्रुप में शेयर करें</span>
       </button>
-      <a class="btn btn-dir" href="./">
-        <span>🏡</span><span>ऐप खोलें (Mera Deoria Directory)</span>
-      </a>
     </div>
 
-    <div class="foot">देवरिया की 670+ लोकल सेवाएँ • सीधा संपर्क</div>
+    <button type="button" id="shareVcfFileBtn" class="vcf-share-link">📎 सीधे .vcf कॉन्टैक्ट फ़ाइल भेजें</button>
+
+    <div>
+      <a class="bottom-link" href="./">अभी 670+ सेवाएँ देखें →</a>
+    </div>
   </main>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
-    document.getElementById('shareFriendsBtn').addEventListener('click', function () {
-      const msg = "मेरा देवरिया — अब सब कुछ हुआ आसान!\nयहाँ क्लिक करें और सब कुछ आसानी से पाएँ (नंबर सेव करें या सीधे WhatsApp पर 'Hi' भेजें):\n\nhttps://meradeoria007.github.io/mera-deoria/chat.html";
-      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    const SHARE_TEXT = "अपने देवरिया का बड़ा काम का नंबर है — सेव करके रख लें, कभी भी काम आ सकता है 😊\n\nडॉक्टर/मेडिकल, लाइट-प्लंबर, मैकेनिक, दुकानें, नौकरी या शादी बायोडाटा — सब एक ही जगह, बिल्कुल फ्री\n\n📌 *Mera Deoria - मेरा देवरिया*\n📞 +91 91402 91472\n\n👇 1-क्लिक में सेव करें:\nhttps://meradeoria007.github.io/mera-deoria/chat.html";
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    document.getElementById('heroSaveBtn').addEventListener('click', function () {
+      if (navigator.vibrate) { try { navigator.vibrate(35); } catch (e) {} }
+      showToast('✓ कॉन्टैक्ट फ़ाइल डाउनलोड हो गई! खोलकर Save दबाएँ');
     });
+
+    document.getElementById('copyNumBtn').addEventListener('click', function () {
+      const num = '+91 91402 91472';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(
+          () => showToast('✓ +91 91402 91472 कॉपी हो गया!'),
+          () => fallbackCopy(num)
+        );
+      } else {
+        fallbackCopy(num);
+      }
+    });
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.focus(); ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('✓ +91 91402 91472 कॉपी हो गया!');
+      } catch (e) {
+        showToast('नंबर: +91 91402 91472');
+      }
+    }
+
+    document.getElementById('shareGroupBtn').addEventListener('click', function () {
+      window.open('https://wa.me/?text=' + encodeURIComponent(SHARE_TEXT), '_blank', 'noopener,noreferrer');
+    });
+
+    // Show subtle direct .vcf share link only if browser supports Web Share with files
+    (function initVcfFileShare() {
+      const btn = document.getElementById('shareVcfFileBtn');
+      if (!btn || !navigator.share || !navigator.canShare) return;
+      try {
+        const probe = new File(['BEGIN:VCARD\r\nEND:VCARD\r\n'], 'mera-deoria.vcf', { type: 'text/vcard' });
+        if (!navigator.canShare({ files: [probe] })) return;
+        btn.style.display = 'inline-block';
+        btn.addEventListener('click', async function () {
+          try {
+            const res = await fetch('mera-deoria.vcf');
+            const blob = await res.blob();
+            const file = new File([blob], 'mera-deoria.vcf', { type: 'text/vcard' });
+            await navigator.share({ files: [file], title: 'Mera Deoria - मेरा देवरिया' });
+          } catch (e) {}
+        });
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>

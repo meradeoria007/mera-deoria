@@ -1,8 +1,9 @@
 BEGIN:VCARD
 VERSION:3.0
-FN:मेरा देवरिया (Mera Deoria)
-ORG:मेरा देवरिया
+N;CHARSET=UTF-8:;Mera Deoria (मेरा देवरिया);;;
+FN;CHARSET=UTF-8:Mera Deoria - मेरा देवरिया
+ORG;CHARSET=UTF-8:Mera Deoria
 TEL;TYPE=CELL,VOICE:+919140291472
 URL:https://meradeoria007.github.io/mera-deoria/
-NOTE:मेरा देवरिया — अब सब कुछ हुआ आसान! WhatsApp पर 'Hi' भेजें
+NOTE;CHARSET=UTF-8:अपने देवरिया का काम का नंबर — 670+ लोकल सेवाएँ (डॉक्टर, प्लंबर, मैकेनिक, दुकानें, नौकरी और शादी बायोडाटा) कभी भी ज़रूरत हो तो WhatsApp पर बस 'Hi' भेजें
 END:VCARD
