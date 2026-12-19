@@ -361,17 +361,15 @@
       border-color: rgba(255,255,255,.12);
       box-shadow: 0 10px 28px rgba(0,0,0,.4), inset 0 1.5px 0 rgba(255,255,255,.1);
     }
-    .dk { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; min-width: 0; width: 100%; font-size: 11px; font-weight: 800; color: #0B141A; background: none; border: 0; transition: transform .12s; padding: 0; }
+    .dk { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; width: 100%; height: 62px; font-size: 11px; font-weight: 800; color: #0B141A; background: none; border: 0; transition: transform .12s; padding: 2px 0; }
     .dark .dk { color: #E2F5EC; }
     .dk:active { transform: scale(.94); }
-    .dk-s, .dk-b { position: relative; display: grid; place-items: center; border-radius: 50%; box-shadow: 0 5px 12px rgba(11,20,26,.16), inset 0 2px 2px rgba(255,255,255,.7), inset 0 -3px 5px rgba(0,0,0,.12); }
-    .dk-s { width: 38px; height: 38px; font-size: 18px; background: linear-gradient(180deg, #fff, #E8EEF0); }
-    .dark .dk-s { background: linear-gradient(180deg, #34495A, #1F2C34); }
-    .dk-amber { background: linear-gradient(180deg, #FDE68A, #F59E0B) !important; }
-    .dk-b { width: 54px; height: 54px; font-size: 24px; color: #fff; margin-top: -16px; }
-    .dk-green { background: radial-gradient(circle at 30% 24%, #6BF5A6, #25D366 46%, #0A8F5A); }
+    .dk-orb { position: relative; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; color: #fff; font-size: 20px; box-shadow: 0 5px 12px rgba(11,20,26,.18), inset 0 2px 2px rgba(255,255,255,.65), inset 0 -3px 5px rgba(0,0,0,.14); }
+    .dk-orb::after { content: ""; position: absolute; top: 3px; left: 18%; width: 64%; height: 36%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,0)); pointer-events: none; }
+    .dk-blue { background: radial-gradient(circle at 30% 24%, #60A5FA, #2563EB 52%, #1D4ED8); }
     .dk-teal { background: radial-gradient(circle at 30% 24%, #2FA394, #075E54 55%, #04403A); }
-    .dk-s::after, .dk-b::after { content: ""; position: absolute; top: 4px; left: 18%; width: 64%; height: 36%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,0)); pointer-events: none; }
+    .dk-orange { background: radial-gradient(circle at 30% 24%, #FDBA74, #F97316 52%, #C2410C); }
+    .dk-green { background: radial-gradient(circle at 30% 24%, #6BF5A6, #25D366 46%, #0A8F5A); }
 
     /* Symmetrical Main Glass Card & Floating Bottom Dock */
     .main-menu-row { padding-left: 0 !important; padding-right: 0 !important; justify-content: center !important; }
@@ -384,7 +382,7 @@
       width: auto;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      align-items: end;
+      align-items: center;
       box-sizing: border-box;
       z-index: 25;
     }
@@ -518,12 +516,7 @@
     </main>
 
     <!-- 4. FLOATING WHATSAPP × LIQUID GLASS INPUT BAR + BOTTOM DOCK -->
-    <div class="pointer-events-none absolute bottom-0 inset-x-0 z-20 px-2.5 pb-[82px] pt-5 bg-gradient-to-t from-[#EFEAE2] via-[#EFEAE2]/85 to-transparent dark:from-[#0B141A] dark:via-[#0B141A]/85">
-      <!-- Quick Suggestion Chips -->
-      <div id="quickChipBar" class="pointer-events-auto mb-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <!-- Quick chips render here -->
-      </div>
-
+    <div class="pointer-events-none absolute bottom-0 inset-x-0 z-20 px-2.5 pb-[84px] pt-3 bg-gradient-to-t from-[#EFEAE2] via-[#EFEAE2]/85 to-transparent dark:from-[#0B141A] dark:via-[#0B141A]/85">
       <!-- Authentic WhatsApp Capsule + Round Green Send Button -->
       <form id="chatForm" onsubmit="handleUserSubmit(event)" class="pointer-events-auto flex items-center gap-2">
         <div class="flex-1 wa-input-capsule rounded-full px-3.5 py-2 flex items-center gap-2">
@@ -544,17 +537,39 @@
       </form>
     </div>
 
-    <!-- Floating Liquid Glass Bottom Dock (Symmetrical 4-Column Grid) -->
-    <nav id="dock" class="dock-glass pointer-events-auto rounded-[26px] px-2 pb-1.5 pt-1.5">
-      <button type="button" onclick="openCategoryDrawer()" class="dk"><span class="dk-s">☰</span>कैटेगरी</button>
-      <button type="button" onclick="restartChat()" class="dk"><span class="dk-b dk-green">🏠</span>होम</button>
-      <button type="button" onclick="shareMeraCity()" class="dk"><span class="dk-s dk-amber">📤</span>शेयर</button>
+    <!-- Floating Liquid Glass Bottom Dock (Equal 4-Column Symmetrical Grid) -->
+    <nav id="dock" class="dock-glass pointer-events-auto rounded-[26px] px-2 py-1.5">
+      <button type="button" onclick="openCategoryDrawer()" class="dk">
+        <span class="dk-orb dk-blue">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </span>कैटेगरी
+      </button>
+      <button type="button" onclick="restartChat()" class="dk">
+        <span class="dk-orb dk-teal">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+            <path d="M12 3.2L3 10.5v9.8a1 1 0 001 1h5.8v-6.2h4.4v6.2H20a1 1 0 001-1v-9.8L12 3.2z"/>
+          </svg>
+        </span>होम
+      </button>
+      <button type="button" onclick="shareMeraCity()" class="dk">
+        <span class="dk-orb dk-orange">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2h8a2 2 0 012 2v6.5a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 016 10.5V4a2 2 0 012-2z" fill="rgba(255,255,255,0.22)"/>
+            <rect x="8.5" y="4.5" width="7" height="4.5" rx="0.8" fill="#fff" stroke="none"/>
+            <path d="M6.5 12h11l1 8a2 2 0 01-2 2h-9a2 2 0 01-2-2l1-8z" fill="rgba(255,255,255,0.16)"/>
+            <circle cx="9.5" cy="15.2" r="0.9" fill="#fff" stroke="none"/><circle cx="12" cy="15.2" r="0.9" fill="#fff" stroke="none"/><circle cx="14.5" cy="15.2" r="0.9" fill="#fff" stroke="none"/>
+            <circle cx="9.5" cy="18.2" r="0.9" fill="#fff" stroke="none"/><circle cx="12" cy="18.2" r="0.9" fill="#fff" stroke="none"/><circle cx="14.5" cy="18.2" r="0.9" fill="#fff" stroke="none"/>
+          </svg>
+        </span>शेयर
+      </button>
       <button type="button" onclick="openGrow()" class="dk">
-        <span class="dk-b dk-teal">
-          <svg class="sap" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M16 29V14" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-            <path class="lf" d="M16 18c-6.5 0-9.5-3-9.5-8.5 6.5 0 9.5 3 9.5 8.5z" fill="#7CF0A8"/>
-            <path class="lf l2" d="M16 13c0-5.5 3-8.5 9.5-8.5 0 5.5-3 8.5-9.5 8.5z" fill="#C8FADB"/>
+        <span class="dk-orb dk-green">
+          <svg class="sap" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 29V14" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            <path class="lf" d="M16 18c-6.5 0-9.5-3-9.5-8.5 6.5 0 9.5 3 9.5 8.5z" fill="#E8FFF0"/>
+            <path class="lf l2" d="M16 13c0-5.5 3-8.5 9.5-8.5 0 5.5-3 8.5-9.5 8.5z" fill="#FFFFFF"/>
           </svg>
         </span>साथ बढ़ें
       </button>
@@ -8138,16 +8153,8 @@
       if (pill) pill.textContent = savedArea ? areaLabel : 'क्षेत्र';
     }
 
-    function renderQuickChips(chips) {
-      quickChipBar.innerHTML = '';
-      chips.forEach(c => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'shrink-0 px-3 py-1.5 rounded-full bg-white/85 dark:bg-slate-800/85 backdrop-blur-md border border-wa-teal/15 dark:border-white/10 text-[11.5px] font-bold text-slate-800 dark:text-slate-100 shadow-xs active:scale-95 transition';
-        btn.textContent = c.label;
-        btn.onclick = c.onClick;
-        quickChipBar.appendChild(btn);
-      });
+    function renderQuickChips() {
+      // Extra button strip above search intentionally removed
     }
 
     function renderStoriesBar() {
@@ -8198,14 +8205,12 @@
             <div class="text-xs font-semibold text-emerald-100 mt-0.5">${escapeHTML(numDisplay)}</div>
           </div>
         </div>
-        <div class="grid grid-cols-3 gap-1.5">
+        <div class="grid grid-cols-2 gap-1.5">
           <button type="button" id="btnCopyMeraNum" class="py-1.5 rounded-xl bg-white text-wa-teal font-bold text-[11px] active:scale-95">📋 नंबर</button>
           <button type="button" id="btnDlLogo" class="py-1.5 rounded-xl bg-white/20 border border-white/30 text-white font-bold text-[11px] active:scale-95">⬇️ लोगो</button>
-          <button type="button" id="btnShareMeraCard" class="py-1.5 rounded-xl bg-white/20 border border-white/30 text-white font-bold text-[11px] active:scale-95">📤 शेयर</button>
         </div>`;
       card.querySelector('#btnCopyMeraNum').onclick = () => copyToClipboard(numDisplay, `${numDisplay} कॉपी हो गया ✓`);
       card.querySelector('#btnDlLogo').onclick = () => downloadMascotPNG();
-      card.querySelector('#btnShareMeraCard').onclick = () => shareMeraCity();
       addBotBubble(`<b>कॉन्टैक्ट व ट्रेडमार्क कार्ड</b>`, card);
     }
 
@@ -8213,6 +8218,8 @@
     // 6. HOME SCREEN — TIERED LIQUID GLASS MENU + CLASSIFIEDS (वर-वधू) + GROW
     // =========================================================================
     function startConversation(autoCat = null, autoArea = null) {
+      const gpEl = document.getElementById('gp'); if (gpEl) gpEl.remove();
+      const cdEl = document.getElementById('catDrawer'); if (cdEl) cdEl.remove();
       chatThread.innerHTML = '';
       addDateChip();
       flow = { category: null, area: savedArea || null, subFilterLabel: null, subFilterKw: null };
@@ -8233,12 +8240,6 @@
 
       botReplyWithTyping(() => {
         addBotBubble(`<b>नमस्ते ${escapeHTML(cityConfig.cityName)}! 🙏</b> क्या चाहिए?`, buildMainMenu());
-        const chips = [
-          { label: '💑 वर-वधू रिश्ते', onClick: () => openClassifieds('varvadhu') },
-          { label: '🌱 मुफ़्त जोड़ें', onClick: () => openGrow() },
-          { label: '📤 शेयर करें', onClick: () => shareMeraCity() }
-        ];
-        renderQuickChips(chips);
         setTimeout(maybeAskRating, 650);
       }, 170);
     }
@@ -8278,13 +8279,19 @@
       });
       wrap.appendChild(big);
 
-      // Tier 3: Classifieds (Featuring Var-Vadhu, Rent, Jobs, Sale)
+      // Tier 3: Classifieds (Yellowish icon background, white tag graphic, yellow key ring)
       wrap.appendChild(mk(
         'glass-tile w-full text-left px-3 py-2.5 rounded-3xl flex items-center gap-3 active:scale-[0.97] transition',
-        `<div class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center text-xl shrink-0">🏷️</div>
+        `<div class="w-11 h-11 rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-amber-500 flex items-center justify-center shrink-0 shadow-sm border border-yellow-200/70">
+           <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+             <path d="M13.6 4.5H7.2A2.7 2.7 0 004.5 7.2v6.4c0 .72.28 1.4.79 1.9l7.9 7.9a2.7 2.7 0 003.82 0l6.4-6.4a2.7 2.7 0 000-3.82l-7.9-7.9a2.7 2.7 0 00-1.91-.78z" fill="#FFFFFF"/>
+             <circle cx="9.6" cy="9.6" r="2.3" fill="#FACC15" stroke="#D97706" stroke-width="1.3"/>
+             <circle cx="6.2" cy="6.2" r="2.2" fill="none" stroke="#FACC15" stroke-width="1.8"/>
+           </svg>
+         </div>
          <div class="min-w-0">
            <div class="font-extrabold text-[15px] text-amber-900 dark:text-amber-300">क्लासीफाइड</div>
-           <div class="text-[11px] text-slate-600 dark:text-slate-300">💑 वर-वधू • किराये • नौकरी • बिक्री</div>
+           <div class="text-[11px] text-slate-600 dark:text-slate-300">💑 वर-वधू • खरीदें • बेचें • किराया • नौकरी</div>
          </div>`,
         () => openClassifieds()
       ));
@@ -8304,14 +8311,12 @@
       });
       wrap.appendChild(small);
 
-      // Tier 5: Quick Add & Share Row
+      // Tier 5: Single Quick Add Row (Share lives ONLY in bottom dock)
       const bottomRow = document.createElement('div');
-      bottomRow.className = 'grid grid-cols-2 gap-1.5 pt-0.5 w-full box-border';
+      bottomRow.className = 'pt-0.5 w-full box-border';
       bottomRow.innerHTML = `
-        <button type="button" id="btnAddShopMini" class="glass-tile py-1.5 px-2 rounded-xl font-bold text-[11px] text-wa-teal dark:text-wa-green active:scale-95">🌱 सेवा / बायोडाटा जोड़ें</button>
-        <button type="button" id="btnShareMini" class="glass-tile py-1.5 px-2 rounded-xl font-bold text-[11px] text-slate-700 dark:text-slate-200 active:scale-95">📤 शेयर करें</button>`;
+        <button type="button" id="btnAddShopMini" class="w-full glass-tile py-2 px-3 rounded-xl font-bold text-[11.5px] text-wa-teal dark:text-wa-green active:scale-95">🌱 सेवा / बायोडाटा जोड़ें</button>`;
       bottomRow.querySelector('#btnAddShopMini').onclick = () => openGrow();
-      bottomRow.querySelector('#btnShareMini').onclick = () => shareMeraCity();
       wrap.appendChild(bottomRow);
 
       return wrap;
@@ -8364,17 +8369,28 @@
     ];
 
     const CLASSIFIEDS = [
+      { id: 'c6', type: 'buy_ad', title: 'सेकंड-हैंड स्कूटी खरीदनी है (UP52)', body: 'अच्छी कंडीशन में Activa या Jupiter चाहिए • बजट ₹40,000–₹55,000।', area: 'राघव नगर', demo: true },
+      { id: 'c5', type: 'sale', title: 'सेकंड-हैंड बाइक बिक्री (UP52)', body: 'अच्छी कंडीशन, पहले मालिक, पेपर पूरे।', area: 'रामनाथ नगर / सीसी रोड', demo: true },
       { id: 'c3', type: 'rent', title: '2 BHK फ़्लैट किराये पर', body: 'फ़ैमिली के लिए, पार्किंग व 24 घंटे पानी के साथ।', area: 'न्यू कॉलोनी / साकेत नगर', demo: true },
-      { id: 'c4', type: 'job', title: 'दुकान पर सेल्समैन चाहिए', body: 'अनुभवी को प्राथमिकता, सैलरी बातचीत से।', area: 'स्टेशन रोड', demo: true },
-      { id: 'c5', type: 'sale', title: 'सेकंड-हैंड बाइक बिक्री (UP52)', body: 'अच्छी कंडीशन, पहले मालिक, पेपर पूरे।', area: 'रामनाथ नगर / सीसी रोड', demo: true }
+      { id: 'c4', type: 'job', title: 'दुकान पर सेल्समैन चाहिए', body: 'अनुभवी को प्राथमिकता, सैलरी बातचीत से।', area: 'स्टेशन रोड', demo: true }
     ];
 
     const CLS_TYPES = {
       varvadhu: { label: '💑 वर-वधू', cls: 'bg-pink-100 text-pink-800 dark:bg-pink-900/50 dark:text-pink-200' },
-      rent:     { label: '🏠 किराये', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200' },
-      job:      { label: '💼 नौकरी', cls: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200' },
-      sale:     { label: '🛒 बिक्री', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200' }
+      buy_ad:   { label: '🛍️ खरीदें', cls: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200' },
+      sale:     { label: '🏷️ बेचें', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200' },
+      rent:     { label: '🏠 किराया/प्रॉपर्टी', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200' },
+      job:      { label: '💼 नौकरी/स्टाफ़', cls: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200' }
     };
+
+    const CLS_GRID_TABS = [
+      { key: 'all',      icon: '✨', label: 'सभी',           cta: '+ अपना नया विज्ञापन / बायोडाटा जोड़ें', ctaCls: 'from-[#075E54] to-[#059669]', action: () => openGrow() },
+      { key: 'varvadhu', icon: '💑', label: 'वर-वधू',        cta: '+ अपना शादी बायोडाटा जोड़ें',          ctaCls: 'from-pink-600 to-rose-600',   action: () => openGrow('varvadhu') },
+      { key: 'buy_ad',   icon: '🛍️', label: 'खरीदें',         cta: '+ खरीदने की ज़रूरत डालें',             ctaCls: 'from-sky-600 to-blue-700',    action: () => openGrow('buysell', 'buy_ad') },
+      { key: 'sale',     icon: '🏷️', label: 'बेचें',          cta: '+ बेचने के लिए विज्ञापन डालें',        ctaCls: 'from-amber-600 to-orange-600',action: () => openGrow('buysell', 'sale') },
+      { key: 'rent',     icon: '🏠', label: 'किराया/प्रॉपर्टी', cta: '+ किराया / प्रॉपर्टी विज्ञापन डालें',  ctaCls: 'from-emerald-600 to-teal-700',action: () => openGrow('rent') },
+      { key: 'job',      icon: '💼', label: 'नौकरी/स्टाफ़',    cta: '+ नौकरी / स्टाफ़ विज्ञापन डालें',      ctaCls: 'from-indigo-600 to-violet-700',action: () => openGrow('needstaff') }
+    ];
 
     function buildVarVadhuWaText(p) {
       const summary = `${p.gender} • ${p.age} वर्ष${p.height ? ', ' + p.height : ''} • ${p.caste} • ${p.eduDetail || p.education} • ${p.jobDetail || p.occupation}`;
@@ -8382,25 +8398,40 @@
     }
 
     function openClassifieds(filter = 'all') {
+      const gpEl = document.getElementById('gp'); if (gpEl) gpEl.remove();
+      const cdEl = document.getElementById('catDrawer'); if (cdEl) cdEl.remove();
       addUserBubble(filter === 'varvadhu' ? '💑 वर-वधू (रिश्ते)' : '🏷️ क्लासीफाइड');
       botReplyWithTyping(() => {
         const box = document.createElement('div');
-        box.className = 'mt-2 space-y-2 w-[284px] sm:w-[316px]';
+        box.dataset.mainMenu = '1';
+        box.className = 'mt-2 space-y-2.5 w-full box-border';
 
-        // Top action button adapts to current tab
-        const postBtn = document.createElement('button');
-        postBtn.type = 'button';
-        postBtn.className = 'w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold text-xs text-center shadow-sm active:scale-95 transition';
-        box.appendChild(postBtn);
+        // Prominent full-width dark green CTA directly opening Grow (साथ बढ़ें)
+        const topGrowBtn = document.createElement('button');
+        topGrowBtn.type = 'button';
+        topGrowBtn.className = 'w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#064E3B] via-[#075E54] to-[#047857] text-white font-extrabold text-[13px] text-center shadow-md border border-emerald-300/30 active:scale-[0.98] transition';
+        topGrowBtn.textContent = '+ अपना विज्ञापन / बायोडाटा पोस्ट करें';
+        topGrowBtn.onclick = () => openGrow();
+        box.appendChild(topGrowBtn);
 
-        const bar = document.createElement('div');
-        bar.className = 'flex items-center gap-1.5 overflow-x-auto no-scrollbar';
+        // 6 large buttons in a 3x2 grid (soft light-tinted idle, dark green active)
+        const gridBar = document.createElement('div');
+        gridBar.className = 'grid grid-cols-3 gap-2 w-full box-border';
+        box.appendChild(gridBar);
+
+        // Prominent contextual "Post your ad" CTA — ALWAYS FIRST directly underneath the 6 buttons
+        const contextPostBtn = document.createElement('button');
+        contextPostBtn.type = 'button';
+        box.appendChild(contextPostBtn);
+
         const vvFilterWrap = document.createElement('div');
         vvFilterWrap.className = 'hidden glass-tile rounded-2xl p-2.5 space-y-2';
+        box.appendChild(vvFilterWrap);
+
         const list = document.createElement('div');
         list.className = 'space-y-2';
+        box.appendChild(list);
 
-        // State for Var-Vadhu Jeevansathi-style search filters
         const vvFilter = { gender: 'all', caste: 'all', education: 'all', occupation: 'all', age: 'all' };
 
         const renderVvFilters = (onChange) => {
@@ -8459,30 +8490,36 @@
         };
 
         const draw = f => {
-          if (f === 'varvadhu') {
-            postBtn.className = 'w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white font-extrabold text-xs text-center shadow-sm active:scale-95 transition';
-            postBtn.textContent = '💑 मुफ़्त वर-वधू बायोडाटा पोस्ट करें (जीवनसाथी स्टाइल)';
-            postBtn.onclick = () => openGrow('varvadhu');
+          const activeTab = CLS_GRID_TABS.find(t => t.key === f) || CLS_GRID_TABS[0];
+
+          gridBar.innerHTML = '';
+          CLS_GRID_TABS.forEach(tab => {
+            const isAct = tab.key === activeTab.key;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = isAct
+              ? 'py-2.5 px-1.5 rounded-2xl bg-[#075E54] text-white border border-[#075E54] shadow-md flex flex-col items-center justify-center gap-0.5 active:scale-95 transition min-w-0'
+              : 'py-2.5 px-1.5 rounded-2xl bg-emerald-50/95 dark:bg-slate-800/85 text-slate-800 dark:text-slate-100 border border-emerald-200/80 dark:border-slate-700 flex flex-col items-center justify-center gap-0.5 active:scale-95 transition min-w-0';
+            b.innerHTML = `<span class="text-lg leading-none">${tab.icon}</span><span class="text-[11px] font-extrabold leading-tight text-center truncate w-full">${tab.label}</span>`;
+            b.onclick = () => draw(tab.key);
+            gridBar.appendChild(b);
+          });
+
+          contextPostBtn.className = `w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r ${activeTab.ctaCls} text-white font-extrabold text-[12px] text-center shadow-sm active:scale-95 transition`;
+          contextPostBtn.textContent = activeTab.cta;
+          contextPostBtn.onclick = activeTab.action;
+
+          if (activeTab.key === 'varvadhu') {
             vvFilterWrap.classList.remove('hidden');
             renderVvFilters(() => draw('varvadhu'));
           } else {
-            postBtn.className = 'w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold text-xs text-center shadow-sm active:scale-95 transition';
-            postBtn.textContent = '➕ अपना विज्ञापन / वर-वधू बायोडाटा पोस्ट करें';
-            postBtn.onclick = () => openGrow();
             vvFilterWrap.classList.add('hidden');
           }
 
-          bar.innerHTML = '';
-          [['all', '✨ सभी'], ...Object.entries(CLS_TYPES).map(([k, v]) => [k, v.label])].forEach(([k, label]) => {
-            const b = document.createElement('button'); b.type = 'button';
-            b.className = `shrink-0 px-3 py-1.5 rounded-full text-[11.5px] font-bold border ${k === f ? 'bg-wa-teal text-white border-wa-teal' : 'glass-tile'}`;
-            b.textContent = label; b.onclick = () => draw(k); bar.appendChild(b);
-          });
-
           list.innerHTML = '';
-          let items = getClassifieds().filter(c => f === 'all' || c.type === f);
+          let items = getClassifieds().filter(c => activeTab.key === 'all' || c.type === activeTab.key);
 
-          if (f === 'varvadhu') {
+          if (activeTab.key === 'varvadhu') {
             items = items.filter(c =>
               (vvFilter.gender === 'all' || c.gender === vvFilter.gender) &&
               (vvFilter.caste === 'all' || c.caste === vvFilter.caste) &&
@@ -8494,11 +8531,11 @@
 
           if (!items.length) {
             list.innerHTML = `<div class="glass-tile rounded-2xl p-3.5 text-[12px] text-center space-y-2">
-              <div>इस फ़िल्टर में अभी कोई प्रोफ़ाइल नहीं मिली।</div>
-              <button type="button" id="emptyPostVv" class="px-3 py-1.5 rounded-xl bg-wa-teal text-white font-bold text-[11px]">➕ पहला बायोडाटा / पोस्ट जोड़ें</button>
+              <div>इस श्रेणी में अभी कोई पोस्ट नहीं मिली।</div>
+              <button type="button" id="emptyPostCls" class="px-3.5 py-2 rounded-xl bg-[#075E54] text-white font-bold text-[11.5px]">${escapeHTML(activeTab.cta)}</button>
             </div>`;
-            const eb = list.querySelector('#emptyPostVv');
-            if (eb) eb.onclick = () => openGrow(f === 'varvadhu' ? 'varvadhu' : null);
+            const eb = list.querySelector('#emptyPostCls');
+            if (eb) eb.onclick = activeTab.action;
             return;
           }
 
@@ -8546,6 +8583,7 @@
               card.innerHTML = `
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${t.cls}">${t.label}</span>
+                  ${c.price ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200">${escapeHTML(c.price)}</span>` : ''}
                   ${c.mine ? '<span class="text-[10px] font-extrabold text-wa-teal dark:text-wa-green">🌱 आपकी पोस्ट</span>' : ''}
                   ${c.demo ? '<span class="text-[10px] font-bold text-slate-500">डेमो</span>' : ''}
                 </div>
@@ -8562,19 +8600,12 @@
         };
 
         draw(filter);
-        box.appendChild(bar);
-        box.appendChild(vvFilterWrap);
-        box.appendChild(list);
         addBotBubble(
           filter === 'varvadhu'
             ? `<b>💑 ${escapeHTML(cityConfig.cityName)} वर-वधू</b> — जाति, शिक्षा व पेशे से खोजें`
-            : `<b>🏷️ क्लासीफाइड</b> — वर-वधू, किराये, नौकरी व बिक्री`,
+            : `<b>🏷️ क्लासीफाइड</b> — वर-वधू, खरीदें, बेचें, किराया व नौकरी`,
           box
         );
-        renderQuickChips([
-          { label: '💑 वर-वधू जोड़ें', onClick: () => openGrow('varvadhu') },
-          { label: '🏠 होम', onClick: () => restartChat() }
-        ]);
       }, 160);
     }
 
@@ -8687,31 +8718,79 @@
     }
 
     const GROW_TILES = [
-      {
-        id: 'shop', ico: '🏪', t: 'दुकान / सर्विस', s: 'डॉक्टर, पार्लर, मिस्त्री, कोचिंग…',
-        wa: city => `नमस्ते मेरा ${city} 🙏,\nमुझे अपनी दुकान / सर्विस मुफ़्त जुड़वानी है:\n• दुकान / सर्विस का नाम:\n• श्रेणी (डॉक्टर/पार्लर/रिपेयर आदि):\n• क्षेत्र व पता:\n• WhatsApp नंबर:`
-      },
-      {
-        id: 'homebiz', ico: '🏡', t: 'घर से बनाएँ-बेचें', s: 'खाना, अचार, कढ़ाई-बुनाई, हस्तशिल्प',
-        wa: city => `नमस्ते मेरा ${city} 🙏,\nमैं "घर से बनाएँ-बेचें" (होम बिज़नेस) जुड़वाना चाहता/चाहती हूँ:\n• नाम:\n• क्या बनाते/बेचते हैं:\n• क्षेत्र:\n• WhatsApp नंबर:`
-      },
-      {
-        id: 'offer', ico: '🎉', t: 'शादी / त्योहार ऑफर', s: 'लॉन, पार्लर, केटरिंग व त्योहार छूट',
-        wa: city => `नमस्ते मेरा ${city} 🙏,\nमुझे शादी / त्योहार ऑफर लिस्ट करवाना है:\n• व्यवसाय का नाम:\n• ऑफर / छूट का विवरण:\n• क्षेत्र:\n• WhatsApp नंबर:`
-      },
-      {
-        id: 'sale', ico: '🛒', t: 'सामान बेचें', s: 'बाइक, मोबाइल, AC, फ़र्नीचर',
-        wa: city => `नमस्ते मेरा ${city} 🙏,\nमुझे सामान बेचने की पोस्ट (Classified) लगवानी है:\n• सामान का नाम व मॉडल:\n• दाम (₹):\n• क्षेत्र:\n• WhatsApp नंबर:`
-      },
-      {
-        id: 'rent', ico: '🏠', t: 'किराये पर दें', s: 'कमरा, दुकान, फ़्लैट',
-        wa: city => `नमस्ते मेरा ${city} 🙏,\nमुझे कमरा / फ़्लैट / दुकान किराये पर देने की पोस्ट लगवानी है:\n• प्रॉपर्टी प्रकार (कमरा/फ़्लैट/दुकान):\n• मासिक किराया (₹):\n• क्षेत्र व पता:\n• WhatsApp नंबर:`
-      },
-      {
-        id: 'job', ico: '💼', t: 'नौकरी / स्टाफ़', s: 'काम चाहिए या स्टाफ़ चाहिए',
-        wa: city => `नमस्ते मेरा ${city} 🙏,\nमुझे नौकरी / स्टाफ़ की पोस्ट जुड़वानी है:\n• पद / कार्य:\n• सैलरी व समय:\n• क्षेत्र:\n• WhatsApp नंबर:`
-      }
+      { id: 'varvadhu',  ico: '💑', t: 'अपना शादी बायोडाटा ऐड करें', s: 'वर-वधू प्रोफ़ाइल • मुफ़्त जोड़ें',       tint: 'bg-rose-50/95 dark:bg-rose-950/45 border-rose-200/80 dark:border-rose-800/60' },
+      { id: 'shop',      ico: '🏪', t: 'दुकान / बिज़नेस / सर्विस',  s: 'डॉक्टर, पार्लर, मिस्त्री, अन्य…',        tint: 'bg-emerald-50/95 dark:bg-emerald-950/45 border-emerald-200/80 dark:border-emerald-800/60' },
+      { id: 'homebiz',   ico: '🏡', t: 'घर से बनाएँ-बेचें',         s: 'खाना, अचार, कढ़ाई-बुनाई, हस्तशिल्प',     tint: 'bg-amber-50/95 dark:bg-amber-950/45 border-amber-200/80 dark:border-amber-800/60' },
+      { id: 'needstaff', ico: '👥', t: 'स्टाफ़ चाहिए',              s: 'दुकान, ऑफ़िस, ड्राइवर, हेल्पर',          tint: 'bg-sky-50/95 dark:bg-sky-950/45 border-sky-200/80 dark:border-sky-800/60' },
+      { id: 'needjob',   ico: '💼', t: 'नौकरी चाहिए',               s: 'अपना हुनर व काम की तलाश जोड़ें',         tint: 'bg-indigo-50/95 dark:bg-indigo-950/45 border-indigo-200/80 dark:border-indigo-800/60' },
+      { id: 'buysell',   ico: '🔄', t: 'खरीदें / बेचें',            s: 'OLX स्टाइल • बाइक, मोबाइल, AC, फ़र्नीचर', tint: 'bg-teal-50/95 dark:bg-teal-950/45 border-teal-200/80 dark:border-teal-800/60' }
     ];
+
+    function navigateToCategoryListings({ category, subFilterKw = null, subFilterLabel = null, area = null, strictFilter = false }) {
+      const cd = document.getElementById('catDrawer'); if (cd) cd.remove();
+      const gp = document.getElementById('gp'); if (gp) gp.remove();
+      const om = document.getElementById('ownerModal'); if (om) om.classList.add('hidden');
+
+      flow.category = category;
+      flow.subFilterKw = subFilterKw;
+      flow.subFilterLabel = subFilterLabel;
+      if (area) {
+        savedArea = area;
+        flow.area = area;
+        try { localStorage.setItem(STORAGE_KEYS.AREA, area); } catch (e) {}
+        updateHeaderSub();
+      }
+
+      // Explicitly switch active view back to Home / listings view (hiding Classified / Grow)
+      chatThread.innerHTML = '';
+      addDateChip();
+
+      const catTitle = CATEGORY_LABELS[category] || category;
+      const areaText = area ? area.split('/')[0].trim() : (flow.area && flow.area !== 'ALL' ? flow.area.split('/')[0].trim() : `पूरा ${cityConfig.cityName}`);
+      const heading = subFilterLabel ? `${catTitle} • ${subFilterLabel}` : (area ? `${catTitle} • ${areaText}` : catTitle);
+      addUserBubble(heading);
+
+      let matched = vendors.filter(v => v.category === category);
+      if (strictFilter && subFilterKw) {
+        const kw = subFilterKw.toLowerCase();
+        matched = matched.filter(v => `${v.sub || ''} ${v.tagline || ''} ${v.name || ''}`.toLowerCase().includes(kw));
+      }
+      if (strictFilter && area && area !== 'ALL') {
+        matched = matched.filter(v => v.area === area);
+      }
+
+      const scored = matched.map(v => {
+        const stats = getVendorRatingStats(v);
+        const liveScore = parseFloat(stats.avg || 4.5);
+        let score = (v.mine ? 100 : 0) + (v.featured ? 12 : 0) + (liveScore * 2.2);
+        if (flow.area && flow.area !== 'ALL' && v.area === flow.area) score += 25;
+        if (subFilterKw) {
+          const kw = subFilterKw.toLowerCase();
+          if (`${v.sub || ''} ${v.tagline || ''} ${v.name || ''}`.toLowerCase().includes(kw)) score += 24;
+        }
+        return { ...v, _score: score };
+      });
+      scored.sort((a, b) => b._score - a._score);
+
+      if (!scored.length) {
+        const emptyWrap = document.createElement('div');
+        emptyWrap.className = 'mt-2 glass-tile rounded-2xl p-3.5 text-center space-y-2 w-[284px] sm:w-[316px]';
+        emptyWrap.innerHTML = `
+          <div class="text-[13px] font-bold">इस फ़िल्टर में अभी कोई विकल्प नहीं मिला।</div>
+          <button type="button" id="catShowAllFallback" class="w-full py-2 px-3 rounded-xl bg-[#075E54] text-white font-extrabold text-xs active:scale-95">🌍 पूरा ${escapeHTML(cityConfig.cityName)} (${escapeHTML(catTitle)}) देखें</button>`;
+        emptyWrap.querySelector('#catShowAllFallback').onclick = () => {
+          flow.area = 'ALL';
+          navigateToCategoryListings({ category, subFilterKw: null, subFilterLabel: null, area: null, strictFilter: false });
+        };
+        addBotBubble(`<b>0 विकल्प</b> • ${escapeHTML(heading)}`, emptyWrap);
+      } else {
+        addBotBubble(
+          `<b>${scored.length} विकल्प</b> • <span class="text-wa-teal dark:text-wa-green font-bold">${escapeHTML(heading)}</span>`,
+          buildPaginatedVendorCards(scored, subFilterLabel || '')
+        );
+      }
+      requestAnimationFrame(() => { chatThread.scrollTo({ top: 0, behavior: 'smooth' }); });
+    }
 
     function openCategoryDrawer(initialCatId = null) {
       const shell = document.getElementById('appShell');
@@ -8723,13 +8802,7 @@
       drawer.className = 'cat-drawer-backdrop';
       const close = () => drawer.remove();
 
-      const getVarVadhuCount = () => {
-        const extra = (typeof myPosts === 'function' ? myPosts() : []).filter(p => p.type === 'varvadhu').length;
-        const sheetCls = (typeof sheetClassifieds !== 'undefined' && Array.isArray(sheetClassifieds))
-          ? sheetClassifieds.filter(c => c.type === 'varvadhu').length
-          : 0;
-        return DEMO_VAR_VADHU.length + extra + sheetCls;
-      };
+      const getVarVadhuCount = () => getClassifieds().filter(c => c.type === 'varvadhu').length;
 
       const drawerCats = [
         ...CITY_CATEGORIES.map(c => ({
@@ -8798,7 +8871,7 @@
               <div class="text-[11px] font-extrabold opacity-75">प्रमुख विकल्प</div>
               <button type="button" data-vv="वर" class="w-full glass-tile rounded-2xl px-3 py-2 text-left text-[12px] font-bold flex items-center justify-between active:scale-95 transition"><span>🤵 वर (लड़का) प्रोफ़ाइल</span><span>→</span></button>
               <button type="button" data-vv="वधू" class="w-full glass-tile rounded-2xl px-3 py-2 text-left text-[12px] font-bold flex items-center justify-between active:scale-95 transition"><span>👰 वधू (लड़की) प्रोफ़ाइल</span><span>→</span></button>
-              <button type="button" id="drawerPostVV" class="w-full glass-tile rounded-2xl px-3 py-2 text-left text-[12px] font-bold text-pink-700 dark:text-pink-300 flex items-center justify-between active:scale-95 transition"><span>➕ WhatsApp पर बायोडाटा जोड़ें</span><span>→</span></button>
+              <button type="button" id="drawerPostVV" class="w-full glass-tile rounded-2xl px-3 py-2 text-left text-[12px] font-bold text-pink-700 dark:text-pink-300 flex items-center justify-between active:scale-95 transition"><span>➕ अपना शादी बायोडाटा जोड़ें</span><span>→</span></button>
             </div>`;
         } else {
           const catVendors = vendors.filter(v => v.category === cat.id);
@@ -8808,7 +8881,7 @@
             const a = (v.area || '').trim();
             if (a) areaMap[a] = (areaMap[a] || 0) + 1;
           });
-          const topAreas = Object.entries(areaMap).sort((a, b) => b[1] - a[1]).slice(0, 4);
+          const topAreas = Object.entries(areaMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
 
           if (sf && Array.isArray(sf.options)) {
             const subOpts = sf.options.filter(o => o.kw !== 'ALL');
@@ -8819,7 +8892,7 @@
                   const sc = catVendors.filter(v => `${v.sub || ''} ${v.tagline || ''} ${v.name || ''}`.toLowerCase().includes(o.kw.toLowerCase())).length;
                   return `<button type="button" data-subkw="${escapeHTML(o.kw)}" data-sublbl="${escapeHTML(o.label)}" class="w-full glass-tile rounded-2xl px-2.5 py-2 text-left text-[11.5px] font-bold flex items-center justify-between gap-1 active:scale-95 transition">
                     <span class="truncate">${o.icon} ${escapeHTML(o.label)}</span>
-                    <span class="text-[10px] opacity-70 shrink-0">${sc || ''} →</span>
+                    <span class="text-[10px] opacity-70 shrink-0">${sc} →</span>
                   </button>`;
                 }).join('')}
               </div>`;
@@ -8851,43 +8924,51 @@
 
         paneEl.querySelector('#drawerViewAllBtn').onclick = () => {
           close();
-          if (cat.id === 'varvadhu') return openClassifieds('varvadhu');
-          if (cat.id === 'emergency') return openEmergencyHub();
-          flow.category = cat.id;
-          flow.subFilterLabel = null;
-          flow.subFilterKw = null;
-          showVendorsForSelection();
+          if (cat.id === 'varvadhu') {
+            const gp = document.getElementById('gp'); if (gp) gp.remove();
+            chatThread.innerHTML = ''; addDateChip();
+            return openClassifieds('varvadhu');
+          }
+          if (cat.id === 'emergency') {
+            const gp = document.getElementById('gp'); if (gp) gp.remove();
+            chatThread.innerHTML = ''; addDateChip();
+            return openEmergencyHub();
+          }
+          navigateToCategoryListings({ category: cat.id, subFilterKw: null, subFilterLabel: null, area: null, strictFilter: false });
         };
 
         paneEl.querySelectorAll('[data-vv]').forEach(btn => {
-          btn.onclick = () => { close(); openClassifieds('varvadhu'); };
+          btn.onclick = () => {
+            close();
+            const gp = document.getElementById('gp'); if (gp) gp.remove();
+            chatThread.innerHTML = ''; addDateChip();
+            openClassifieds('varvadhu');
+          };
         });
         const pvv = paneEl.querySelector('#drawerPostVV');
         if (pvv) pvv.onclick = () => { close(); openGrow('varvadhu'); };
 
         paneEl.querySelectorAll('[data-subkw]').forEach(btn => {
           btn.onclick = () => {
-            close();
-            flow.category = cat.id;
-            flow.subFilterKw = btn.dataset.subkw;
-            flow.subFilterLabel = btn.dataset.sublbl;
-            showVendorsForSelection();
+            navigateToCategoryListings({
+              category: cat.id,
+              subFilterKw: btn.dataset.subkw,
+              subFilterLabel: btn.dataset.sublbl,
+              area: null,
+              strictFilter: true
+            });
           };
         });
 
         paneEl.querySelectorAll('[data-darea]').forEach(btn => {
           btn.onclick = () => {
-            const chosenArea = btn.dataset.darea;
-            close();
-            savedArea = chosenArea;
-            flow.area = chosenArea;
-            flow.category = cat.id;
-            flow.subFilterKw = null;
-            flow.subFilterLabel = null;
-            try { localStorage.setItem(STORAGE_KEYS.AREA, chosenArea); } catch (e) {}
-            updateHeaderSub();
-            if (cat.id === 'emergency') return openEmergencyHub();
-            showVendorsForSelection();
+            navigateToCategoryListings({
+              category: cat.id,
+              subFilterKw: null,
+              subFilterLabel: null,
+              area: btn.dataset.darea,
+              strictFilter: true
+            });
           };
         });
       };
@@ -8895,59 +8976,430 @@
       renderPane();
     }
 
-    function openGrow(directTileId = null) {
-      const waBot = txt => `https://wa.me/${getCleanBotPhoneDigits()}?text=${encodeURIComponent(txt)}`;
-      const city = cityConfig.cityName || 'देवरिया';
-
-      if (directTileId === 'varvadhu') {
-        const vvMsg = `नमस्ते मेरा ${city} 🙏,\nमुझे वर-वधू बायोडाटा मुफ़्त जुड़वाना है:\n• वर / वधू:\n• नाम व उम्र:\n• जाति / गोत्र:\n• शिक्षा व पेशा:\n• क्षेत्र व संपर्क नंबर:`;
-        window.open(waBot(vvMsg), '_blank', 'noopener,noreferrer');
-        return;
-      }
-      if (directTileId) {
-        const target = GROW_TILES.find(t => t.id === directTileId);
-        if (target) {
-          window.open(waBot(target.wa(city)), '_blank', 'noopener,noreferrer');
-          return;
-        }
-      }
-
+    function openGrow(directTileId = null, presetSubMode = null) {
       const shell = document.getElementById('appShell');
+      const cd = document.getElementById('catDrawer'); if (cd) cd.remove();
       let el = document.getElementById('gp');
       if (!el) { el = document.createElement('div'); el.id = 'gp'; el.className = 'gp'; shell.appendChild(el); }
       const close = () => el.remove();
+      const city = cityConfig.cityName || 'देवरिया';
+      const waBot = txt => `https://wa.me/${getCleanBotPhoneDigits()}?text=${encodeURIComponent(txt)}`;
+      const headerLogoImg = document.querySelector('#headerMascotSlot img');
+      const logoSrc = headerLogoImg ? headerLogoImg.src : 'logo-512.png';
       const head = t => `<div class="flex items-center justify-between mb-3"><div class="font-extrabold text-[18px] text-wa-teal dark:text-wa-green">${t}</div><button type="button" id="gpX" aria-label="बंद करें" class="w-9 h-9 rounded-full glass-tile text-lg flex items-center justify-center">✕</button></div>`;
+      const wire = () => { const x = el.querySelector('#gpX'); if (x) x.onclick = close; };
+      const areaOpts = () => cityConfig.areas.map(a => `<option value="${escapeHTML(a)}" ${a === savedArea ? 'selected' : ''}>${escapeHTML(a)}</option>`).join('');
+      const clean10 = raw => {
+        let num = String(raw || '').replace(/\D/g, '');
+        if (num.length === 12 && num.startsWith('91')) num = num.slice(2);
+        if (num.length === 11 && num[0] === '0') num = num.slice(1);
+        return num;
+      };
 
-      const topMsg = `नमस्ते मेरा ${city} 🙏,\nमैं अपनी दुकान / सर्विस को "टॉप पर दिखें (Featured)" करवाना चाहता/चाहती हूँ।\n• दुकान / सर्विस का नाम:\n• क्षेत्र:\n• मोबाइल नंबर:`;
-      const repMsg = `नमस्ते मेरा ${city} 🙏,\nमैं अपने मोहल्ले का प्रतिनिधि बनना चाहता/चाहती हूँ।\n• मेरा नाम:\n• मेरा क्षेत्र:\n• मोबाइल नंबर:`;
+      const saveAndFinish = (p, formattedWaSummary) => {
+        p.t = Date.now(); p.live = false; p.sent = false;
+        const ps = myPosts();
+        ps.unshift(p);
+        saveJSON(MYPOSTS_KEY, ps.slice(0, 30));
+        flushPendingPosts();
+        mergeMyPosts();
 
-      el.innerHTML = `${head('🌱 हमारे साथ बढ़ें')}
-        <p class="text-[12.5px] leading-relaxed mb-3">देवरिया का अपना मुफ़्त लोकल मंच। नीचे किसी भी विकल्प पर टैप करें और सीधे हमारे WhatsApp (<b>+${getCleanBotPhoneDigits()}</b>) पर विवरण भेजें — हमारी टीम तुरंत लाइव कर देगी।</p>
-        <div class="text-[12px] font-extrabold mb-1.5">क्या जोड़ना चाहते हैं?</div>
-        <div class="grid grid-cols-2 gap-2">
-          ${GROW_TILES.map(t => `
-            <a target="_blank" rel="noopener noreferrer" href="${waBot(t.wa(city))}" class="glass-tile rounded-3xl p-3 text-left block active:scale-95 transition">
-              <div class="text-2xl">${t.ico}</div>
-              <div class="font-extrabold text-[13px] mt-1 leading-tight">${t.t}</div>
-              <div class="text-[10.5px] opacity-75 mt-0.5 leading-snug">${t.s}</div>
+        el.innerHTML = `${head('✅ आपकी पोस्ट सेव व लाइव हो गई!')}
+          <div class="rounded-3xl p-4 bg-emerald-50/95 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-[13px] leading-relaxed space-y-2 text-slate-900 dark:text-slate-100">
+            <div>🎉 <b>बधाई हो!</b> आपकी पोस्ट आपके फ़ोन पर <b>तुरंत लाइव</b> हो गई है और उसकी श्रेणी में सबसे ऊपर दिखेगी।</div>
+            <div class="text-[12px] opacity-80">पूरे देवरिया के लिए वेरिफ़ाई व पब्लिश करने हेतु नीचे 1 टैप में तैयार विवरण WhatsApp पर भेजें:</div>
+          </div>
+          <button type="button" id="gpSeeLive" class="w-full mt-3 py-3 rounded-2xl text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition" style="background:linear-gradient(135deg,#075E54,#128C7E)">👀 अभी अपनी लाइव पोस्ट देखें</button>
+          <a target="_blank" rel="noopener noreferrer" href="${waBot(formattedWaSummary)}" class="w-full mt-2.5 py-3 px-4 rounded-2xl bg-[#25D366] text-slate-950 font-extrabold text-[13.5px] shadow-md flex items-center justify-center gap-2 active:scale-95 transition">
+            ${SVG_ICONS.whatsapp}<span>वेरिफ़िकेशन के लिए WhatsApp पर भेजें</span>
+          </a>
+          <button type="button" id="gpAddMore" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">+ एक और पोस्ट जोड़ें</button>`;
+        wire();
+        el.querySelector('#gpAddMore').onclick = home;
+        el.querySelector('#gpSeeLive').onclick = () => {
+          close();
+          if (p.kind === 'vendor') {
+            navigateToCategoryListings({ category: p.cat, subFilterKw: null, subFilterLabel: null, area: null, strictFilter: false });
+          } else {
+            chatThread.innerHTML = ''; addDateChip();
+            openClassifieds(p.type);
+          }
+        };
+      };
+
+      const renderForm = (tileId, modeArg = null) => {
+        if (tileId === 'varvadhu') {
+          el.innerHTML = `${head('💑 अपना शादी बायोडाटा ऐड करें')}
+            <div class="rounded-2xl p-2.5 bg-rose-50/95 dark:bg-rose-950/45 border border-rose-200 dark:border-rose-800 text-[11.5px] leading-snug mb-2 text-slate-800 dark:text-slate-100">
+              🔒 फ़ोटो अपलोड की ज़रूरत नहीं — रुचि रखने वाले परिवार सीधे आपके WhatsApp पर फ़ोटो व पूरा बायोडाटा माँगेंगे।
+            </div>
+            <form id="vvForm" novalidate>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="gl" for="vvGender">प्रोफ़ाइल *</label><select id="vvGender" class="gi"><option value="वर">🤵 वर (लड़का)</option><option value="वधू">👰 वधू (लड़की)</option></select></div>
+                <div><label class="gl" for="vvAge">उम्र (वर्ष) *</label><input id="vvAge" type="number" min="18" max="65" placeholder="जैसे: 26" class="gi"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="gl" for="vvName">नाम / परिचय *</label><input id="vvName" class="gi" maxlength="45" placeholder="जैसे: राहुल (इंजीनियर)"></div>
+                <div><label class="gl" for="vvHeight">लंबाई</label><input id="vvHeight" class="gi" maxlength="12" placeholder="जैसे: 5'8&quot;"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="gl" for="vvCaste">जाति / समुदाय *</label><select id="vvCaste" class="gi">${VV_CASTES.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('')}</select></div>
+                <div><label class="gl" for="vvGotra">गोत्र</label><input id="vvGotra" class="gi" maxlength="25" placeholder="जैसे: भारद्वाज"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="gl" for="vvEdu">शिक्षा श्रेणी *</label><select id="vvEdu" class="gi">${VV_EDUCATIONS.map(e => `<option value="${escapeHTML(e)}">${escapeHTML(e)}</option>`).join('')}</select></div>
+                <div><label class="gl" for="vvEduDet">डिग्री</label><input id="vvEduDet" class="gi" maxlength="40" placeholder="B.Tech / M.A."></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="gl" for="vvOcc">पेशा *</label><select id="vvOcc" class="gi">${VV_OCCUPATIONS.map(o => `<option value="${escapeHTML(o)}">${escapeHTML(o)}</option>`).join('')}</select></div>
+                <div><label class="gl" for="vvJobDet">कार्य विवरण</label><input id="vvJobDet" class="gi" maxlength="45" placeholder="जैसे: बैंक PO / व्यवसाय"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="gl" for="vvManglik">मांगलिक</label><select id="vvManglik" class="gi"><option value="नहीं">नहीं</option><option value="हाँ">हाँ</option><option value="आंशिक">आंशिक</option><option value="पता नहीं">पता नहीं</option></select></div>
+                <div><label class="gl" for="vvArea">क्षेत्र *</label><select id="vvArea" class="gi">${areaOpts()}</select></div>
+              </div>
+              <label class="gl" for="vvFamily">परिवार व अपेक्षा</label>
+              <input id="vvFamily" class="gi" maxlength="120" placeholder="जैसे: पिता शिक्षक, सुसंस्कृत परिवार की तलाश">
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="gl" for="vvRole">संपर्क व्यक्ति</label><select id="vvRole" class="gi"><option value="माता-पिता">माता-पिता</option><option value="पिताजी">पिताजी</option><option value="भाई/बहन">भाई/बहन</option><option value="स्वयं">स्वयं</option></select></div>
+                <div><label class="gl" for="vvPhone">WhatsApp नंबर *</label><input id="vvPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर"></div>
+              </div>
+              <div id="gpErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
+              <button type="submit" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-pink-600 to-rose-600 text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">💑 बायोडाटा सेव व लाइव करें</button>
+              <button type="button" id="gpBack" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">← वापस</button>
+            </form>`;
+          wire();
+          el.querySelector('#gpBack').onclick = home;
+          el.querySelector('#vvForm').onsubmit = e => {
+            e.preventDefault();
+            const g = id => el.querySelector('#' + id).value.trim();
+            const err = m => { el.querySelector('#gpErr').textContent = m; };
+            const ageNum = parseInt(g('vvAge'), 10);
+            const num = clean10(g('vvPhone'));
+            if (g('vvName').length < 2) return err('कृपया नाम / परिचय लिखें');
+            if (!ageNum || ageNum < 18 || ageNum > 65) return err('सही उम्र (18–65 वर्ष) लिखें');
+            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का WhatsApp नंबर डालें');
+            const p = {
+              pid: 'vv' + Date.now().toString(36), kind: 'cls', type: 'varvadhu',
+              gender: g('vvGender'), name: g('vvName'), title: `${g('vvGender')} — ${g('vvName')} (${ageNum} वर्ष)`,
+              age: ageNum, height: g('vvHeight'), caste: g('vvCaste'), gotra: g('vvGotra'),
+              education: g('vvEdu'), eduDetail: g('vvEduDet') || g('vvEdu'),
+              occupation: g('vvOcc'), jobDetail: g('vvJobDet') || g('vvOcc'),
+              manglik: g('vvManglik'), area: g('vvArea'), family: g('vvFamily'),
+              body: `${g('vvCaste')} • ${g('vvEduDet') || g('vvEdu')} • ${g('vvJobDet') || g('vvOcc')}`,
+              contactRole: g('vvRole'), phone: '91' + num
+            };
+            const waText = `नमस्ते मेरा ${city} 🙏,\nनया शादी बायोडाटा वेरिफ़िकेशन:\nप्रोफ़ाइल: ${p.gender} — ${p.name} (${p.age} वर्ष${p.height ? ', ' + p.height : ''})\nजाति/गोत्र: ${p.caste}${p.gotra ? ' (' + p.gotra + ')' : ''}\nशिक्षा: ${p.eduDetail}\nपेशा: ${p.jobDetail}\nमांगलिक: ${p.manglik}\nक्षेत्र: ${p.area}\nपरिवार: ${p.family || 'उल्लिखित नहीं'}\nसंपर्क (${p.contactRole}): ${num}`;
+            saveAndFinish(p, waText);
+          };
+          return;
+        }
+
+        if (tileId === 'shop') {
+          el.innerHTML = `${head('🏪 दुकान / बिज़नेस / सर्विस जोड़ें')}
+            <form id="shopForm" novalidate>
+              <label class="gl" for="fName">दुकान / बिज़नेस का नाम *</label>
+              <input id="fName" class="gi" maxlength="55" placeholder="जैसे: श्री गणेश मेडिकल स्टोर">
+              <label class="gl" for="fCat">श्रेणी (Category) *</label>
+              <select id="fCat" class="gi">
+                ${CITY_CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.title}</option>`).join('')}
+                <option value="other">✨ अन्य (Other)</option>
+              </select>
+              <div id="catOtherWrap" class="hidden">
+                <label class="gl" for="fCatOther">अपनी श्रेणी का नाम लिखें *</label>
+                <input id="fCatOther" class="gi" maxlength="40" placeholder="जैसे: जिम, कोचिंग, प्रॉपर्टी डीलर">
+              </div>
+              <label class="gl" for="fSub">आप क्या सेवा / सामान देते हैं? *</label>
+              <input id="fSub" class="gi" maxlength="55" placeholder="जैसे: ब्राइडल मेकअप, AC रिपेयर, 24×7 दवाइयाँ">
+              <label class="gl" for="fArea">क्षेत्र *</label>
+              <select id="fArea" class="gi">${areaOpts()}</select>
+              <label class="gl" for="fAddr">पूरा पता / लैंडमार्क (वैकल्पिक)</label>
+              <input id="fAddr" class="gi" maxlength="95" placeholder="जैसे: हनुमान मंदिर के पास, राघव नगर">
+              <label class="gl" for="fPhone">WhatsApp मोबाइल नंबर *</label>
+              <input id="fPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर">
+              <div id="gpErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
+              <button type="submit" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-[#075E54] to-[#059669] text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🏪 सेव व लाइव करें</button>
+              <button type="button" id="gpBack" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">← वापस</button>
+            </form>`;
+          wire();
+          el.querySelector('#gpBack').onclick = home;
+          const catSel = el.querySelector('#fCat');
+          const otherWrap = el.querySelector('#catOtherWrap');
+          catSel.onchange = () => otherWrap.classList.toggle('hidden', catSel.value !== 'other');
+          el.querySelector('#shopForm').onsubmit = e => {
+            e.preventDefault();
+            const g = id => el.querySelector('#' + id).value.trim();
+            const err = m => { el.querySelector('#gpErr').textContent = m; };
+            const num = clean10(g('fPhone'));
+            const isOther = g('fCat') === 'other';
+            if (g('fName').length < 3) return err('दुकान / बिज़नेस का नाम लिखें (कम से कम 3 अक्षर)');
+            if (isOther && g('fCatOther').length < 2) return err('कृपया अपनी कस्टम श्रेणी का नाम लिखें');
+            if (g('fSub').length < 2) return err('बताएँ आप क्या सेवा / सामान देते हैं');
+            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का WhatsApp नंबर डालें');
+            const mappedCat = isOther ? 'csc' : g('fCat');
+            const catDisplay = isOther ? `अन्य (${g('fCatOther')})` : (CATEGORY_LABELS[mappedCat] || mappedCat);
+            const p = {
+              pid: 'sh' + Date.now().toString(36), kind: 'vendor', cat: mappedCat,
+              name: g('fName'), sub: isOther ? `${g('fCatOther')} • ${g('fSub')}` : g('fSub'),
+              area: g('fArea'), phone: '91' + num,
+              body: g('fAddr') ? `${g('fAddr')} • ${g('fSub')}` : `${g('fArea')} • ${g('fSub')}`
+            };
+            const waText = `नमस्ते मेरा ${city} 🙏,\nनई दुकान / सर्विस लिस्टिंग:\nनाम: ${p.name}\nश्रेणी: ${catDisplay}\nसेवा: ${g('fSub')}\nक्षेत्र: ${p.area}\nपता: ${g('fAddr') || p.area}\nWhatsApp नंबर: ${num}`;
+            saveAndFinish(p, waText);
+          };
+          return;
+        }
+
+        if (tileId === 'homebiz') {
+          el.innerHTML = `${head('🏡 घर से बनाएँ-बेचें जोड़ें')}
+            <form id="hbForm" novalidate>
+              <label class="gl" for="hName">आपका / होम बिज़नेस का नाम *</label>
+              <input id="hName" class="gi" maxlength="50" placeholder="जैसे: सुमन होम किचन / अचार">
+              <label class="gl" for="hWhat">क्या बनाते / बेचते हैं? *</label>
+              <input id="hWhat" class="gi" maxlength="70" placeholder="जैसे: घर का अचार, टिफ़िन, कढ़ाई वाले सूट, केक">
+              <label class="gl" for="hPrice">दाम / रेंज (वैकल्पिक)</label>
+              <input id="hPrice" class="gi" maxlength="40" placeholder="जैसे: ₹150 से शुरू / ₹2,500 माह">
+              <label class="gl" for="hArea">क्षेत्र *</label>
+              <select id="hArea" class="gi">${areaOpts()}</select>
+              <label class="gl" for="hPhone">WhatsApp नंबर *</label>
+              <input id="hPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर">
+              <div id="gpErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
+              <button type="submit" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🏡 सेव व लाइव करें</button>
+              <button type="button" id="gpBack" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">← वापस</button>
+            </form>`;
+          wire();
+          el.querySelector('#gpBack').onclick = home;
+          el.querySelector('#hbForm').onsubmit = e => {
+            e.preventDefault();
+            const g = id => el.querySelector('#' + id).value.trim();
+            const err = m => { el.querySelector('#gpErr').textContent = m; };
+            const num = clean10(g('hPhone'));
+            if (g('hName').length < 2) return err('अपना नाम लिखें');
+            if (g('hWhat').length < 3) return err('बताएँ आप क्या बनाते / बेचते हैं');
+            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का WhatsApp नंबर डालें');
+            const pricePart = g('hPrice') ? ` • दाम: ${g('hPrice')}` : '';
+            const p = {
+              pid: 'hb' + Date.now().toString(36), kind: 'vendor', cat: 'buy',
+              name: g('hName'), sub: `होम बिज़नेस • ${g('hWhat')}`,
+              area: g('hArea'), phone: '91' + num,
+              body: `${g('hArea')} • ${g('hWhat')}${pricePart}`
+            };
+            const waText = `नमस्ते मेरा ${city} 🙏,\nनया "घर से बनाएँ-बेचें" होम बिज़नेस:\nनाम: ${p.name}\nउत्पाद/सेवा: ${g('hWhat')}\nदाम/रेंज: ${g('hPrice') || 'बातचीत से'}\nक्षेत्र: ${p.area}\nWhatsApp नंबर: ${num}`;
+            saveAndFinish(p, waText);
+          };
+          return;
+        }
+
+        if (tileId === 'needstaff' || tileId === 'needjob') {
+          const isHiring = tileId === 'needstaff';
+          el.innerHTML = `${head(isHiring ? '👥 स्टाफ़ चाहिए (Hiring)' : '💼 नौकरी चाहिए (Job Seeker)')}
+            <form id="jobForm" novalidate>
+              <label class="gl" for="jTitle">${isHiring ? 'किस पद / काम के लिए स्टाफ़ चाहिए? *' : 'आप कौन-सा काम करना चाहते हैं? *'}</label>
+              <input id="jTitle" class="gi" maxlength="55" placeholder="${isHiring ? 'जैसे: दुकान सेल्समैन / कंप्यूटर ऑपरेटर' : 'जैसे: अकाउंटेंट / ड्राइवर / रिसेप्शनिस्ट'}">
+              <label class="gl" for="jOrg">${isHiring ? 'दुकान / संस्था का नाम *' : 'आपका पूरा नाम *'}</label>
+              <input id="jOrg" class="gi" maxlength="45" placeholder="${isHiring ? 'जैसे: शर्मा इलेक्ट्रॉनिक्स' : 'जैसे: अमित कुमार'}">
+              <label class="gl" for="jDetail">${isHiring ? 'सैलरी, समय व योग्यता *' : 'अनुभव, योग्यता व अपेक्षित सैलरी *'}</label>
+              <input id="jDetail" class="gi" maxlength="100" placeholder="${isHiring ? 'जैसे: ₹10,000–₹12,000 • सुबह 10 से शाम 7' : 'जैसे: 3 वर्ष अनुभव, ग्रेजुएट • ₹12,000/माह'}">
+              <label class="gl" for="jArea">क्षेत्र *</label>
+              <select id="jArea" class="gi">${areaOpts()}</select>
+              <label class="gl" for="jPhone">WhatsApp मोबाइल नंबर *</label>
+              <input id="jPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर">
+              <div id="gpErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
+              <button type="submit" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r ${isHiring ? 'from-sky-600 to-blue-700' : 'from-indigo-600 to-violet-700'} text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">${isHiring ? '👥 स्टाफ़ पोस्ट लाइव करें' : '💼 नौकरी प्रोफ़ाइल लाइव करें'}</button>
+              <button type="button" id="gpBack" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">← वापस</button>
+            </form>`;
+          wire();
+          el.querySelector('#gpBack').onclick = home;
+          el.querySelector('#jobForm').onsubmit = e => {
+            e.preventDefault();
+            const g = id => el.querySelector('#' + id).value.trim();
+            const err = m => { el.querySelector('#gpErr').textContent = m; };
+            const num = clean10(g('jPhone'));
+            if (g('jTitle').length < 3) return err('पद / काम का विवरण लिखें');
+            if (g('jOrg').length < 2) return err(isHiring ? 'दुकान / संस्था का नाम लिखें' : 'अपना नाम लिखें');
+            if (g('jDetail').length < 3) return err('सैलरी / अनुभव का विवरण लिखें');
+            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का WhatsApp नंबर डालें');
+            const tag = isHiring ? 'स्टाफ़ चाहिए' : 'नौकरी चाहिए';
+            const p = {
+              pid: 'jb' + Date.now().toString(36), kind: 'cls', type: 'job',
+              title: `[${tag}] ${g('jTitle')} — ${g('jOrg')}`,
+              body: g('jDetail'), area: g('jArea'), phone: '91' + num
+            };
+            const waText = `नमस्ते मेरा ${city} 🙏,\nनई ${tag} पोस्ट:\nपद/कार्य: ${g('jTitle')}\n${isHiring ? 'दुकान/संस्था' : 'नाम'}: ${g('jOrg')}\nविवरण: ${g('jDetail')}\nक्षेत्र: ${p.area}\nWhatsApp नंबर: ${num}`;
+            saveAndFinish(p, waText);
+          };
+          return;
+        }
+
+        if (tileId === 'rent') {
+          el.innerHTML = `${head('🏠 किराया / प्रॉपर्टी विज्ञापन')}
+            <form id="rentForm" novalidate>
+              <label class="gl" for="rTitle">शीर्षक (कमरा / फ़्लैट / दुकान) *</label>
+              <input id="rTitle" class="gi" maxlength="60" placeholder="जैसे: 2 BHK फ़ैमिली फ़्लैट किराये पर">
+              <label class="gl" for="rPrice">किराया / कीमत *</label>
+              <input id="rPrice" class="gi" maxlength="35" placeholder="जैसे: ₹6,500 / माह">
+              <label class="gl" for="rDetail">विवरण (पार्किंग, पानी, मंज़िल)</label>
+              <input id="rDetail" class="gi" maxlength="110" placeholder="संक्षिप्त जानकारी लिखें">
+              <label class="gl" for="rArea">क्षेत्र *</label>
+              <select id="rArea" class="gi">${areaOpts()}</select>
+              <label class="gl" for="rPhone">WhatsApp मोबाइल नंबर *</label>
+              <input id="rPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर">
+              <div id="gpErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
+              <button type="submit" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🏠 किराया पोस्ट लाइव करें</button>
+              <button type="button" id="gpBack" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">← वापस</button>
+            </form>`;
+          wire();
+          el.querySelector('#gpBack').onclick = home;
+          el.querySelector('#rentForm').onsubmit = e => {
+            e.preventDefault();
+            const g = id => el.querySelector('#' + id).value.trim();
+            const err = m => { el.querySelector('#gpErr').textContent = m; };
+            const num = clean10(g('rPhone'));
+            if (g('rTitle').length < 3) return err('शीर्षक लिखें');
+            if (g('rPrice').length < 2) return err('किराया / कीमत लिखें');
+            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का WhatsApp नंबर डालें');
+            const p = {
+              pid: 'rn' + Date.now().toString(36), kind: 'cls', type: 'rent',
+              title: g('rTitle'), price: g('rPrice'),
+              body: g('rDetail') || g('rPrice'), area: g('rArea'), phone: '91' + num
+            };
+            const waText = `नमस्ते मेरा ${city} 🙏,\nनई किराया / प्रॉपर्टी पोस्ट:\nशीर्षक: ${p.title}\nकिराया/कीमत: ${p.price}\nविवरण: ${p.body}\nक्षेत्र: ${p.area}\nWhatsApp नंबर: ${num}`;
+            saveAndFinish(p, waText);
+          };
+          return;
+        }
+
+        // Buy / Sell (OLX-style with Buy/Sell toggle)
+        let bsMode = modeArg === 'buy_ad' ? 'buy_ad' : 'sale';
+        el.innerHTML = `${head('🔄 खरीदें / बेचें (OLX स्टाइल)')}
+          <div class="grid grid-cols-2 gap-2 mb-2">
+            <button type="button" id="bsToggleSell" class="py-2.5 rounded-2xl font-extrabold text-xs border transition">🏷️ बेचना है (Sell)</button>
+            <button type="button" id="bsToggleBuy" class="py-2.5 rounded-2xl font-extrabold text-xs border transition">🛍️ खरीदना है (Buy)</button>
+          </div>
+          <form id="bsForm" novalidate>
+            <label class="gl" for="bsItem">सामान का नाम *</label>
+            <input id="bsItem" class="gi" maxlength="55" placeholder="जैसे: Honda Activa 6G 2022 / Samsung मोबाइल">
+            <label class="gl" for="bsPrice">दाम / बजट (₹) *</label>
+            <input id="bsPrice" class="gi" maxlength="35" placeholder="जैसे: ₹45,000">
+            <label class="gl" for="bsArea">क्षेत्र *</label>
+            <select id="bsArea" class="gi">${areaOpts()}</select>
+            <label class="gl" for="bsDet">विवरण (मॉडल, कंडीशन)</label>
+            <input id="bsDet" class="gi" maxlength="120" placeholder="संक्षिप्त जानकारी लिखें">
+            <label class="gl" for="bsPhone">WhatsApp मोबाइल नंबर *</label>
+            <input id="bsPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर">
+            <div id="gpErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
+            <button type="submit" id="bsSubmitBtn" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-[#075E54] to-[#059669] text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🔄 विज्ञापन लाइव करें</button>
+            <button type="button" id="gpBack" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">← वापस</button>
+          </form>`;
+        wire();
+        el.querySelector('#gpBack').onclick = home;
+        const paintToggle = () => {
+          const bSell = el.querySelector('#bsToggleSell');
+          const bBuy = el.querySelector('#bsToggleBuy');
+          bSell.className = bsMode === 'sale'
+            ? 'py-2.5 rounded-2xl font-extrabold text-xs bg-[#075E54] text-white border border-[#075E54] shadow-sm transition'
+            : 'py-2.5 rounded-2xl font-extrabold text-xs bg-amber-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-amber-200 dark:border-slate-700 transition';
+          bBuy.className = bsMode === 'buy_ad'
+            ? 'py-2.5 rounded-2xl font-extrabold text-xs bg-[#075E54] text-white border border-[#075E54] shadow-sm transition'
+            : 'py-2.5 rounded-2xl font-extrabold text-xs bg-sky-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-sky-200 dark:border-slate-700 transition';
+          el.querySelector('#bsSubmitBtn').textContent = bsMode === 'sale' ? '🏷️ बेचने का विज्ञापन लाइव करें' : '🛍️ खरीदने की ज़रूरत लाइव करें';
+        };
+        el.querySelector('#bsToggleSell').onclick = () => { bsMode = 'sale'; paintToggle(); };
+        el.querySelector('#bsToggleBuy').onclick = () => { bsMode = 'buy_ad'; paintToggle(); };
+        paintToggle();
+        el.querySelector('#bsForm').onsubmit = e => {
+          e.preventDefault();
+          const g = id => el.querySelector('#' + id).value.trim();
+          const err = m => { el.querySelector('#gpErr').textContent = m; };
+          const num = clean10(g('bsPhone'));
+          if (g('bsItem').length < 3) return err('सामान का नाम लिखें');
+          if (g('bsPrice').length < 2) return err('दाम / बजट लिखें');
+          if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का WhatsApp नंबर डालें');
+          const modeLbl = bsMode === 'sale' ? 'बेचें (Sell)' : 'खरीदें (Buy)';
+          const p = {
+            pid: 'bs' + Date.now().toString(36), kind: 'cls', type: bsMode,
+            title: g('bsItem'), price: g('bsPrice'),
+            body: g('bsDet') || `${modeLbl} • ${g('bsPrice')}`, area: g('bsArea'), phone: '91' + num
+          };
+          const waText = `नमस्ते मेरा ${city} 🙏,\nनई ${modeLbl} पोस्ट:\nसामान: ${p.title}\nदाम/बजट: ${p.price}\nविवरण: ${p.body}\nक्षेत्र: ${p.area}\nWhatsApp नंबर: ${num}`;
+          saveAndFinish(p, waText);
+        };
+      };
+
+      const home = () => {
+        const posts = myPosts();
+        const mineHtml = posts.length ? `
+          <div class="rounded-3xl p-3 bg-emerald-50/90 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/60 mt-3">
+            <div class="text-[12px] font-extrabold mb-1.5 text-emerald-900 dark:text-emerald-200">मेरी लाइव पोस्ट (${posts.length})</div>
+            <div class="space-y-1.5">
+              ${posts.map(p => `
+                <div class="bg-white/90 dark:bg-slate-900/80 rounded-2xl px-3 py-2 flex items-center gap-2 border border-emerald-100 dark:border-slate-700">
+                  <div class="min-w-0 flex-1">
+                    <div class="font-bold text-[12.5px] truncate">${escapeHTML(p.name || p.title)}</div>
+                    <div class="text-[10.5px] text-emerald-700 dark:text-emerald-300 font-bold">✓ आपके फ़ोन पर लाइव</div>
+                  </div>
+                  <button type="button" data-open="${p.pid}" class="text-[11px] font-bold text-wa-teal dark:text-wa-green px-2 py-1 rounded-lg bg-emerald-100/80 dark:bg-emerald-900/50">देखें</button>
+                  <button type="button" data-del="${p.pid}" class="text-[11px] font-bold text-rose-600 px-1.5 py-1">हटाएँ</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>` : '';
+
+        const topMsg = `नमस्ते मेरा ${city} 🙏,\nमैं अपनी दुकान / सर्विस को "टॉप पर दिखें (Featured)" करवाना चाहता/चाहती हूँ।`;
+        const repMsg = `नमस्ते मेरा ${city} 🙏,\nमैं अपने मोहल्ले का प्रतिनिधि बनना चाहता/चाहती हूँ।`;
+
+        el.innerHTML = `${head('🌱 हमारे साथ बढ़ें')}
+          <div class="rounded-2xl p-3 bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-[12px] leading-relaxed mb-3 text-slate-800 dark:text-slate-100">
+            देवरिया का अपना मुफ़्त लोकल मंच। नीचे किसी भी विकल्प पर टैप करके फ़ॉर्म भरें — आपकी पोस्ट <b>तुरंत लाइव</b> हो जाएगी।
+          </div>
+          <div class="text-[12px] font-extrabold mb-2">क्या जोड़ना चाहते हैं?</div>
+          <div class="grid grid-cols-2 gap-2">
+            ${GROW_TILES.map(t => `
+              <button type="button" data-grow="${t.id}" class="${t.tint} border rounded-3xl p-3 text-left active:scale-95 transition shadow-xs text-slate-900 dark:text-slate-100">
+                <div class="text-2xl">${t.ico}</div>
+                <div class="font-extrabold text-[12.5px] mt-1 leading-tight">${t.t}</div>
+                <div class="text-[10.5px] text-slate-600 dark:text-slate-300 mt-0.5 leading-snug">${t.s}</div>
+              </button>
+            `).join('')}
+          </div>
+          ${mineHtml}
+          <div class="text-[12px] font-extrabold mt-4 mb-2">और तेज़ बढ़ें</div>
+          <div class="space-y-2">
+            <a target="_blank" rel="noopener noreferrer" href="${waBot(topMsg)}" class="bg-amber-50/95 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 rounded-2xl p-3 flex items-center gap-3 block active:scale-95 transition text-slate-900 dark:text-slate-100">
+              <span class="text-2xl">⭐</span>
+              <span><b class="text-[13px]">टॉप पर दिखें</b><br><span class="text-[11px] text-slate-600 dark:text-slate-300">अपनी दुकान / सर्विस को सबसे ऊपर (Featured) दिखाएँ</span></span>
             </a>
-          `).join('')}
-        </div>
-        <div class="text-[12px] font-extrabold mt-4 mb-1.5">और तेज़ बढ़ें</div>
-        <div class="space-y-2">
-          <a target="_blank" rel="noopener noreferrer" href="${waBot(topMsg)}" class="glass-tile rounded-2xl p-3 flex items-center gap-3 block active:scale-95 transition">
-            <span class="text-2xl">⭐</span>
-            <span><b class="text-[13px]">टॉप पर दिखें</b><br><span class="text-[11px] opacity-75">अपनी दुकान / सर्विस को सबसे ऊपर (Featured) दिखाएँ</span></span>
-          </a>
-          <a target="_blank" rel="noopener noreferrer" href="${waBot(repMsg)}" class="glass-tile rounded-2xl p-3 flex items-center gap-3 block active:scale-95 transition">
-            <span class="text-2xl">🤝</span>
-            <span><b class="text-[13px]">अपने मोहल्ले के प्रतिनिधि बनें</b><br><span class="text-[11px] opacity-75">दुकानों को जोड़ें और शहर के साथ आगे बढ़ें</span></span>
-          </a>
-        </div>
-        <p class="text-[10.5px] opacity-70 mt-4">सीधा WhatsApp समर्थन: +${getCleanBotPhoneDigits()}</p>`;
+            <a target="_blank" rel="noopener noreferrer" href="${waBot(repMsg)}" class="bg-cyan-50/95 dark:bg-cyan-950/40 border border-cyan-200/80 dark:border-cyan-800/60 rounded-2xl p-3 flex items-center gap-3 block active:scale-95 transition text-slate-900 dark:text-slate-100">
+              <span class="text-2xl">🤝</span>
+              <span><b class="text-[13px]">अपने मोहल्ले के प्रतिनिधि बनें</b><br><span class="text-[11px] text-slate-600 dark:text-slate-300">दुकानों को जोड़ें और शहर के साथ आगे बढ़ें</span></span>
+            </a>
+          </div>
+          <div class="mt-4 rounded-3xl p-3.5 bg-green-50/95 dark:bg-emerald-950/50 border border-green-200/90 dark:border-emerald-800/70 space-y-2">
+            <div class="text-[12px] font-extrabold text-emerald-900 dark:text-emerald-200">सीधे हमारी टीम से जुड़ें</div>
+            <a target="_blank" rel="noopener noreferrer" href="https://wa.me/919140291472?text=Hi" class="w-full py-2.5 px-3.5 rounded-2xl bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white font-extrabold text-[13.5px] shadow-md flex items-center justify-center gap-2.5 active:scale-95 transition">
+              <img src="${logoSrc}" alt="मेरा देवरिया" class="w-8 h-8 rounded-full bg-white p-[1px] object-contain shadow-xs shrink-0" />
+              <span class="text-xl leading-none">🤝</span>
+              <span>हमसे जुड़ें • WhatsApp करें</span>
+            </a>
+          </div>`;
 
-      const x = el.querySelector('#gpX');
-      if (x) x.onclick = close;
+        wire();
+        el.querySelectorAll('[data-grow]').forEach(b => b.onclick = () => renderForm(b.dataset.grow));
+        el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+          saveJSON(MYPOSTS_KEY, myPosts().filter(p => p.pid !== b.dataset.del));
+          mergeMyPosts(); home(); showToast('पोस्ट हटा दी गई');
+        });
+        el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
+          const p = myPosts().find(x => x.pid === b.dataset.open);
+          if (!p) return;
+          close();
+          if (p.kind === 'vendor') navigateToCategoryListings({ category: p.cat });
+          else { chatThread.innerHTML = ''; addDateChip(); openClassifieds(p.type); }
+        });
+      };
+
+      if (directTileId) return renderForm(directTileId, presetSubMode);
+      home();
     }
 
     // =========================================================================
@@ -9433,10 +9885,6 @@
                  class="w-9 h-9 rounded-xl glass-tile flex items-center justify-center active:scale-95 transition shrink-0">
                 ${SVG_ICONS.mapPin}
               </a>
-              <a href="https://wa.me/?text=${encodeURIComponent(shareSingleText)}" target="_blank" rel="noopener noreferrer" title="शेयर करें"
-                 class="w-9 h-9 rounded-xl glass-tile text-slate-700 dark:text-slate-200 flex items-center justify-center active:scale-95 transition shrink-0">
-                ${SVG_ICONS.share}
-              </a>
             </div>`;
 
           card.querySelectorAll('.lead-link').forEach(l => l.addEventListener('click', () => recordLeadClick(v, l.dataset.action, subCtx || v.category)));
@@ -9521,8 +9969,7 @@
     function restartChat() { startConversation(); }
 
     function shareMeraCity() {
-      const botDigits = getCleanBotPhoneDigits();
-      const msg = `*मेरा ${cityConfig.cityName}* ${getBrandMark()}\nWhatsApp नंबर: +${botDigits}\nसीधे चैट करें: https://wa.me/${botDigits}`;
+      const msg = `मेरा देवरिया — अब सब कुछ हुआ आसान!\nयहाँ क्लिक करें और सब कुछ आसानी से पाएँ (नंबर सेव करें या सीधे WhatsApp पर 'Hi' भेजें):\n\nhttps://meradeoria007.github.io/mera-deoria/chat.html`;
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
