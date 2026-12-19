@@ -758,6 +758,9 @@
        CORE APPLICATION SCRIPT
   ========================================================================= -->
   <script>
+    const MD_API_URL = 'https://script.google.com/macros/s/AKfycbwSmaoB8KcAJyma54A161s8crFMfjyNnYyjsZZFEI1-ij-kD6J9BGa_KLeaibEviTN6/exec';
+    const MD_LIVE_CACHE_KEY = 'md_live_cache_v2';
+    const MD_REP_ID_KEY = 'md_rep_id_v1';
     const STORAGE_KEYS = {
       VENDORS: 'mera_deoria_v4_vendors',
       DATA_VERSION: 'mera_deoria_v4_data_version',
@@ -916,7 +919,8 @@
       parlour:    { icon: '💅', bg: 'from-fuchsia-500 to-purple-600' },
       buy:        { icon: '🍰', bg: 'from-emerald-500 to-teal-600' },
       repair:     { icon: '🔧', bg: 'from-slate-600 to-zinc-800' },
-      csc:        { icon: '🏛️', bg: 'from-yellow-500 to-amber-600' }
+      csc:        { icon: '🏛️', bg: 'from-yellow-500 to-amber-600' },
+      other:      { icon: '✨', bg: 'from-violet-500 to-purple-600' }
     };
 
     function createItemIllustration(kind, priceText, tagText) {
@@ -1022,11 +1026,12 @@
       { id: 'repair',     icon: '🔧', title: 'रिपेयर / मिस्त्री', grad: 'from-slate-600 to-zinc-800' },
       { id: 'medical',    icon: '💊', title: '24×7 मेडिकल', grad: 'from-teal-500 to-emerald-600' },
       { id: 'csc',        icon: '🏛️', title: 'जन सेवा (CSC)', grad: 'from-yellow-500 to-amber-600' },
-      { id: 'emergency',  icon: '🚨', title: 'इमरजेंसी SOS', grad: 'from-rose-500 to-red-600' }
+      { id: 'other',      icon: '✨', title: 'अन्य सेवाएँ', grad: 'from-violet-500 to-purple-600' },
+      { id: 'emergency',  icon: '🚑', title: 'आपातकालीन • ब्लड', grad: 'from-rose-500 to-red-600' }
     ];
 
     const CATEGORY_LABELS = {
-      emergency: 'इमरजेंसी / ब्लड',
+      emergency: 'आपातकालीन • ब्लड एवं एम्बुलेंस',
       medical: '24×7 मेडिकल',
       doctor: 'डॉक्टर / लैब',
       restaurant: 'रेस्टोरेंट',
@@ -1035,7 +1040,8 @@
       parlour: 'पार्लर',
       buy: 'मिठाई / टिफ़िन',
       repair: 'रिपेयर',
-      csc: 'जन सेवा (CSC)'
+      csc: 'जन सेवा (CSC)',
+      other: 'अन्य'
     };
 
     const SAMPLE_OLX = [
@@ -7941,6 +7947,288 @@
       saveJSON(STORAGE_KEYS.CONFIG, cityConfig);
     }
     let bloodHeroes = loadJSON(STORAGE_KEYS.DONORS, SAMPLE_BLOOD_HEROES);
+
+    // =========================================================================
+    // LIVE APPS SCRIPT API SYNC, BLOCKED_IDS FILTER, COMPRESSOR & REPORTING
+    // =========================================================================
+    const EMPTY_LIVE_DATA = {
+      ok: true,
+      updated_at: '',
+      listings: { shops: [], home_biz: [], buy_sell: [], staff_wanted: [], job_seekers: [], var_vadhu: [] },
+      ambulances: [],
+      blood_centres: [],
+      donor_counts: {
+        by_group: {
+          'A+': { verified: 0, ready: 0 }, 'A-': { verified: 0, ready: 0 },
+          'B+': { verified: 0, ready: 0 }, 'B-': { verified: 0, ready: 0 },
+          'AB+': { verified: 0, ready: 0 }, 'AB-': { verified: 0, ready: 0 },
+          'O+': { verified: 0, ready: 0 }, 'O-': { verified: 0, ready: 0 }
+        },
+        total_verified: 0, total_ready: 0
+      },
+      blocked_ids: []
+    };
+
+    let liveApiData = loadJSON(MD_LIVE_CACHE_KEY, EMPTY_LIVE_DATA);
+    const localHiddenIds = new Set();
+
+    function getReporterId() {
+      try {
+        let id = localStorage.getItem(MD_REP_ID_KEY);
+        if (!id) {
+          id = 'rep_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+          localStorage.setItem(MD_REP_ID_KEY, id);
+        }
+        return id;
+      } catch (e) { return 'rep_anon'; }
+    }
+
+    function normNamePhoneKey(name, phone) {
+      const n = String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const d = String(phone || '').replace(/\D/g, '');
+      const p10 = d.length >= 10 ? d.slice(-10) : d;
+      return `${n}|${p10}`;
+    }
+
+    function isBlockedListing(item) {
+      const id = String(item.id || '').trim();
+      if (id && localHiddenIds.has(id)) return true;
+      const blocked = Array.isArray(liveApiData && liveApiData.blocked_ids) ? liveApiData.blocked_ids : [];
+      if (!blocked.length) return false;
+      const npKey = normNamePhoneKey(item.name || item.title, item.phone);
+      for (const b of blocked) {
+        const bs = String(b || '').trim();
+        if (!bs) continue;
+        if (id && bs === id) return true;
+        if (bs.includes('|')) {
+          const parts = bs.split('|');
+          if (normNamePhoneKey(parts[0], parts[1]) === npKey) return true;
+        }
+      }
+      return false;
+    }
+
+    function mapShopCategory(rawCat, otherCat) {
+      const c = String(rawCat || '').trim().toLowerCase();
+      if (otherCat && (!c || c === 'other' || c === 'अन्य')) return 'other';
+      const valid = new Set(['emergency','medical','doctor','restaurant','shadi','travel','parlour','buy','repair','csc','other']);
+      if (valid.has(c)) return c;
+      if (/डॉक्टर|doctor|hospital|clinic|lab/.test(c)) return 'doctor';
+      if (/शादी|shadi|lawn|tent/.test(c)) return 'shadi';
+      if (/रेस्टोरेंट|restaurant|cafe|hotel/.test(c)) return 'restaurant';
+      if (/कार|बस|travel|taxi/.test(c)) return 'travel';
+      if (/पार्लर|parlour|salon/.test(c)) return 'parlour';
+      if (/मिठाई|टिफ़िन|buy|sweet|bakery|kirana/.test(c)) return 'buy';
+      if (/रिपेयर|repair|plumber|ac|mechanic/.test(c)) return 'repair';
+      if (/मेडिकल|medical|pharmacy/.test(c)) return 'medical';
+      if (/जन सेवा|csc|cyber/.test(c)) return 'csc';
+      return 'other';
+    }
+
+    function normalizeLiveVendorItem(item, tabName) {
+      const otherCat = String(item.other_category || '').trim();
+      const cat = tabName === 'home_biz' ? 'buy' : mapShopCategory(item.category, otherCat);
+      const rawPhone = String(item.phone || '').replace(/\D/g, '');
+      const phone = rawPhone.length === 10 && /^[6-9]/.test(rawPhone) ? '91' + rawPhone : rawPhone;
+      const sub = otherCat ? (item.sub ? `${otherCat} • ${item.sub}` : otherCat) : (item.sub || item.what_made || (tabName === 'home_biz' ? 'घर से बनाएँ-बेचें' : 'लोकल सेवा'));
+      const tagline = item.tagline || item.address || [item.area, item.what_made || item.sub, item.price_range].filter(Boolean).join(' • ');
+      return {
+        id: String(item.id || (tabName + '_' + phone)),
+        name: String(item.name || '').trim(),
+        category: cat,
+        other_category: otherCat,
+        area: String(item.area || cityConfig.areas[0]).trim(),
+        sub: String(sub).trim(),
+        tagline: String(tagline || '').trim(),
+        phone,
+        rating: item.rating ? String(item.rating) : '4.8',
+        featured: Boolean(item.featured),
+        open24: Boolean(item.open24),
+        callOnly: Boolean(item.callOnly) || phone.startsWith('0') || phone.startsWith('1800'),
+        photo_url: String(item.photo_url || '').trim(),
+        _live: true,
+        _tab: tabName
+      };
+    }
+
+    function applyLiveDataToState(data) {
+      if (!data || typeof data !== 'object') return;
+      liveApiData = {
+        ...EMPTY_LIVE_DATA,
+        ...data,
+        listings: { ...EMPTY_LIVE_DATA.listings, ...(data.listings || {}) },
+        donor_counts: {
+          ...EMPTY_LIVE_DATA.donor_counts,
+          ...(data.donor_counts || {}),
+          by_group: { ...EMPTY_LIVE_DATA.donor_counts.by_group, ...((data.donor_counts && data.donor_counts.by_group) || {}) }
+        },
+        ambulances: Array.isArray(data.ambulances) ? data.ambulances : [],
+        blood_centres: Array.isArray(data.blood_centres) ? data.blood_centres : [],
+        blocked_ids: Array.isArray(data.blocked_ids) ? data.blocked_ids : []
+      };
+
+      // Rebuild vendors cleanly from untouched 570 static REAL_DEORIA_VENDORS minus blocked_ids + live shops/home_biz + local mine
+      const baseStatic = REAL_DEORIA_VENDORS.filter(v => !isBlockedListing(v));
+      const seenPhones = new Set(baseStatic.map(v => String(v.phone || '').replace(/\D/g, '')));
+      const liveShopRows = [];
+      for (const tabName of ['shops', 'home_biz']) {
+        const arr = Array.isArray(liveApiData.listings[tabName]) ? liveApiData.listings[tabName] : [];
+        arr.forEach(raw => {
+          const norm = normalizeLiveVendorItem(raw, tabName);
+          if (!norm.name || !norm.phone || isBlockedListing(norm)) return;
+          if (!seenPhones.has(norm.phone)) {
+            seenPhones.add(norm.phone);
+            liveShopRows.push(norm);
+          }
+        });
+      }
+      vendors = [...liveShopRows, ...baseStatic];
+      mergeMyPosts();
+
+      // Update visible home pillar counts smoothly if on main menu
+      ['doctor', 'shadi', 'restaurant'].forEach(catId => {
+        const el = document.querySelector(`[data-pillar-cnt="${catId}"]`);
+        if (el) el.textContent = `${vendors.filter(v => v.category === catId).length} विकल्प`;
+      });
+    }
+
+    async function refreshLiveApiData() {
+      try {
+        const res = await fetch(MD_API_URL, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.ok) return;
+        saveJSON(MD_LIVE_CACHE_KEY, data);
+        applyLiveDataToState(data);
+      } catch (e) {}
+    }
+
+    async function mdPostApi(payload) {
+      const res = await fetch(MD_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      let data;
+      try { data = JSON.parse(text); } catch (e) { throw new Error('सर्वर से अमान्य उत्तर मिला।'); }
+      if (!res.ok || !data || !data.ok) {
+        throw new Error((data && (data.error || data.message)) || 'अनुरोध पूरा नहीं हो सका। कृपया पुनः प्रयास करें।');
+      }
+      return data;
+    }
+
+    function compressImageToJpeg(file, maxWidth = 960) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type || !file.type.startsWith('image/')) return reject(new Error('कृपया सही फ़ोटो फ़ाइल चुनें।'));
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('फ़ोटो पढ़ने में त्रुटि।'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('फ़ोटो लोड नहीं हो सकी।'));
+          img.onload = () => {
+            const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            let dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+            let b64 = dataUrl.split(',')[1] || '';
+            let bytes = Math.round(b64.length * 0.75);
+            if (bytes > 250 * 1024) {
+              dataUrl = canvas.toDataURL('image/jpeg', 0.55);
+              b64 = dataUrl.split(',')[1] || '';
+              bytes = Math.round(b64.length * 0.75);
+            }
+            resolve({ dataUrl, base64: b64, kb: (bytes / 1024).toFixed(0) });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removeHiddenLiveItem(targetTab, targetId, cardEl) {
+      if (targetId) localHiddenIds.add(String(targetId));
+      if (liveApiData && liveApiData.listings && Array.isArray(liveApiData.listings[targetTab])) {
+        liveApiData.listings[targetTab] = liveApiData.listings[targetTab].filter(x => String(x.id) !== String(targetId));
+        saveJSON(MD_LIVE_CACHE_KEY, liveApiData);
+      }
+      if (cardEl && cardEl.parentNode) cardEl.remove();
+    }
+
+    function openReportModal({ targetTab, targetId, targetName, reasons, allowAutoHide, cardEl }) {
+      const shell = document.getElementById('appShell');
+      const prev = document.getElementById('mdReportModal');
+      if (prev) prev.remove();
+
+      const modal = document.createElement('div');
+      modal.id = 'mdReportModal';
+      modal.className = 'cat-drawer-backdrop';
+      modal.style.zIndex = '75';
+      const close = () => modal.remove();
+
+      modal.innerHTML = `
+        <div class="w-full rounded-t-[26px] p-4 bg-white dark:bg-slate-900 border-t border-orange-200 dark:border-orange-900/60 shadow-2xl space-y-3 text-slate-900 dark:text-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-[14.5px] text-[#c2410c] dark:text-orange-300">⚠️ रिपोर्ट / सुधार भेजें</div>
+              <div class="text-[11px] opacity-75 truncate max-w-[270px]">${escapeHTML(targetName || targetId)}</div>
+            </div>
+            <button type="button" id="repCloseBtn" class="w-8 h-8 rounded-full glass-tile text-base flex items-center justify-center">✕</button>
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-[11.5px] font-bold block">कारण चुनें *</label>
+            <select id="repReasonSel" class="gi">${reasons.map(r => `<option value="${escapeHTML(r)}">${escapeHTML(r)}</option>`).join('')}</select>
+          </div>
+          <div>
+            <label class="text-[11.5px] font-bold block">अतिरिक्त जानकारी (वैकल्पिक)</label>
+            <input id="repNoteInp" type="text" class="gi" maxlength="120" placeholder="सही नंबर या संक्षिप्त विवरण लिखें">
+          </div>
+          <div id="repMsgBox" class="text-[12px] font-bold min-h-[16px]"></div>
+          <button type="button" id="repSubmitBtn" class="w-full py-2.5 rounded-xl font-extrabold text-[13px] text-white bg-[#c2410c] active:scale-95 transition">रिपोर्ट भेजें</button>
+        </div>`;
+
+      modal.onclick = e => { if (e.target === modal) close(); };
+      shell.appendChild(modal);
+      modal.querySelector('#repCloseBtn').onclick = close;
+
+      modal.querySelector('#repSubmitBtn').onclick = async () => {
+        const btn = modal.querySelector('#repSubmitBtn');
+        const msg = modal.querySelector('#repMsgBox');
+        btn.disabled = true;
+        msg.className = 'text-[12px] font-bold text-[#c2410c]';
+        msg.textContent = '⏳ रिपोर्ट भेजी जा रही है...';
+        try {
+          const data = await mdPostApi({
+            action: 'report',
+            target_tab: targetTab,
+            target_id: String(targetId || ''),
+            target_name: String(targetName || ''),
+            reason: modal.querySelector('#repReasonSel').value,
+            note: modal.querySelector('#repNoteInp').value.trim(),
+            reporter_id: getReporterId()
+          });
+          if (allowAutoHide && data.auto_hidden === true) {
+            removeHiddenLiveItem(targetTab, targetId, cardEl);
+            showToast('✓ रिपोर्ट दर्ज — पोस्ट हटा दी गई');
+            close();
+            return;
+          }
+          msg.className = 'text-[12px] font-bold text-emerald-700 dark:text-emerald-300';
+          msg.textContent = '✓ धन्यवाद! आपकी रिपोर्ट दर्ज हो गई है।';
+          setTimeout(close, 1100);
+        } catch (err) {
+          btn.disabled = false;
+          msg.className = 'text-[12px] font-bold text-rose-600';
+          msg.textContent = '❌ ' + (err.message || 'रिपोर्ट भेजने में त्रुटि');
+        }
+      };
+    }
     let jobsList = loadJSON(STORAGE_KEYS.JOBS, SAMPLE_JOBS);
     let olxList = loadJSON(STORAGE_KEYS.OLX, SAMPLE_OLX);
     let rentalsList = loadJSON(STORAGE_KEYS.RENTALS, SAMPLE_RENTALS);
@@ -8252,14 +8540,14 @@
       const cnt = id => vendors.filter(v => v.category === id).length;
       const mk = (cls, html, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html; b.onclick = fn; return b; };
 
-      // Tier 1: Prominent Emergency SOS Banner
+      // Tier 1: Clean Emergency Desk (Blood & Ambulance)
       wrap.appendChild(mk(
-        'relative overflow-hidden w-full text-left px-3.5 py-3.5 rounded-3xl bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-lg border border-white/30 active:scale-[0.97] transition flex items-center gap-3',
+        'relative overflow-hidden w-full text-left px-3.5 py-3.5 rounded-3xl bg-gradient-to-br from-rose-600 to-red-700 text-white shadow-lg border border-white/30 active:scale-[0.97] transition flex items-center gap-3',
         `<div class="absolute inset-x-0 top-0 h-1/2 bg-white/15 pointer-events-none"></div>
          <div class="relative w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-2xl shrink-0">🚑</div>
          <div class="relative">
-           <div class="font-extrabold text-[17px] leading-tight">इमरजेंसी SOS</div>
-           <div class="text-[11px] opacity-90">एम्बुलेंस • ब्लड • पुलिस • 108/112</div>
+           <div class="font-extrabold text-[15.5px] leading-tight">आपातकालीन • ब्लड एवं एम्बुलेंस</div>
+           <div class="text-[11px] opacity-95">108 / 102 / 112 • एम्बुलेंस • ब्लड सेंटर व डोनर</div>
          </div>`,
         () => openEmergencyHub()
       ));
@@ -8273,7 +8561,7 @@
           'glass-tile rounded-3xl py-3 px-1 flex flex-col items-center gap-1.5 min-w-0 active:scale-95 transition',
           `<div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${c.grad} text-white flex items-center justify-center text-xl">${c.icon}</div>
            <div class="font-extrabold text-[12px] leading-tight text-center text-slate-900 dark:text-white">${c.title.split(' /')[0]}</div>
-           <div class="text-[10px] text-slate-500 dark:text-slate-400">${cnt(id)} विकल्प</div>`,
+           <div data-pillar-cnt="${id}" class="text-[10px] text-slate-500 dark:text-slate-400">${cnt(id)} विकल्प</div>`,
           () => selectServiceCategory(id)
         ));
       });
@@ -8572,14 +8860,24 @@
                   <div>📍 <b>निवास:</b> ${escapeHTML(c.area.split('/')[0].trim())}${c.contactRole ? ' • संपर्क: ' + escapeHTML(c.contactRole) : ''}</div>
                   ${c.family ? `<div class="text-[11px] text-slate-600 dark:text-slate-300 pt-0.5">👨‍👩‍👧 ${escapeHTML(c.family)}</div>` : ''}
                 </div>
-                <a href="${wa}" target="_blank" rel="noopener noreferrer"
-                   onclick="recordLeadClick({id:'${escapeHTML(c.id)}', name:'वर-वधू: ${escapeHTML(c.name)}', area:'${escapeHTML(c.area)}'}, 'WhatsApp', 'वर-वधू')"
-                   class="w-full py-2 px-3 rounded-xl bg-wa-green text-slate-950 font-extrabold text-[11.5px] flex items-center justify-center gap-1.5 active:scale-95 transition">
-                  ${SVG_ICONS.whatsapp}<span>फ़ोटो व बायोडाटा के लिए WhatsApp करें</span>
-                </a>`;
+                ${c.photo_url ? `<img src="${escapeHTML(c.photo_url)}" alt="${escapeHTML(c.name)}" loading="lazy" onerror="this.style.display='none'" class="w-full max-h-48 object-cover rounded-xl border border-white/40" />` : ''}
+                <div class="flex items-center gap-1.5">
+                  <a href="${wa}" target="_blank" rel="noopener noreferrer"
+                     onclick="recordLeadClick({id:'${escapeHTML(c.id)}', name:'वर-वधू: ${escapeHTML(c.name)}', area:'${escapeHTML(c.area)}'}, 'WhatsApp', 'वर-वधू')"
+                     class="flex-1 py-2 px-3 rounded-xl bg-wa-green text-slate-950 font-extrabold text-[11.5px] flex items-center justify-center gap-1.5 active:scale-95 transition">
+                    ${SVG_ICONS.whatsapp}<span>WhatsApp करें</span>
+                  </a>
+                  <button type="button" data-cls-rep="1" class="px-2.5 py-2 rounded-xl text-[10.5px] font-bold shrink-0 active:scale-95 transition" style="color:#c2410c;background:#fff7ed;border:1px solid #fed7aa;">रिपोर्ट करें</button>
+                </div>`;
+              const rBtn = card.querySelector('[data-cls-rep]');
+              if (rBtn) rBtn.onclick = () => openReportModal({
+                targetTab: 'var_vadhu', targetId: c.id, targetName: c.name, cardEl: card, allowAutoHide: true,
+                reasons: ['प्रोफ़ाइल हटाएँ (शादी तय / मेरी नहीं)', 'बिक गया / भर गया', 'फ़ेक / पैसे माँग रहे हैं', 'गलत नंबर', 'अनुचित']
+              });
             } else {
               const t = CLS_TYPES[c.type] || CLS_TYPES.sale;
               const wa = `https://wa.me/${c.phone || getCleanBotPhoneDigits()}?text=${encodeURIComponent(`नमस्ते जी 🙏,\n\nक्लासीफाइड "${c.title}" के बारे में जानकारी चाहिए थी।\n\n${getMeraReferenceSentence()}`)}`;
+              const repTab = c._tab || (c.type === 'job' ? 'staff_wanted' : 'buy_sell');
               card.innerHTML = `
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${t.cls}">${t.label}</span>
@@ -8587,13 +8885,22 @@
                   ${c.mine ? '<span class="text-[10px] font-extrabold text-wa-teal dark:text-wa-green">🌱 आपकी पोस्ट</span>' : ''}
                   ${c.demo ? '<span class="text-[10px] font-bold text-slate-500">डेमो</span>' : ''}
                 </div>
+                ${c.photo_url ? `<img src="${escapeHTML(c.photo_url)}" alt="${escapeHTML(c.title)}" loading="lazy" onerror="this.style.display='none'" class="w-full max-h-48 object-cover rounded-xl border border-white/40" />` : ''}
                 <div class="font-extrabold text-[13.5px] leading-snug text-slate-900 dark:text-white">${escapeHTML(c.title)}</div>
                 <div class="text-[12px] text-slate-600 dark:text-slate-300">${escapeHTML(c.body)} • 📍 ${escapeHTML(c.area.split('/')[0].trim())}</div>
-                <a href="${wa}" target="_blank" rel="noopener noreferrer"
-                   onclick="recordLeadClick({id:'${escapeHTML(c.id)}', name:'क्लासीफाइड: ${escapeHTML(c.title)}', area:'${escapeHTML(c.area)}'}, 'WhatsApp', 'क्लासीफाइड')"
-                   class="w-full py-2 rounded-xl bg-wa-green text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
-                  ${SVG_ICONS.whatsapp}<span>WhatsApp पर बात करें</span>
-                </a>`;
+                <div class="flex items-center gap-1.5">
+                  <a href="${wa}" target="_blank" rel="noopener noreferrer"
+                     onclick="recordLeadClick({id:'${escapeHTML(c.id)}', name:'क्लासीफाइड: ${escapeHTML(c.title)}', area:'${escapeHTML(c.area)}'}, 'WhatsApp', 'क्लासीफाइड')"
+                     class="flex-1 py-2 rounded-xl bg-wa-green text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+                    ${SVG_ICONS.whatsapp}<span>WhatsApp पर बात करें</span>
+                  </a>
+                  <button type="button" data-cls-rep="1" class="px-2.5 py-2 rounded-xl text-[10.5px] font-bold shrink-0 active:scale-95 transition" style="color:#c2410c;background:#fff7ed;border:1px solid #fed7aa;">रिपोर्ट करें</button>
+                </div>`;
+              const rBtn = card.querySelector('[data-cls-rep]');
+              if (rBtn) rBtn.onclick = () => openReportModal({
+                targetTab: repTab, targetId: c.id, targetName: c.title, cardEl: card, allowAutoHide: true,
+                reasons: ['बिक गया / भर गया', 'फ़ेक / पैसे माँग रहे हैं', 'गलत नंबर', 'अनुचित']
+              });
             }
             list.appendChild(card);
           });
@@ -8620,14 +8927,74 @@
 
     function myPosts() { return loadJSON(MYPOSTS_KEY, []); }
     function getSyncedCls() { const now = Date.now(); return syncedCls.filter(c => !c.ts || now - c.ts < CLS_EXPIRE_DAYS * 864e5); }
+    function getLiveApiClassifieds() {
+      const L = (liveApiData && liveApiData.listings) || {};
+      const out = [];
+      const normPhone = raw => {
+        const d = String(raw || '').replace(/\D/g, '');
+        return d.length === 10 && /^[6-9]/.test(d) ? '91' + d : d;
+      };
+      (L.var_vadhu || []).forEach(x => {
+        if (isBlockedListing(x)) return;
+        out.push({
+          id: String(x.id || ''), type: 'varvadhu', _tab: 'var_vadhu', _live: true,
+          gender: x.gender || 'वर', name: x.name || x.title || 'वर-वधू प्रोफ़ाइल',
+          title: x.title || x.name || '', age: x.age || '', height: x.height || '',
+          caste: x.caste || 'अन्य / जाति बंधन नहीं', gotra: x.gotra || '',
+          education: x.education || 'अन्य', eduDetail: x.edu_detail || x.eduDetail || x.education || '',
+          occupation: x.occupation || 'अन्य', jobDetail: x.job_detail || x.jobDetail || x.occupation || '',
+          manglik: x.manglik || 'पता नहीं', area: x.area || cityConfig.areas[0],
+          family: x.family || '', contactRole: x.contact_role || x.contactRole || 'परिवार',
+          body: x.body || `${x.caste || ''} • ${x.edu_detail || x.education || ''}`,
+          phone: normPhone(x.phone), photo_url: String(x.photo_url || '').trim()
+        });
+      });
+      (L.buy_sell || []).forEach(x => {
+        if (isBlockedListing(x)) return;
+        const t = String(x.type || '').toLowerCase() === 'buy' || String(x.type || '').toLowerCase() === 'buy_ad' ? 'buy_ad' : 'sale';
+        out.push({
+          id: String(x.id || ''), type: t, _tab: 'buy_sell', _live: true,
+          title: x.title || x.item || 'सामान', price: x.price || '',
+          body: x.details || x.body || x.price || '', area: x.area || cityConfig.areas[0],
+          phone: normPhone(x.phone), photo_url: String(x.photo_url || '').trim()
+        });
+      });
+      (L.staff_wanted || []).forEach(x => {
+        if (isBlockedListing(x)) return;
+        out.push({
+          id: String(x.id || ''), type: 'job', _tab: 'staff_wanted', _live: true,
+          title: x.title || 'स्टाफ़ चाहिए', price: x.salary || '',
+          body: [x.org, x.details || x.body].filter(Boolean).join(' • '),
+          area: x.area || cityConfig.areas[0], phone: normPhone(x.phone),
+          photo_url: String(x.photo_url || '').trim()
+        });
+      });
+      (L.job_seekers || []).forEach(x => {
+        if (isBlockedListing(x)) return;
+        out.push({
+          id: String(x.id || ''), type: 'job', _tab: 'job_seekers', _live: true,
+          title: x.title || 'नौकरी चाहिए', price: '',
+          body: [x.name, x.details || x.body].filter(Boolean).join(' • '),
+          area: x.area || cityConfig.areas[0], phone: normPhone(x.phone),
+          photo_url: String(x.photo_url || '').trim()
+        });
+      });
+      return out;
+    }
+
     function getClassifieds() {
-      const mine = myPosts().filter(p => p.kind === 'cls' && !p.live).map(p => ({ ...p, id: p.pid, mine: true }));
-      const live = getSyncedCls();
-      const hasLiveVv = live.some(x => x.type === 'varvadhu');
-      const hasLiveOther = live.some(x => x.type !== 'varvadhu');
+      const apiLive = getLiveApiClassifieds();
+      const seenIds = new Set(apiLive.map(x => x.id).filter(Boolean));
+      const mine = myPosts()
+        .filter(p => p.kind === 'cls' && !p.live && !seenIds.has(p.pid) && !localHiddenIds.has(p.pid))
+        .map(p => ({ ...p, id: p.pid, mine: true }));
+      const live = getSyncedCls().filter(x => !seenIds.has(x.id) && !isBlockedListing(x));
+      const allLive = [...apiLive, ...live];
+      const hasLiveVv = allLive.some(x => x.type === 'varvadhu');
+      const hasLiveOther = allLive.some(x => x.type !== 'varvadhu');
       return [
         ...mine,
-        ...live,
+        ...allLive,
         ...(hasLiveVv ? [] : DEMO_VAR_VADHU),
         ...(hasLiveOther ? [] : CLASSIFIEDS)
       ];
@@ -8989,6 +9356,7 @@
       const head = t => `<div class="flex items-center justify-between mb-3"><div class="font-extrabold text-[18px] text-wa-teal dark:text-wa-green">${t}</div><button type="button" id="gpX" aria-label="बंद करें" class="w-9 h-9 rounded-full glass-tile text-lg flex items-center justify-center">✕</button></div>`;
       const wire = () => { const x = el.querySelector('#gpX'); if (x) x.onclick = close; };
       const areaOpts = () => cityConfig.areas.map(a => `<option value="${escapeHTML(a)}" ${a === savedArea ? 'selected' : ''}>${escapeHTML(a)}</option>`).join('');
+      const honeypotHtml = '<input name="website" id="hpWebsite" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">';
       const clean10 = raw => {
         let num = String(raw || '').replace(/\D/g, '');
         if (num.length === 12 && num.startsWith('91')) num = num.slice(2);
@@ -8996,44 +9364,57 @@
         return num;
       };
 
-      const saveAndFinish = (p, formattedWaSummary) => {
-        p.t = Date.now(); p.live = false; p.sent = false;
-        const ps = myPosts();
-        ps.unshift(p);
-        saveJSON(MYPOSTS_KEY, ps.slice(0, 30));
-        flushPendingPosts();
-        mergeMyPosts();
+      const appendLivePublicItem = (tabName, publicItem) => {
+        if (!publicItem || typeof publicItem !== 'object') return;
+        if (!liveApiData.listings[tabName]) liveApiData.listings[tabName] = [];
+        liveApiData.listings[tabName] = [publicItem, ...liveApiData.listings[tabName].filter(x => String(x.id) !== String(publicItem.id))];
+        saveJSON(MD_LIVE_CACHE_KEY, liveApiData);
+        applyLiveDataToState(liveApiData);
+      };
 
-        el.innerHTML = `${head('✅ आपकी पोस्ट सेव व लाइव हो गई!')}
-          <div class="rounded-3xl p-4 bg-emerald-50/95 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-[13px] leading-relaxed space-y-2 text-slate-900 dark:text-slate-100">
-            <div>🎉 <b>बधाई हो!</b> आपकी पोस्ट आपके फ़ोन पर <b>तुरंत लाइव</b> हो गई है और उसकी श्रेणी में सबसे ऊपर दिखेगी।</div>
-            <div class="text-[12px] opacity-80">पूरे देवरिया के लिए वेरिफ़ाई व पब्लिश करने हेतु नीचे 1 टैप में तैयार विवरण WhatsApp पर भेजें:</div>
+      const renderPendingSuccess = ({ title, code, waVerifyText, noteText }) => {
+        el.innerHTML = `${head('✅ विवरण सफलतापूर्वक प्राप्त हुआ!')}
+          <div class="rounded-3xl p-4 bg-amber-50/95 dark:bg-amber-950/45 border border-amber-200 dark:border-amber-800 text-[13px] leading-relaxed space-y-2 text-slate-900 dark:text-slate-100">
+            <div class="font-extrabold text-[15px] text-amber-900 dark:text-amber-200">${escapeHTML(title)}</div>
+            <div class="px-3 py-2 rounded-2xl bg-white/90 dark:bg-slate-900 border border-amber-300 text-center">
+              <div class="text-[11px] opacity-75">आपका सत्यापन कोड</div>
+              <div class="text-[20px] font-black tracking-wider text-[#075E54] dark:text-wa-green">${escapeHTML(code)}</div>
+            </div>
+            <div class="text-[12px]">${escapeHTML(noteText)}</div>
           </div>
-          <button type="button" id="gpSeeLive" class="w-full mt-3 py-3 rounded-2xl text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition" style="background:linear-gradient(135deg,#075E54,#128C7E)">👀 अभी अपनी लाइव पोस्ट देखें</button>
-          <a target="_blank" rel="noopener noreferrer" href="${waBot(formattedWaSummary)}" class="w-full mt-2.5 py-3 px-4 rounded-2xl bg-[#25D366] text-slate-950 font-extrabold text-[13.5px] shadow-md flex items-center justify-center gap-2 active:scale-95 transition">
-            ${SVG_ICONS.whatsapp}<span>वेरिफ़िकेशन के लिए WhatsApp पर भेजें</span>
+          <a target="_blank" rel="noopener noreferrer" href="${waBot(waVerifyText)}" class="w-full mt-3 py-3.5 px-4 rounded-2xl bg-[#25D366] text-slate-950 font-extrabold text-[14px] shadow-lg flex items-center justify-center gap-2 active:scale-95 transition">
+            ${SVG_ICONS.whatsapp}<span>WhatsApp पर सत्यापित करें (${escapeHTML(code)})</span>
           </a>
+          <button type="button" id="gpAddMore" class="w-full mt-2.5 py-2 text-[12px] font-bold opacity-80">← हमारे साथ बढ़ें पर वापस</button>`;
+        wire();
+        el.querySelector('#gpAddMore').onclick = home;
+      };
+
+      const renderInstantSuccess = ({ title, code, seeFn, waSummaryText }) => {
+        el.innerHTML = `${head('✅ आपकी पोस्ट लाइव हो गई!')}
+          <div class="rounded-3xl p-4 bg-emerald-50/95 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-[13px] leading-relaxed space-y-2 text-slate-900 dark:text-slate-100">
+            <div class="font-extrabold text-[15px] text-emerald-900 dark:text-emerald-200">🎉 ${escapeHTML(title)}</div>
+            ${code ? `<div class="text-[12px] font-bold text-[#075E54] dark:text-wa-green">कोड: ${escapeHTML(code)}</div>` : ''}
+            <div class="text-[12px] opacity-85">आपकी पोस्ट तुरंत लाइव कर दी गई है और देवरिया के उपयोगकर्ताओं को दिख रही है।</div>
+          </div>
+          <button type="button" id="gpSeeLive" class="w-full mt-3 py-3 rounded-2xl text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition" style="background:linear-gradient(135deg,#075E54,#128C7E)">👀 अभी लाइव पोस्ट देखें</button>
+          ${waSummaryText ? `<a target="_blank" rel="noopener noreferrer" href="${waBot(waSummaryText)}" class="w-full mt-2.5 py-2.5 px-4 rounded-2xl bg-[#25D366] text-slate-950 font-extrabold text-[13px] shadow-sm flex items-center justify-center gap-2 active:scale-95 transition">${SVG_ICONS.whatsapp}<span>WhatsApp कॉपी भेजें (वैकल्पिक)</span></a>` : ''}
           <button type="button" id="gpAddMore" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">+ एक और पोस्ट जोड़ें</button>`;
         wire();
         el.querySelector('#gpAddMore').onclick = home;
-        el.querySelector('#gpSeeLive').onclick = () => {
-          close();
-          if (p.kind === 'vendor') {
-            navigateToCategoryListings({ category: p.cat, subFilterKw: null, subFilterLabel: null, area: null, strictFilter: false });
-          } else {
-            chatThread.innerHTML = ''; addDateChip();
-            openClassifieds(p.type);
-          }
-        };
+        el.querySelector('#gpSeeLive').onclick = () => { close(); seeFn(); };
       };
 
       const renderForm = (tileId, modeArg = null) => {
+        // 1. VAR-VADHU (tab: 'var_vadhu', required unchecked consent, NO Aadhaar, optional compressed photo, Reverse-OTP)
         if (tileId === 'varvadhu') {
+          let compressedPhoto = null;
           el.innerHTML = `${head('💑 अपना शादी बायोडाटा ऐड करें')}
             <div class="rounded-2xl p-2.5 bg-rose-50/95 dark:bg-rose-950/45 border border-rose-200 dark:border-rose-800 text-[11.5px] leading-snug mb-2 text-slate-800 dark:text-slate-100">
-              🔒 फ़ोटो अपलोड की ज़रूरत नहीं — रुचि रखने वाले परिवार सीधे आपके WhatsApp पर फ़ोटो व पूरा बायोडाटा माँगेंगे।
+              🔒 सुरक्षा नोट: आधार कार्ड या पहचान पत्र अपलोड न करें। सत्यापन केवल आपके WhatsApp से होगा।
             </div>
             <form id="vvForm" novalidate>
+              ${honeypotHtml}
               <div class="grid grid-cols-2 gap-2">
                 <div><label class="gl" for="vvGender">प्रोफ़ाइल *</label><select id="vvGender" class="gi"><option value="वर">🤵 वर (लड़का)</option><option value="वधू">👰 वधू (लड़की)</option></select></div>
                 <div><label class="gl" for="vvAge">उम्र (वर्ष) *</label><input id="vvAge" type="number" min="18" max="65" placeholder="जैसे: 26" class="gi"></div>
@@ -9064,13 +9445,30 @@
                 <div><label class="gl" for="vvRole">संपर्क व्यक्ति</label><select id="vvRole" class="gi"><option value="माता-पिता">माता-पिता</option><option value="पिताजी">पिताजी</option><option value="भाई/बहन">भाई/बहन</option><option value="स्वयं">स्वयं</option></select></div>
                 <div><label class="gl" for="vvPhone">WhatsApp नंबर *</label><input id="vvPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर"></div>
               </div>
+              <label class="gl" for="vvPhoto">फ़ोटो (वैकल्पिक — स्वचालित कंप्रेस होगी)</label>
+              <input id="vvPhoto" type="file" accept="image/*" class="gi text-xs">
+              <div id="vvPhotoPrev" class="mt-1.5"></div>
+              <label class="flex items-start gap-2 mt-3 text-[11.5px] leading-snug"><input type="checkbox" id="vvConsent" class="mt-0.5"> <span>मैं स्वेच्छा से सहमत हूँ कि यह वर-वधू बायोडाटा मेरा देवरिया वेबसाइट पर सार्वजनिक रूप से दिखेगा और इच्छुक परिवार मेरे नंबर पर संपर्क कर सकते हैं। *</span></label>
               <div id="gpErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
-              <button type="submit" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-pink-600 to-rose-600 text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">💑 बायोडाटा सेव व लाइव करें</button>
+              <button type="submit" id="vvSubBtn" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-pink-600 to-rose-600 text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">💑 बायोडाटा भेजें व कोड पाएँ</button>
               <button type="button" id="gpBack" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">← वापस</button>
             </form>`;
           wire();
           el.querySelector('#gpBack').onclick = home;
-          el.querySelector('#vvForm').onsubmit = e => {
+          el.querySelector('#vvPhoto').onchange = async e => {
+            const f = e.target.files && e.target.files[0];
+            const prev = el.querySelector('#vvPhotoPrev');
+            if (!f) { compressedPhoto = null; prev.innerHTML = ''; return; }
+            prev.innerHTML = '<div class="text-[11px] font-bold opacity-75">⏳ फ़ोटो कंप्रेस हो रही है...</div>';
+            try {
+              compressedPhoto = await compressImageToJpeg(f, 960);
+              prev.innerHTML = `<img src="${compressedPhoto.dataUrl}" class="h-24 rounded-xl border border-slate-300 object-cover"><div class="text-[10.5px] text-emerald-700 font-bold mt-0.5">✓ फ़ोटो तैयार (${compressedPhoto.kb} KB)</div>`;
+            } catch (err) {
+              compressedPhoto = null;
+              prev.innerHTML = `<div class="text-[11px] text-rose-600 font-bold">❌ ${escapeHTML(err.message)}</div>`;
+            }
+          };
+          el.querySelector('#vvForm').onsubmit = async e => {
             e.preventDefault();
             const g = id => el.querySelector('#' + id).value.trim();
             const err = m => { el.querySelector('#gpErr').textContent = m; };
@@ -9078,31 +9476,46 @@
             const num = clean10(g('vvPhone'));
             if (g('vvName').length < 2) return err('कृपया नाम / परिचय लिखें');
             if (!ageNum || ageNum < 18 || ageNum > 65) return err('सही उम्र (18–65 वर्ष) लिखें');
-            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का WhatsApp नंबर डालें');
-            const p = {
-              pid: 'vv' + Date.now().toString(36), kind: 'cls', type: 'varvadhu',
-              gender: g('vvGender'), name: g('vvName'), title: `${g('vvGender')} — ${g('vvName')} (${ageNum} वर्ष)`,
-              age: ageNum, height: g('vvHeight'), caste: g('vvCaste'), gotra: g('vvGotra'),
-              education: g('vvEdu'), eduDetail: g('vvEduDet') || g('vvEdu'),
-              occupation: g('vvOcc'), jobDetail: g('vvJobDet') || g('vvOcc'),
-              manglik: g('vvManglik'), area: g('vvArea'), family: g('vvFamily'),
-              body: `${g('vvCaste')} • ${g('vvEduDet') || g('vvEdu')} • ${g('vvJobDet') || g('vvOcc')}`,
-              contactRole: g('vvRole'), phone: '91' + num
-            };
-            const waText = `नमस्ते मेरा ${city} 🙏,\nनया शादी बायोडाटा वेरिफ़िकेशन:\nप्रोफ़ाइल: ${p.gender} — ${p.name} (${p.age} वर्ष${p.height ? ', ' + p.height : ''})\nजाति/गोत्र: ${p.caste}${p.gotra ? ' (' + p.gotra + ')' : ''}\nशिक्षा: ${p.eduDetail}\nपेशा: ${p.jobDetail}\nमांगलिक: ${p.manglik}\nक्षेत्र: ${p.area}\nपरिवार: ${p.family || 'उल्लिखित नहीं'}\nसंपर्क (${p.contactRole}): ${num}`;
-            saveAndFinish(p, waText);
+            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का भारतीय मोबाइल नंबर डालें');
+            if (!el.querySelector('#vvConsent').checked) return err('कृपया सार्वजनिक लिस्टिंग की सहमति का बॉक्स टिक करें');
+            const btn = el.querySelector('#vvSubBtn');
+            btn.disabled = true; err(''); btn.textContent = '⏳ भेजा जा रहा है...';
+            try {
+              const res = await mdPostApi({
+                action: 'submit', tab: 'var_vadhu', website: g('hpWebsite'),
+                gender: g('vvGender'), name: g('vvName'), age: ageNum, height: g('vvHeight'),
+                caste: g('vvCaste'), gotra: g('vvGotra'), education: g('vvEdu'),
+                edu_detail: g('vvEduDet') || g('vvEdu'), occupation: g('vvOcc'),
+                job_detail: g('vvJobDet') || g('vvOcc'), manglik: g('vvManglik'),
+                area: g('vvArea'), family: g('vvFamily'), contact_role: g('vvRole'),
+                phone: num, public_consent: true,
+                photo_base64: compressedPhoto ? compressedPhoto.base64 : ''
+              });
+              const code = res.id || res.code || 'VV-NEW';
+              renderPendingSuccess({
+                title: 'वर-वधू बायोडाटा सत्यापन (Reverse-OTP)',
+                code,
+                noteText: 'नीचे हरे बटन पर क्लिक करके अपने उसी WhatsApp नंबर से यह सत्यापन कोड भेजें — सत्यापन होते ही आपका बायोडाटा लाइव हो जाएगा।',
+                waVerifyText: `नमस्ते मेरा देवरिया 🙏, कृपया मेरा वर-वधू बायोडाटा सत्यापित करें। कोड: ${code}`
+              });
+            } catch (ex) {
+              btn.disabled = false; btn.textContent = '💑 बायोडाटा भेजें व कोड पाएँ';
+              err('❌ ' + ex.message);
+            }
           };
           return;
         }
 
+        // 2. SHOP / SERVICE (tab: 'shops', with अन्य custom text input, pending + SH-xxxx + WA verify)
         if (tileId === 'shop') {
           el.innerHTML = `${head('🏪 दुकान / बिज़नेस / सर्विस जोड़ें')}
             <form id="shopForm" novalidate>
+              ${honeypotHtml}
               <label class="gl" for="fName">दुकान / बिज़नेस का नाम *</label>
               <input id="fName" class="gi" maxlength="55" placeholder="जैसे: श्री गणेश मेडिकल स्टोर">
               <label class="gl" for="fCat">श्रेणी (Category) *</label>
               <select id="fCat" class="gi">
-                ${CITY_CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.title}</option>`).join('')}
+                ${CITY_CATEGORIES.filter(c => c.id !== 'other').map(c => `<option value="${c.id}">${c.icon} ${c.title}</option>`).join('')}
                 <option value="other">✨ अन्य (Other)</option>
               </select>
               <div id="catOtherWrap" class="hidden">
@@ -9118,7 +9531,7 @@
               <label class="gl" for="fPhone">WhatsApp मोबाइल नंबर *</label>
               <input id="fPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर">
               <div id="gpErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
-              <button type="submit" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-[#075E54] to-[#059669] text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🏪 सेव व लाइव करें</button>
+              <button type="submit" id="shopSubBtn" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-[#075E54] to-[#059669] text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🏪 सबमिट करें</button>
               <button type="button" id="gpBack" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">← वापस</button>
             </form>`;
           wire();
@@ -9126,7 +9539,7 @@
           const catSel = el.querySelector('#fCat');
           const otherWrap = el.querySelector('#catOtherWrap');
           catSel.onchange = () => otherWrap.classList.toggle('hidden', catSel.value !== 'other');
-          el.querySelector('#shopForm').onsubmit = e => {
+          el.querySelector('#shopForm').onsubmit = async e => {
             e.preventDefault();
             const g = id => el.querySelector('#' + id).value.trim();
             const err = m => { el.querySelector('#gpErr').textContent = m; };
@@ -9135,24 +9548,38 @@
             if (g('fName').length < 3) return err('दुकान / बिज़नेस का नाम लिखें (कम से कम 3 अक्षर)');
             if (isOther && g('fCatOther').length < 2) return err('कृपया अपनी कस्टम श्रेणी का नाम लिखें');
             if (g('fSub').length < 2) return err('बताएँ आप क्या सेवा / सामान देते हैं');
-            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का WhatsApp नंबर डालें');
-            const mappedCat = isOther ? 'csc' : g('fCat');
-            const catDisplay = isOther ? `अन्य (${g('fCatOther')})` : (CATEGORY_LABELS[mappedCat] || mappedCat);
-            const p = {
-              pid: 'sh' + Date.now().toString(36), kind: 'vendor', cat: mappedCat,
-              name: g('fName'), sub: isOther ? `${g('fCatOther')} • ${g('fSub')}` : g('fSub'),
-              area: g('fArea'), phone: '91' + num,
-              body: g('fAddr') ? `${g('fAddr')} • ${g('fSub')}` : `${g('fArea')} • ${g('fSub')}`
-            };
-            const waText = `नमस्ते मेरा ${city} 🙏,\nनई दुकान / सर्विस लिस्टिंग:\nनाम: ${p.name}\nश्रेणी: ${catDisplay}\nसेवा: ${g('fSub')}\nक्षेत्र: ${p.area}\nपता: ${g('fAddr') || p.area}\nWhatsApp नंबर: ${num}`;
-            saveAndFinish(p, waText);
+            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का भारतीय मोबाइल नंबर डालें');
+            const btn = el.querySelector('#shopSubBtn');
+            btn.disabled = true; err(''); btn.textContent = '⏳ भेजा जा रहा है...';
+            try {
+              const res = await mdPostApi({
+                action: 'submit', tab: 'shops', website: g('hpWebsite'),
+                name: g('fName'), category: isOther ? 'other' : g('fCat'),
+                other_category: isOther ? g('fCatOther') : '',
+                sub: g('fSub'), area: g('fArea'), address: g('fAddr'),
+                tagline: g('fAddr') ? `${g('fAddr')} • ${g('fSub')}` : `${g('fArea')} • ${g('fSub')}`,
+                phone: num
+              });
+              const code = res.id || res.code || 'SH-NEW';
+              renderPendingSuccess({
+                title: 'दुकान / सर्विस सत्यापन के लिए दर्ज',
+                code,
+                noteText: 'सत्यापन के बाद आपकी दुकान पूरे देवरिया की लिस्ट में दिखने लगेगी। तुरंत सत्यापन के लिए नीचे क्लिक करें:',
+                waVerifyText: `नमस्ते मेरा देवरिया 🙏, कृपया मेरी दुकान / सर्विस लिस्टिंग सत्यापित करें।\nकोड: ${code}\nनाम: ${g('fName')}\nक्षेत्र: ${g('fArea')}`
+              });
+            } catch (ex) {
+              btn.disabled = false; btn.textContent = '🏪 सबमिट करें';
+              err('❌ ' + ex.message);
+            }
           };
           return;
         }
 
+        // 3. HOME BUSINESS (tab: 'home_biz', pending + HB-xxxx + WA verify)
         if (tileId === 'homebiz') {
           el.innerHTML = `${head('🏡 घर से बनाएँ-बेचें जोड़ें')}
             <form id="hbForm" novalidate>
+              ${honeypotHtml}
               <label class="gl" for="hName">आपका / होम बिज़नेस का नाम *</label>
               <input id="hName" class="gi" maxlength="50" placeholder="जैसे: सुमन होम किचन / अचार">
               <label class="gl" for="hWhat">क्या बनाते / बेचते हैं? *</label>
@@ -9164,36 +9591,49 @@
               <label class="gl" for="hPhone">WhatsApp नंबर *</label>
               <input id="hPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर">
               <div id="gpErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
-              <button type="submit" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🏡 सेव व लाइव करें</button>
+              <button type="submit" id="hbSubBtn" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🏡 सबमिट करें</button>
               <button type="button" id="gpBack" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">← वापस</button>
             </form>`;
           wire();
           el.querySelector('#gpBack').onclick = home;
-          el.querySelector('#hbForm').onsubmit = e => {
+          el.querySelector('#hbForm').onsubmit = async e => {
             e.preventDefault();
             const g = id => el.querySelector('#' + id).value.trim();
             const err = m => { el.querySelector('#gpErr').textContent = m; };
             const num = clean10(g('hPhone'));
             if (g('hName').length < 2) return err('अपना नाम लिखें');
             if (g('hWhat').length < 3) return err('बताएँ आप क्या बनाते / बेचते हैं');
-            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का WhatsApp नंबर डालें');
-            const pricePart = g('hPrice') ? ` • दाम: ${g('hPrice')}` : '';
-            const p = {
-              pid: 'hb' + Date.now().toString(36), kind: 'vendor', cat: 'buy',
-              name: g('hName'), sub: `होम बिज़नेस • ${g('hWhat')}`,
-              area: g('hArea'), phone: '91' + num,
-              body: `${g('hArea')} • ${g('hWhat')}${pricePart}`
-            };
-            const waText = `नमस्ते मेरा ${city} 🙏,\nनया "घर से बनाएँ-बेचें" होम बिज़नेस:\nनाम: ${p.name}\nउत्पाद/सेवा: ${g('hWhat')}\nदाम/रेंज: ${g('hPrice') || 'बातचीत से'}\nक्षेत्र: ${p.area}\nWhatsApp नंबर: ${num}`;
-            saveAndFinish(p, waText);
+            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का भारतीय मोबाइल नंबर डालें');
+            const btn = el.querySelector('#hbSubBtn');
+            btn.disabled = true; err(''); btn.textContent = '⏳ भेजा जा रहा है...';
+            try {
+              const res = await mdPostApi({
+                action: 'submit', tab: 'home_biz', website: g('hpWebsite'),
+                name: g('hName'), what_made: g('hWhat'), sub: g('hWhat'),
+                price_range: g('hPrice'), area: g('hArea'), phone: num
+              });
+              const code = res.id || res.code || 'HB-NEW';
+              renderPendingSuccess({
+                title: 'होम बिज़नेस सत्यापन के लिए दर्ज',
+                code,
+                noteText: 'सत्यापन होते ही आपका होम बिज़नेस लाइव हो जाएगा। नीचे 1 टैप में सत्यापित करें:',
+                waVerifyText: `नमस्ते मेरा देवरिया 🙏, कृपया मेरा "घर से बनाएँ-बेचें" होम बिज़नेस सत्यापित करें।\nकोड: ${code}\nनाम: ${g('hName')}\nउत्पाद: ${g('hWhat')}`
+              });
+            } catch (ex) {
+              btn.disabled = false; btn.textContent = '🏡 सबमिट करें';
+              err('❌ ' + ex.message);
+            }
           };
           return;
         }
 
+        // 4 & 5. STAFF WANTED (tab: 'staff_wanted') & JOB SEEKERS (tab: 'job_seekers') — instant-live append public_item
         if (tileId === 'needstaff' || tileId === 'needjob') {
           const isHiring = tileId === 'needstaff';
+          const tabName = isHiring ? 'staff_wanted' : 'job_seekers';
           el.innerHTML = `${head(isHiring ? '👥 स्टाफ़ चाहिए (Hiring)' : '💼 नौकरी चाहिए (Job Seeker)')}
             <form id="jobForm" novalidate>
+              ${honeypotHtml}
               <label class="gl" for="jTitle">${isHiring ? 'किस पद / काम के लिए स्टाफ़ चाहिए? *' : 'आप कौन-सा काम करना चाहते हैं? *'}</label>
               <input id="jTitle" class="gi" maxlength="55" placeholder="${isHiring ? 'जैसे: दुकान सेल्समैन / कंप्यूटर ऑपरेटर' : 'जैसे: अकाउंटेंट / ड्राइवर / रिसेप्शनिस्ट'}">
               <label class="gl" for="jOrg">${isHiring ? 'दुकान / संस्था का नाम *' : 'आपका पूरा नाम *'}</label>
@@ -9205,12 +9645,12 @@
               <label class="gl" for="jPhone">WhatsApp मोबाइल नंबर *</label>
               <input id="jPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर">
               <div id="gpErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
-              <button type="submit" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r ${isHiring ? 'from-sky-600 to-blue-700' : 'from-indigo-600 to-violet-700'} text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">${isHiring ? '👥 स्टाफ़ पोस्ट लाइव करें' : '💼 नौकरी प्रोफ़ाइल लाइव करें'}</button>
+              <button type="submit" id="jobSubBtn" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r ${isHiring ? 'from-sky-600 to-blue-700' : 'from-indigo-600 to-violet-700'} text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">${isHiring ? '👥 स्टाफ़ पोस्ट लाइव करें' : '💼 नौकरी प्रोफ़ाइल लाइव करें'}</button>
               <button type="button" id="gpBack" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">← वापस</button>
             </form>`;
           wire();
           el.querySelector('#gpBack').onclick = home;
-          el.querySelector('#jobForm').onsubmit = e => {
+          el.querySelector('#jobForm').onsubmit = async e => {
             e.preventDefault();
             const g = id => el.querySelector('#' + id).value.trim();
             const err = m => { el.querySelector('#gpErr').textContent = m; };
@@ -9218,22 +9658,50 @@
             if (g('jTitle').length < 3) return err('पद / काम का विवरण लिखें');
             if (g('jOrg').length < 2) return err(isHiring ? 'दुकान / संस्था का नाम लिखें' : 'अपना नाम लिखें');
             if (g('jDetail').length < 3) return err('सैलरी / अनुभव का विवरण लिखें');
-            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का WhatsApp नंबर डालें');
-            const tag = isHiring ? 'स्टाफ़ चाहिए' : 'नौकरी चाहिए';
-            const p = {
-              pid: 'jb' + Date.now().toString(36), kind: 'cls', type: 'job',
-              title: `[${tag}] ${g('jTitle')} — ${g('jOrg')}`,
-              body: g('jDetail'), area: g('jArea'), phone: '91' + num
-            };
-            const waText = `नमस्ते मेरा ${city} 🙏,\nनई ${tag} पोस्ट:\nपद/कार्य: ${g('jTitle')}\n${isHiring ? 'दुकान/संस्था' : 'नाम'}: ${g('jOrg')}\nविवरण: ${g('jDetail')}\nक्षेत्र: ${p.area}\nWhatsApp नंबर: ${num}`;
-            saveAndFinish(p, waText);
+            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का भारतीय मोबाइल नंबर डालें');
+            const btn = el.querySelector('#jobSubBtn');
+            btn.disabled = true; err(''); btn.textContent = '⏳ लाइव किया जा रहा है...';
+            try {
+              const res = await mdPostApi({
+                action: 'submit', tab: tabName, website: g('hpWebsite'),
+                title: g('jTitle'),
+                org: isHiring ? g('jOrg') : '',
+                name: isHiring ? g('jOrg') : g('jOrg'),
+                details: g('jDetail'), area: g('jArea'), phone: num
+              });
+              const pub = res.public_item || {
+                id: res.id || (tabName + '_' + Date.now().toString(36)),
+                title: g('jTitle'), org: g('jOrg'), name: g('jOrg'),
+                details: g('jDetail'), area: g('jArea'), phone: '91' + num
+              };
+              if (String(res.status || 'APPROVED').toUpperCase() === 'PENDING') {
+                renderPendingSuccess({
+                  title: isHiring ? 'स्टाफ़ पोस्ट सत्यापन के लिए दर्ज' : 'नौकरी प्रोफ़ाइल सत्यापन के लिए दर्ज',
+                  code: res.id || 'JB-NEW',
+                  noteText: 'सत्यापन होते ही आपकी पोस्ट नौकरी/स्टाफ़ सेक्शन में दिखने लगेगी।',
+                  waVerifyText: `नमस्ते मेरा देवरिया 🙏, कृपया मेरी ${isHiring ? 'स्टाफ़' : 'नौकरी'} पोस्ट सत्यापित करें। कोड: ${res.id || ''}`
+                });
+              } else {
+                appendLivePublicItem(tabName, pub);
+                renderInstantSuccess({
+                  title: isHiring ? 'स्टाफ़ पोस्ट लाइव हो गई!' : 'नौकरी प्रोफ़ाइल लाइव हो गई!',
+                  code: res.id || '',
+                  seeFn: () => { chatThread.innerHTML = ''; addDateChip(); openClassifieds('job'); }
+                });
+              }
+            } catch (ex) {
+              btn.disabled = false; btn.textContent = isHiring ? '👥 स्टाफ़ पोस्ट लाइव करें' : '💼 नौकरी प्रोफ़ाइल लाइव करें';
+              err('❌ ' + ex.message);
+            }
           };
           return;
         }
 
+        // Rent quick form (mapped via buy_sell or local classified)
         if (tileId === 'rent') {
           el.innerHTML = `${head('🏠 किराया / प्रॉपर्टी विज्ञापन')}
             <form id="rentForm" novalidate>
+              ${honeypotHtml}
               <label class="gl" for="rTitle">शीर्षक (कमरा / फ़्लैट / दुकान) *</label>
               <input id="rTitle" class="gi" maxlength="60" placeholder="जैसे: 2 BHK फ़ैमिली फ़्लैट किराये पर">
               <label class="gl" for="rPrice">किराया / कीमत *</label>
@@ -9245,38 +9713,41 @@
               <label class="gl" for="rPhone">WhatsApp मोबाइल नंबर *</label>
               <input id="rPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर">
               <div id="gpErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
-              <button type="submit" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🏠 किराया पोस्ट लाइव करें</button>
+              <button type="submit" id="rSubBtn" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🏠 किराया पोस्ट लाइव करें</button>
               <button type="button" id="gpBack" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">← वापस</button>
             </form>`;
           wire();
           el.querySelector('#gpBack').onclick = home;
-          el.querySelector('#rentForm').onsubmit = e => {
+          el.querySelector('#rentForm').onsubmit = async e => {
             e.preventDefault();
             const g = id => el.querySelector('#' + id).value.trim();
             const err = m => { el.querySelector('#gpErr').textContent = m; };
             const num = clean10(g('rPhone'));
             if (g('rTitle').length < 3) return err('शीर्षक लिखें');
             if (g('rPrice').length < 2) return err('किराया / कीमत लिखें');
-            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का WhatsApp नंबर डालें');
-            const p = {
-              pid: 'rn' + Date.now().toString(36), kind: 'cls', type: 'rent',
-              title: g('rTitle'), price: g('rPrice'),
-              body: g('rDetail') || g('rPrice'), area: g('rArea'), phone: '91' + num
-            };
-            const waText = `नमस्ते मेरा ${city} 🙏,\nनई किराया / प्रॉपर्टी पोस्ट:\nशीर्षक: ${p.title}\nकिराया/कीमत: ${p.price}\nविवरण: ${p.body}\nक्षेत्र: ${p.area}\nWhatsApp नंबर: ${num}`;
-            saveAndFinish(p, waText);
+            if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का भारतीय मोबाइल नंबर डालें');
+            const p = { pid: 'rn' + Date.now().toString(36), kind: 'cls', type: 'rent', title: g('rTitle'), price: g('rPrice'), body: g('rDetail') || g('rPrice'), area: g('rArea'), phone: '91' + num, t: Date.now(), live: false, sent: false };
+            const ps = myPosts(); ps.unshift(p); saveJSON(MYPOSTS_KEY, ps.slice(0, 30));
+            renderInstantSuccess({
+              title: 'किराया / प्रॉपर्टी विज्ञापन सेव हो गया!',
+              code: p.pid,
+              seeFn: () => { chatThread.innerHTML = ''; addDateChip(); openClassifieds('rent'); },
+              waSummaryText: `नमस्ते मेरा ${city} 🙏,\nनई किराया / प्रॉपर्टी पोस्ट:\nशीर्षक: ${p.title}\nकिराया: ${p.price}\nविवरण: ${p.body}\nक्षेत्र: ${p.area}\nWhatsApp: ${num}`
+            });
           };
           return;
         }
 
-        // Buy / Sell (OLX-style with Buy/Sell toggle)
-        let bsMode = modeArg === 'buy_ad' ? 'buy_ad' : 'sale';
+        // 6. BUY / SELL (tab: 'buy_sell', type: 'buy'|'sell', <canvas> JPEG compression for sell, APPROVED->instant / PENDING->card)
+        let bsMode = modeArg === 'buy_ad' || modeArg === 'buy' ? 'buy' : 'sell';
+        let bsPhoto = null;
         el.innerHTML = `${head('🔄 खरीदें / बेचें (OLX स्टाइल)')}
           <div class="grid grid-cols-2 gap-2 mb-2">
             <button type="button" id="bsToggleSell" class="py-2.5 rounded-2xl font-extrabold text-xs border transition">🏷️ बेचना है (Sell)</button>
             <button type="button" id="bsToggleBuy" class="py-2.5 rounded-2xl font-extrabold text-xs border transition">🛍️ खरीदना है (Buy)</button>
           </div>
           <form id="bsForm" novalidate>
+            ${honeypotHtml}
             <label class="gl" for="bsItem">सामान का नाम *</label>
             <input id="bsItem" class="gi" maxlength="55" placeholder="जैसे: Honda Activa 6G 2022 / Samsung मोबाइल">
             <label class="gl" for="bsPrice">दाम / बजट (₹) *</label>
@@ -9285,10 +9756,15 @@
             <select id="bsArea" class="gi">${areaOpts()}</select>
             <label class="gl" for="bsDet">विवरण (मॉडल, कंडीशन)</label>
             <input id="bsDet" class="gi" maxlength="120" placeholder="संक्षिप्त जानकारी लिखें">
+            <div id="bsPhotoWrap">
+              <label class="gl" for="bsPhoto">सामान की फ़ोटो (वैकल्पिक — स्वचालित JPEG कंप्रेस)</label>
+              <input id="bsPhoto" type="file" accept="image/*" class="gi text-xs">
+              <div id="bsPhotoPrev" class="mt-1.5"></div>
+            </div>
             <label class="gl" for="bsPhone">WhatsApp मोबाइल नंबर *</label>
             <input id="bsPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर">
             <div id="gpErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
-            <button type="submit" id="bsSubmitBtn" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-[#075E54] to-[#059669] text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🔄 विज्ञापन लाइव करें</button>
+            <button type="submit" id="bsSubmitBtn" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-[#075E54] to-[#059669] text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🔄 विज्ञापन सबमिट करें</button>
             <button type="button" id="gpBack" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">← वापस</button>
           </form>`;
         wire();
@@ -9296,61 +9772,87 @@
         const paintToggle = () => {
           const bSell = el.querySelector('#bsToggleSell');
           const bBuy = el.querySelector('#bsToggleBuy');
-          bSell.className = bsMode === 'sale'
+          bSell.className = bsMode === 'sell'
             ? 'py-2.5 rounded-2xl font-extrabold text-xs bg-[#075E54] text-white border border-[#075E54] shadow-sm transition'
             : 'py-2.5 rounded-2xl font-extrabold text-xs bg-amber-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-amber-200 dark:border-slate-700 transition';
-          bBuy.className = bsMode === 'buy_ad'
+          bBuy.className = bsMode === 'buy'
             ? 'py-2.5 rounded-2xl font-extrabold text-xs bg-[#075E54] text-white border border-[#075E54] shadow-sm transition'
             : 'py-2.5 rounded-2xl font-extrabold text-xs bg-sky-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-sky-200 dark:border-slate-700 transition';
-          el.querySelector('#bsSubmitBtn').textContent = bsMode === 'sale' ? '🏷️ बेचने का विज्ञापन लाइव करें' : '🛍️ खरीदने की ज़रूरत लाइव करें';
+          el.querySelector('#bsPhotoWrap').classList.toggle('hidden', bsMode !== 'sell');
+          el.querySelector('#bsSubmitBtn').textContent = bsMode === 'sell' ? '🏷️ बेचने का विज्ञापन पोस्ट करें' : '🛍️ खरीदने की ज़रूरत पोस्ट करें';
         };
-        el.querySelector('#bsToggleSell').onclick = () => { bsMode = 'sale'; paintToggle(); };
-        el.querySelector('#bsToggleBuy').onclick = () => { bsMode = 'buy_ad'; paintToggle(); };
+        el.querySelector('#bsToggleSell').onclick = () => { bsMode = 'sell'; paintToggle(); };
+        el.querySelector('#bsToggleBuy').onclick = () => { bsMode = 'buy'; bsPhoto = null; el.querySelector('#bsPhotoPrev').innerHTML = ''; paintToggle(); };
         paintToggle();
-        el.querySelector('#bsForm').onsubmit = e => {
+
+        el.querySelector('#bsPhoto').onchange = async e => {
+          const f = e.target.files && e.target.files[0];
+          const prev = el.querySelector('#bsPhotoPrev');
+          if (!f) { bsPhoto = null; prev.innerHTML = ''; return; }
+          prev.innerHTML = '<div class="text-[11px] font-bold opacity-75">⏳ फ़ोटो कंप्रेस हो रही है...</div>';
+          try {
+            bsPhoto = await compressImageToJpeg(f, 960);
+            prev.innerHTML = `<img src="${bsPhoto.dataUrl}" class="h-24 rounded-xl border border-slate-300 object-cover"><div class="text-[10.5px] text-emerald-700 font-bold mt-0.5">✓ फ़ोटो तैयार (${bsPhoto.kb} KB)</div>`;
+          } catch (err) {
+            bsPhoto = null;
+            prev.innerHTML = `<div class="text-[11px] text-rose-600 font-bold">❌ ${escapeHTML(err.message)}</div>`;
+          }
+        };
+
+        el.querySelector('#bsForm').onsubmit = async e => {
           e.preventDefault();
           const g = id => el.querySelector('#' + id).value.trim();
           const err = m => { el.querySelector('#gpErr').textContent = m; };
           const num = clean10(g('bsPhone'));
           if (g('bsItem').length < 3) return err('सामान का नाम लिखें');
           if (g('bsPrice').length < 2) return err('दाम / बजट लिखें');
-          if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का WhatsApp नंबर डालें');
-          const modeLbl = bsMode === 'sale' ? 'बेचें (Sell)' : 'खरीदें (Buy)';
-          const p = {
-            pid: 'bs' + Date.now().toString(36), kind: 'cls', type: bsMode,
-            title: g('bsItem'), price: g('bsPrice'),
-            body: g('bsDet') || `${modeLbl} • ${g('bsPrice')}`, area: g('bsArea'), phone: '91' + num
-          };
-          const waText = `नमस्ते मेरा ${city} 🙏,\nनई ${modeLbl} पोस्ट:\nसामान: ${p.title}\nदाम/बजट: ${p.price}\nविवरण: ${p.body}\nक्षेत्र: ${p.area}\nWhatsApp नंबर: ${num}`;
-          saveAndFinish(p, waText);
+          if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का भारतीय मोबाइल नंबर डालें');
+          const btn = el.querySelector('#bsSubmitBtn');
+          btn.disabled = true; err(''); btn.textContent = '⏳ भेजा जा रहा है...';
+          try {
+            const res = await mdPostApi({
+              action: 'submit', tab: 'buy_sell', website: g('hpWebsite'),
+              type: bsMode, title: g('bsItem'), price: g('bsPrice'),
+              area: g('bsArea'), details: g('bsDet'), phone: num,
+              photo_base64: bsMode === 'sell' && bsPhoto ? bsPhoto.base64 : ''
+            });
+            const status = String(res.status || '').toUpperCase();
+            if (status === 'APPROVED') {
+              const pub = res.public_item || {
+                id: res.id || ('bs_' + Date.now().toString(36)),
+                type: bsMode, title: g('bsItem'), price: g('bsPrice'),
+                details: g('bsDet'), area: g('bsArea'), phone: '91' + num,
+                photo_url: res.photo_url || ''
+              };
+              appendLivePublicItem('buy_sell', pub);
+              renderInstantSuccess({
+                title: bsMode === 'sell' ? 'बिक्री विज्ञापन लाइव हो गया!' : 'खरीद ज़रूरत लाइव हो गई!',
+                code: res.id || '',
+                seeFn: () => { chatThread.innerHTML = ''; addDateChip(); openClassifieds(bsMode === 'buy' ? 'buy_ad' : 'sale'); }
+              });
+            } else {
+              const code = res.id || res.code || 'BS-NEW';
+              renderPendingSuccess({
+                title: 'विज्ञापन सत्यापन के लिए दर्ज',
+                code,
+                noteText: 'सत्यापन पूरा होते ही आपका विज्ञापन खरीदें/बेचें सेक्शन में दिखने लगेगा।',
+                waVerifyText: `नमस्ते मेरा देवरिया 🙏, कृपया मेरा खरीदें/बेचें विज्ञापन सत्यापित करें।\nकोड: ${code}\nसामान: ${g('bsItem')}`
+              });
+            }
+          } catch (ex) {
+            btn.disabled = false; paintToggle();
+            err('❌ ' + ex.message);
+          }
         };
       };
 
       const home = () => {
-        const posts = myPosts();
-        const mineHtml = posts.length ? `
-          <div class="rounded-3xl p-3 bg-emerald-50/90 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/60 mt-3">
-            <div class="text-[12px] font-extrabold mb-1.5 text-emerald-900 dark:text-emerald-200">मेरी लाइव पोस्ट (${posts.length})</div>
-            <div class="space-y-1.5">
-              ${posts.map(p => `
-                <div class="bg-white/90 dark:bg-slate-900/80 rounded-2xl px-3 py-2 flex items-center gap-2 border border-emerald-100 dark:border-slate-700">
-                  <div class="min-w-0 flex-1">
-                    <div class="font-bold text-[12.5px] truncate">${escapeHTML(p.name || p.title)}</div>
-                    <div class="text-[10.5px] text-emerald-700 dark:text-emerald-300 font-bold">✓ आपके फ़ोन पर लाइव</div>
-                  </div>
-                  <button type="button" data-open="${p.pid}" class="text-[11px] font-bold text-wa-teal dark:text-wa-green px-2 py-1 rounded-lg bg-emerald-100/80 dark:bg-emerald-900/50">देखें</button>
-                  <button type="button" data-del="${p.pid}" class="text-[11px] font-bold text-rose-600 px-1.5 py-1">हटाएँ</button>
-                </div>
-              `).join('')}
-            </div>
-          </div>` : '';
-
         const topMsg = `नमस्ते मेरा ${city} 🙏,\nमैं अपनी दुकान / सर्विस को "टॉप पर दिखें (Featured)" करवाना चाहता/चाहती हूँ।`;
         const repMsg = `नमस्ते मेरा ${city} 🙏,\nमैं अपने मोहल्ले का प्रतिनिधि बनना चाहता/चाहती हूँ।`;
 
         el.innerHTML = `${head('🌱 हमारे साथ बढ़ें')}
           <div class="rounded-2xl p-3 bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-[12px] leading-relaxed mb-3 text-slate-800 dark:text-slate-100">
-            देवरिया का अपना मुफ़्त लोकल मंच। नीचे किसी भी विकल्प पर टैप करके फ़ॉर्म भरें — आपकी पोस्ट <b>तुरंत लाइव</b> हो जाएगी।
+            देवरिया का अपना मुफ़्त लोकल मंच। नीचे किसी भी विकल्प पर टैप करके फ़ॉर्म भरें और अपनी जानकारी सीधे लाइव करें।
           </div>
           <div class="text-[12px] font-extrabold mb-2">क्या जोड़ना चाहते हैं?</div>
           <div class="grid grid-cols-2 gap-2">
@@ -9362,7 +9864,6 @@
               </button>
             `).join('')}
           </div>
-          ${mineHtml}
           <div class="text-[12px] font-extrabold mt-4 mb-2">और तेज़ बढ़ें</div>
           <div class="space-y-2">
             <a target="_blank" rel="noopener noreferrer" href="${waBot(topMsg)}" class="bg-amber-50/95 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 rounded-2xl p-3 flex items-center gap-3 block active:scale-95 transition text-slate-900 dark:text-slate-100">
@@ -9385,17 +9886,6 @@
 
         wire();
         el.querySelectorAll('[data-grow]').forEach(b => b.onclick = () => renderForm(b.dataset.grow));
-        el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
-          saveJSON(MYPOSTS_KEY, myPosts().filter(p => p.pid !== b.dataset.del));
-          mergeMyPosts(); home(); showToast('पोस्ट हटा दी गई');
-        });
-        el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
-          const p = myPosts().find(x => x.pid === b.dataset.open);
-          if (!p) return;
-          close();
-          if (p.kind === 'vendor') navigateToCategoryListings({ category: p.cat });
-          else { chatThread.innerHTML = ''; addDateChip(); openClassifieds(p.type); }
-        });
       };
 
       if (directTileId) return renderForm(directTileId, presetSubMode);
@@ -9653,39 +10143,310 @@
     // =========================================================================
     // 9. 🚨 EMERGENCY + SUB-CATEGORY + AREA + DIRECTORY CARDS
     // =========================================================================
+    function openEmergencyFormOverlay(mode) {
+      const shell = document.getElementById('appShell');
+      const prev = document.getElementById('emFormOverlay');
+      if (prev) prev.remove();
+      const el = document.createElement('div');
+      el.id = 'emFormOverlay';
+      el.className = 'gp';
+      shell.appendChild(el);
+      const close = () => el.remove();
+      const waBot = txt => `https://wa.me/${getCleanBotPhoneDigits()}?text=${encodeURIComponent(txt)}`;
+      const areaOpts = cityConfig.areas.map(a => `<option value="${escapeHTML(a)}" ${a === savedArea ? 'selected' : ''}>${escapeHTML(a)}</option>`).join('');
+      const bgGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+      const clean10 = raw => {
+        let num = String(raw || '').replace(/\D/g, '');
+        if (num.length === 12 && num.startsWith('91')) num = num.slice(2);
+        if (num.length === 11 && num[0] === '0') num = num.slice(1);
+        return num;
+      };
+      const head = t => `<div class="flex items-center justify-between mb-3"><div class="font-extrabold text-[17px] text-rose-700 dark:text-rose-300">${t}</div><button type="button" id="emX" class="w-9 h-9 rounded-full glass-tile text-lg flex items-center justify-center">✕</button></div>`;
+
+      if (mode === 'donor') {
+        el.innerHTML = `${head('🩸 रक्तदाता बनें (Volunteer Donor)')}
+          <form id="donorRegForm" novalidate>
+            <input name="website" id="dHp" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+            <label class="gl" for="dName">पूरा नाम *</label>
+            <input id="dName" class="gi" maxlength="50" placeholder="आपका नाम">
+            <label class="gl" for="dPhone">WhatsApp मोबाइल नंबर *</label>
+            <input id="dPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर">
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="gl" for="dGroup">ब्लड ग्रुप *</label><select id="dGroup" class="gi">${bgGroups.map(g => `<option value="${g}">${g}</option>`).join('')}</select></div>
+              <div><label class="gl" for="dGender">लिंग (रिकवरी रिमाइंडर हेतु) *</label><select id="dGender" class="gi"><option value="male">पुरुष (90 दिन)</option><option value="female">महिला (120 दिन)</option></select></div>
+            </div>
+            <label class="gl" for="dArea">क्षेत्र *</label>
+            <select id="dArea" class="gi">${areaOpts}</select>
+            <label class="gl" for="dLastDate">पिछला रक्तदान दिनांक (वैकल्पिक)</label>
+            <input id="dLastDate" type="date" class="gi">
+            <label class="flex items-start gap-2 mt-3 text-[11.5px] leading-snug"><input type="checkbox" id="dConsent" class="mt-0.5"> <span>मैं स्वैच्छिक रूप से रक्तदान हेतु जुड़ रहा/रही हूँ; मेरा नंबर सार्वजनिक वेबसाइट पर नहीं दिखाया जाएगा, केवल सत्यापन व ज़रूरत पर संपर्क के लिए सुरक्षित रखा जाएगा। *</span></label>
+            <div id="emErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
+            <button type="submit" id="dSubBtn" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-[#075E54] to-[#059669] text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🩸 स्वैच्छिक रक्तदाता पंजीकरण करें</button>
+          </form>`;
+        el.querySelector('#emX').onclick = close;
+        el.querySelector('#donorRegForm').onsubmit = async e => {
+          e.preventDefault();
+          const g = id => el.querySelector('#' + id).value.trim();
+          const err = m => { el.querySelector('#emErr').textContent = m; };
+          const num = clean10(g('dPhone'));
+          if (g('dName').length < 2) return err('कृपया अपना नाम लिखें');
+          if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का भारतीय मोबाइल नंबर डालें');
+          if (!el.querySelector('#dConsent').checked) return err('कृपया सहमति का बॉक्स टिक करें');
+          const btn = el.querySelector('#dSubBtn');
+          btn.disabled = true; err(''); btn.textContent = '⏳ पंजीकरण हो रहा है...';
+          try {
+            const res = await mdPostApi({
+              action: 'donor_register', website: g('dHp'),
+              name: g('dName'), phone: num, blood_group: g('dGroup'),
+              area: g('dArea'), gender: g('dGender'),
+              last_donated_date: g('dLastDate'), consent: true
+            });
+            const code = res.id || res.code || 'BD-NEW';
+            el.innerHTML = `${head('✅ रक्तदाता पंजीकरण दर्ज!')}
+              <div class="rounded-3xl p-4 bg-emerald-50/95 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 space-y-2.5 text-[12.5px] leading-relaxed">
+                <div class="px-3 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-300 text-center">
+                  <div class="text-[11px] opacity-75">आपका रक्तदाता कोड</div>
+                  <div class="text-[20px] font-black text-[#075E54] dark:text-wa-green">${escapeHTML(code)}</div>
+                </div>
+                <div><b>1)</b> नीचे बटन से WhatsApp पर <b>Verify ${escapeHTML(code)}</b> भेजें।</div>
+                <div><b>2)</b> हमारे नंबर <b>+91 91402 91472</b> को फ़ोन में सेव रखें ताकि आपात सूचना पहुँच सके।</div>
+              </div>
+              <a target="_blank" rel="noopener noreferrer" href="${waBot(`Verify ${code}`)}" class="w-full mt-3 py-3 px-4 rounded-2xl bg-[#25D366] text-slate-950 font-extrabold text-[13.5px] shadow-md flex items-center justify-center gap-2 active:scale-95 transition">${SVG_ICONS.whatsapp}<span>WhatsApp पर Verify ${escapeHTML(code)} भेजें</span></a>
+              <a href="mera-deoria.vcf" download="mera-deoria.vcf" class="w-full mt-2 py-2.5 px-4 rounded-2xl bg-[#075E54] text-white font-extrabold text-[12.5px] flex items-center justify-center gap-2 active:scale-95 transition">📥 +91 91402 91472 सेव करें (.vcf)</a>
+              <button type="button" id="emDoneClose" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">बंद करें</button>`;
+            el.querySelector('#emX').onclick = close;
+            el.querySelector('#emDoneClose').onclick = close;
+          } catch (ex) {
+            btn.disabled = false; btn.textContent = '🩸 स्वैच्छिक रक्तदाता पंजीकरण करें';
+            err('❌ ' + ex.message);
+          }
+        };
+        return;
+      }
+
+      // mode === 'request' (Live Expiring Blood Ticket)
+      let slipPhoto = null;
+      el.innerHTML = `${head('🚨 ब्लड अनुरोध बनाएँ (लाइव टिकट)')}
+        <form id="bloodReqForm" novalidate>
+          <input name="website" id="bHp" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="gl" for="bGroup">ब्लड ग्रुप *</label><select id="bGroup" class="gi">${bgGroups.map(g => `<option value="${g}">${g}</option>`).join('')}</select></div>
+            <div><label class="gl" for="bComp">कंपोनेंट *</label><select id="bComp" class="gi"><option value="Whole Blood">Whole Blood</option><option value="PRBC">PRBC</option><option value="RDP">RDP</option><option value="SDP">SDP</option></select></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="gl" for="bUnits">यूनिट (1–10) *</label><input id="bUnits" type="number" min="1" max="10" value="1" class="gi"></div>
+            <div><label class="gl" for="bHours">वैधता (घंटे) *</label><select id="bHours" class="gi"><option value="6">6 घंटे</option><option value="12">12 घंटे</option><option value="24" selected>24 घंटे</option><option value="48">48 घंटे</option><option value="72">72 घंटे</option></select></div>
+          </div>
+          <label class="gl" for="bHosp">अस्पताल का नाम *</label>
+          <input id="bHosp" class="gi" maxlength="70" placeholder="जैसे: महर्षि देवरहा बाबा मेडिकल कॉलेज / सावित्री हॉस्पिटल">
+          <label class="gl" for="bWard">वार्ड / बेड नंबर (वैकल्पिक)</label>
+          <input id="bWard" class="gi" maxlength="40" placeholder="जैसे: ICU वार्ड / बेड 4">
+          <label class="gl" for="bPhone">अटेंडेंट का WhatsApp नंबर *</label>
+          <input id="bPhone" class="gi" inputmode="numeric" maxlength="13" placeholder="10 अंकों का नंबर">
+          <label class="gl" for="bSlip">डॉक्टर रिक्विज़िशन स्लिप फ़ोटो (वैकल्पिक)</label>
+          <input id="bSlip" type="file" accept="image/*" class="gi text-xs">
+          <div class="text-[10.5px] opacity-75 mt-1">🔒 स्लिप केवल एडमिन सत्यापन के लिए निजी रखी जाती है, सार्वजनिक नहीं दिखाई जाती।</div>
+          <div id="bSlipPrev" class="mt-1"></div>
+          <label class="flex items-start gap-2 mt-3 text-[11.5px] leading-snug"><input type="checkbox" id="bTruth" class="mt-0.5"> <span>मैं पुष्टि करता/करती हूँ कि यह वास्तविक मरीज़ की आवश्यकता है और रक्तदान पूरी तरह निःशुल्क होगा। *</span></label>
+          <div id="emErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
+          <button type="submit" id="bSubBtn" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-red-700 text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🚨 लाइव ब्लड टिकट बनाएँ</button>
+        </form>`;
+      el.querySelector('#emX').onclick = close;
+      el.querySelector('#bSlip').onchange = async e => {
+        const f = e.target.files && e.target.files[0];
+        const prev = el.querySelector('#bSlipPrev');
+        if (!f) { slipPhoto = null; prev.innerHTML = ''; return; }
+        prev.innerHTML = '<div class="text-[11px] font-bold opacity-75">⏳ स्लिप कंप्रेस हो रही है...</div>';
+        try {
+          slipPhoto = await compressImageToJpeg(f, 960);
+          prev.innerHTML = `<img src="${slipPhoto.dataUrl}" class="h-20 rounded-xl border border-slate-300 object-cover"><div class="text-[10.5px] text-emerald-700 font-bold mt-0.5">✓ स्लिप तैयार (${slipPhoto.kb} KB)</div>`;
+        } catch (err) {
+          slipPhoto = null;
+          prev.innerHTML = `<div class="text-[11px] text-rose-600 font-bold">❌ ${escapeHTML(err.message)}</div>`;
+        }
+      };
+      el.querySelector('#bloodReqForm').onsubmit = async e => {
+        e.preventDefault();
+        const g = id => el.querySelector('#' + id).value.trim();
+        const err = m => { el.querySelector('#emErr').textContent = m; };
+        const units = parseInt(g('bUnits'), 10);
+        const validHours = parseInt(g('bHours'), 10);
+        const num = clean10(g('bPhone'));
+        if (g('bHosp').length < 3) return err('कृपया अस्पताल का नाम लिखें');
+        if (!units || units < 1 || units > 10) return err('यूनिट 1 से 10 के बीच लिखें');
+        if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का भारतीय मोबाइल नंबर डालें');
+        if (!el.querySelector('#bTruth').checked) return err('कृपया निःशुल्क रक्तदान व सत्यता की पुष्टि का बॉक्स टिक करें');
+        const btn = el.querySelector('#bSubBtn');
+        btn.disabled = true; err(''); btn.textContent = '⏳ टिकट बनाया जा रहा है...';
+        try {
+          const res = await mdPostApi({
+            action: 'blood_request', website: g('bHp'),
+            blood_group: g('bGroup'), component: g('bComp'), units,
+            hospital: g('bHosp'), ward: g('bWard'), valid_hours: validHours,
+            attendant_phone: num, phone: num,
+            slip_photo_base64: slipPhoto ? slipPhoto.base64 : '',
+            free_donation_confirmed: true
+          });
+          const code = res.id || res.code || 'BL-NEW';
+          const ticketLink = `https://meradeoria007.github.io/mera-deoria/blood.html?id=${encodeURIComponent(code)}`;
+          el.innerHTML = `${head('✅ ब्लड टिकट तैयार है!')}
+            <div class="rounded-3xl p-4 bg-rose-50/95 dark:bg-rose-950/45 border border-rose-200 dark:border-rose-800 space-y-2.5 text-[12.5px]">
+              <div class="px-3 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-rose-300 text-center">
+                <div class="text-[11px] opacity-75">लाइव टिकट कोड</div>
+                <div class="text-[20px] font-black text-rose-700 dark:text-rose-300">${escapeHTML(code)}</div>
+              </div>
+              <div class="text-[11.5px] break-all">
+                <b>टिकट लिंक:</b> <a href="blood.html?id=${encodeURIComponent(code)}" target="_blank" rel="noopener noreferrer" class="underline text-[#075E54] dark:text-wa-green font-bold">${escapeHTML(ticketLink)}</a>
+              </div>
+              <div class="text-[11.5px] opacity-85">सत्यापन के लिए नीचे WhatsApp पर तुरंत पिंग करें ताकि टिकट सक्रिय हो सके।</div>
+            </div>
+            <a target="_blank" rel="noopener noreferrer" href="${waBot(`नमस्ते मेरा देवरिया 🙏, कृपया मेरा ब्लड अनुरोध टिकट सत्यापित करें।\nकोड: ${code}\nग्रुप: ${g('bGroup')} (${g('bComp')}, ${units} यूनिट)\nअस्पताल: ${g('bHosp')}`)}" class="w-full mt-3 py-3 px-4 rounded-2xl bg-[#25D366] text-slate-950 font-extrabold text-[13.5px] shadow-md flex items-center justify-center gap-2 active:scale-95 transition">${SVG_ICONS.whatsapp}<span>WhatsApp पर सत्यापन पिंग भेजें</span></a>
+            <a href="blood.html?id=${encodeURIComponent(code)}" target="_blank" rel="noopener noreferrer" class="w-full mt-2 py-2.5 px-4 rounded-2xl bg-[#075E54] text-white font-extrabold text-[12.5px] flex items-center justify-center gap-1.5">🩸 लाइव टिकट पेज खोलें</a>
+            <button type="button" id="emDoneClose" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">बंद करें</button>`;
+          el.querySelector('#emX').onclick = close;
+          el.querySelector('#emDoneClose').onclick = close;
+        } catch (ex) {
+          btn.disabled = false; btn.textContent = '🚨 लाइव ब्लड टिकट बनाएँ';
+          err('❌ ' + ex.message);
+        }
+      };
+    }
+
     function openEmergencyHub() {
-      addUserBubble('🚨 इमरजेंसी');
+      const gpEl = document.getElementById('gp'); if (gpEl) gpEl.remove();
+      const cdEl = document.getElementById('catDrawer'); if (cdEl) cdEl.remove();
+      addUserBubble('🚑 आपातकालीन • ब्लड एवं एम्बुलेंस');
       botReplyWithTyping(() => {
         const wrap = document.createElement('div');
-        wrap.className = 'mt-2 space-y-2.5 w-[284px] sm:w-[316px]';
+        wrap.dataset.mainMenu = '1';
+        wrap.className = 'mt-2 space-y-3 w-full box-border';
 
-        const topBtn = document.createElement('button');
-        topBtn.type = 'button';
-        topBtn.className = 'w-full py-2 px-3 rounded-xl bg-gradient-to-r from-rose-500 to-red-600 text-white font-extrabold text-xs shadow-sm flex items-center justify-between active:scale-95';
-        topBtn.innerHTML = getFeatures().bloodClub ? `<span>🩸 रक्तवीर ब्लड कम्युनिटी</span><span>→</span>` : `<span>🩸 अर्जेंट ब्लड अपील भेजें</span><span>→</span>`;
-        topBtn.onclick = () => getFeatures().bloodClub ? openBloodCommunityHub() : openBloodAppealMaker();
-        wrap.appendChild(topBtn);
+        // 1. Pinned Govt Helplines (108, 102, 112)
+        const hpSec = document.createElement('div');
+        hpSec.className = 'space-y-1.5';
+        hpSec.innerHTML = `
+          <div class="text-[11.5px] font-extrabold text-rose-700 dark:text-rose-300">1. सरकारी आपातकालीन हेल्पलाइन (24×7 मुफ़्त)</div>
+          <div class="grid grid-cols-3 gap-2">
+            <a href="tel:108" class="py-3 px-1 rounded-2xl bg-gradient-to-br from-rose-600 to-red-700 text-white text-center shadow-md active:scale-95 transition block">
+              <div class="text-xl font-black leading-none">108</div>
+              <div class="text-[10.5px] font-bold mt-1">🚑 एम्बुलेंस</div>
+            </a>
+            <a href="tel:102" class="py-3 px-1 rounded-2xl bg-gradient-to-br from-pink-600 to-rose-600 text-white text-center shadow-md active:scale-95 transition block">
+              <div class="text-xl font-black leading-none">102</div>
+              <div class="text-[10.5px] font-bold mt-1">🤱 जननी/शिशु</div>
+            </a>
+            <a href="tel:112" class="py-3 px-1 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 text-white text-center shadow-md active:scale-95 transition block">
+              <div class="text-xl font-black leading-none">112</div>
+              <div class="text-[10.5px] font-bold mt-1">👮 इमरजेंसी</div>
+            </a>
+          </div>`;
+        wrap.appendChild(hpSec);
 
-        const gGrid = document.createElement('div');
-        gGrid.className = 'grid grid-cols-3 gap-1.5';
-        GOV_HELPLINES.forEach(h => {
-          const a = document.createElement('a');
-          a.href = `tel:${h.num}`;
-          a.onclick = () => logEmergencyCall(`${h.name} (${h.num})`);
-          a.className = 'glass-tile p-2 rounded-xl text-center active:scale-95';
-          a.innerHTML = `<div class="text-base">${h.icon}</div><div class="font-black text-xs text-rose-600 dark:text-rose-400">${h.num}</div><div class="text-[9.5px] font-bold text-slate-600 dark:text-slate-300 truncate">${h.name}</div>`;
-          gGrid.appendChild(a);
-        });
-        wrap.appendChild(gGrid);
+        // 2. Live Ambulances (from data.ambulances)
+        const ambList = Array.isArray(liveApiData.ambulances) ? liveApiData.ambulances : [];
+        const ambSec = document.createElement('div');
+        ambSec.className = 'space-y-1.5';
+        ambSec.innerHTML = `
+          <div class="text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100">2. 🚑 एम्बुलेंस (लाइव)</div>
+          ${ambList.length ? ambList.map(a => {
+            const p1 = String(a.phone || '').replace(/\D/g, '');
+            const p2 = String(a.backup_phone || '').replace(/\D/g, '');
+            return `<div class="glass-tile rounded-2xl p-2.5 space-y-1.5">
+              <div class="flex items-start justify-between gap-1.5">
+                <div class="font-extrabold text-[12.5px] leading-snug">${escapeHTML(a.name || 'एम्बुलेंस सेवा')}</div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 shrink-0">${escapeHTML(a.availability || 'उपलब्ध')}</span>
+              </div>
+              <div class="flex flex-wrap gap-1 text-[10px]">
+                ${a.vehicle_type ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">${escapeHTML(a.vehicle_type)}</span>` : ''}
+                ${a.area ? `<span class="px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-700 font-bold">📍 ${escapeHTML(a.area)}</span>` : ''}
+                ${a.approx_rate ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">₹ ${escapeHTML(a.approx_rate)}</span>` : ''}
+                ${a.last_confirmed_at ? `<span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-900 font-bold">पुष्टि: ${escapeHTML(a.last_confirmed_at)}</span>` : ''}
+              </div>
+              <div class="flex gap-1.5">
+                ${p1 ? `<a href="tel:${p1}" class="flex-1 py-2 rounded-xl bg-[#075E54] text-white font-extrabold text-xs text-center active:scale-95">📞 कॉल करें</a>` : ''}
+                ${p2 ? `<a href="tel:${p2}" class="px-3 py-2 rounded-xl glass-tile font-bold text-xs text-center active:scale-95">📞 बैकअप</a>` : ''}
+              </div>
+            </div>`;
+          }).join('') : `<div class="glass-tile rounded-2xl p-3 text-[11.5px] text-slate-700 dark:text-slate-200">लाइव प्राइवेट एम्बुलेंस सूची अपडेट की जा रही है — तत्काल सहायता के लिए ऊपर <b>108</b> या <b>112</b> पर सीधे कॉल करें।</div>`}`;
+        wrap.appendChild(ambSec);
 
-        wrap.appendChild(buildPaginatedVendorCards(vendors.filter(v => v.category === 'emergency'), 'इमरजेंसी'));
-        addBotBubble(`<b>24×7 इमरजेंसी — ${escapeHTML(cityConfig.cityName)}</b>`, wrap);
-        renderQuickChips([
-          { label: '🩸 ब्लड अपील', onClick: () => openBloodAppealMaker() },
-          { label: '💊 24×7 मेडिकल', onClick: () => selectServiceCategory('medical') },
-          { label: '🏠 मेन्यू', onClick: () => restartChat() }
-        ]);
-      }, 170);
+        // 3. Licensed Blood Centres (from data.blood_centres) + e-RaktKosh link
+        const bcList = Array.isArray(liveApiData.blood_centres) ? liveApiData.blood_centres : [];
+        const bcSec = document.createElement('div');
+        bcSec.className = 'space-y-1.5';
+        bcSec.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100">3. 🏥 लाइसेंस प्राप्त ब्लड सेंटर</div>
+            <a href="https://eraktkosh.mohfw.gov.in/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200 text-[10px] font-extrabold">🌐 e-RaktKosh ↗</a>
+          </div>
+          ${bcList.length ? bcList.map(c => {
+            const ph = String(c.phone || '').replace(/\D/g, '');
+            return `<div class="glass-tile rounded-2xl p-2.5 space-y-1.5">
+              <div class="font-extrabold text-[12.5px] leading-snug">${escapeHTML(c.name || 'ब्लड सेंटर')}${c.city ? ' (' + escapeHTML(c.city) + ')' : ''}</div>
+              <div class="flex flex-wrap gap-1 text-[10px]">
+                ${c.components ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">🩸 ${escapeHTML(c.components)}</span>` : ''}
+                ${c.last_verified_at ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold">जाँच: ${escapeHTML(c.last_verified_at)}</span>` : ''}
+              </div>
+              ${ph ? `<a href="tel:${ph}" class="block w-full py-2 rounded-xl bg-rose-600 text-white font-extrabold text-xs text-center active:scale-95">📞 सीधे कॉल करें (${escapeHTML(ph)})</a>` : ''}
+            </div>`;
+          }).join('') : `<div class="glass-tile rounded-2xl p-3 text-[11.5px] text-slate-700 dark:text-slate-200">देवरिया व गोरखपुर ब्लड सेंटर विवरण लोड हो रहे हैं — लाइव स्टॉक के लिए <a href="https://eraktkosh.mohfw.gov.in/" target="_blank" rel="noopener noreferrer" class="underline font-bold text-rose-700 dark:text-rose-300">e-RaktKosh</a> देखें।</div>`}`;
+        wrap.appendChild(bcSec);
+
+        // 4. Voluntary Blood Donor Counts ONLY (ZERO donor names or phone numbers)
+        const dc = (liveApiData.donor_counts && liveApiData.donor_counts.by_group) || {};
+        const groups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+        const dcSec = document.createElement('div');
+        dcSec.className = 'space-y-1.5';
+        dcSec.innerHTML = `
+          <div class="text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100">4. 🩸 स्वैच्छिक रक्तदाता संख्या</div>
+          <div class="grid grid-cols-4 gap-1.5">
+            ${groups.map(gr => {
+              const obj = dc[gr] || { verified: 0, ready: 0 };
+              return `<div class="glass-tile rounded-xl py-2 px-1 text-center">
+                <div class="font-black text-[13px] text-rose-700 dark:text-rose-300">${gr}</div>
+                <div class="text-[10px] font-bold text-slate-700 dark:text-slate-200">${Number(obj.ready) || 0} / ${Number(obj.verified) || 0}</div>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="text-[10.5px] text-slate-600 dark:text-slate-300"><i>पुष्टि किए गए सक्रिय डोनर (सक्रिय / कुल) — अंतिम पात्रता हमेशा ब्लड सेंटर तय करता है।</i></div>`;
+        wrap.appendChild(dcSec);
+
+        // 5. Honest Desk Notice
+        const noticeSec = document.createElement('div');
+        noticeSec.className = 'rounded-2xl p-2.5 bg-amber-50/95 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-[11px] leading-snug text-amber-950 dark:text-amber-100';
+        noticeSec.innerHTML = '⏰ <b>मैनुअल ब्लड अनुरोध सत्यापन का समय:</b> सुबह 7 बजे – रात 10 बजे — <i>108/112, एम्बुलेंस व ब्लड सेंटर 24×7 सीधे कॉल करें।</i>';
+        wrap.appendChild(noticeSec);
+
+        // 6. Two In-App Forms (Volunteer Donor + Live Expiring Blood Request Ticket)
+        const formsSec = document.createElement('div');
+        formsSec.className = 'grid grid-cols-2 gap-2';
+        formsSec.innerHTML = `
+          <button type="button" id="btnOpenDonorForm" class="py-3 px-2 rounded-2xl bg-gradient-to-r from-[#075E54] to-[#059669] text-white font-extrabold text-[12px] shadow-md active:scale-95 transition">🩸 रक्तदाता बनें</button>
+          <button type="button" id="btnOpenBloodReqForm" class="py-3 px-2 rounded-2xl bg-gradient-to-r from-rose-600 to-red-700 text-white font-extrabold text-[12px] shadow-md active:scale-95 transition">🚨 ब्लड अनुरोध बनाएँ</button>`;
+        formsSec.querySelector('#btnOpenDonorForm').onclick = () => openEmergencyFormOverlay('donor');
+        formsSec.querySelector('#btnOpenBloodReqForm').onclick = () => openEmergencyFormOverlay('request');
+        wrap.appendChild(formsSec);
+
+        // Existing verified emergency directory cards below
+        const emVendors = vendors.filter(v => v.category === 'emergency');
+        if (emVendors.length) {
+          const dirHead = document.createElement('div');
+          dirHead.className = 'text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100 pt-1';
+          dirHead.textContent = `देवरिया आपातकालीन व 24×7 अस्पताल (${emVendors.length})`;
+          wrap.appendChild(dirHead);
+          wrap.appendChild(buildPaginatedVendorCards(emVendors, 'इमरजेंसी'));
+        }
+
+        // 7. DPDP Privacy & Deletion Footer
+        const dpdpSec = document.createElement('div');
+        dpdpSec.className = 'rounded-2xl p-2.5 bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[10.5px] text-slate-600 dark:text-slate-300 space-y-1.5 leading-snug';
+        dpdpSec.innerHTML = `
+          <div>🔒 <b>प्राइवेसी व DPDP सुरक्षा:</b> हम केवल आवश्यक संपर्क जानकारी रखते हैं। कोई भी डेटा हटाने के लिए <b>meradeoria007@gmail.com</b> पर लिखें या नीचे क्लिक करें:</div>
+          <a target="_blank" rel="noopener noreferrer" href="https://wa.me/${getCleanBotPhoneDigits()}?text=${encodeURIComponent('DELETE मेरा डेटा हटाएँ')}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-extrabold text-[10.5px]" style="color:#c2410c;background:#fff7ed;border:1px solid #fed7aa;">🗑️ DELETE मेरा डेटा हटाएँ (WhatsApp)</a>`;
+        wrap.appendChild(dpdpSec);
+
+        addBotBubble(`<b>🚑 आपातकालीन • ब्लड एवं एम्बुलेंस डेस्क</b>`, wrap);
+      }, 140);
     }
 
     function selectServiceCategory(catId, skipEcho = false) {
@@ -9863,6 +10624,8 @@
 
             <div class="inline-rate-slot hidden"></div>
 
+            ${v.photo_url ? `<img src="${escapeHTML(v.photo_url)}" alt="${escapeHTML(v.name)}" loading="lazy" onerror="this.style.display='none'" class="w-full max-h-40 object-cover rounded-xl border border-white/40" />` : ''}
+
             <p class="text-[11.5px] text-slate-600 dark:text-slate-300 leading-snug">${escapeHTML(v.tagline)}</p>
 
             <div class="flex items-center gap-1.5">
@@ -9885,9 +10648,17 @@
                  class="w-9 h-9 rounded-xl glass-tile flex items-center justify-center active:scale-95 transition shrink-0">
                 ${SVG_ICONS.mapPin}
               </a>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" data-shop-rep="1" class="px-2 py-0.5 rounded-lg text-[10px] font-bold active:scale-95 transition" style="color:#c2410c;background:#fff7ed;border:1px solid #fed7aa;">रिपोर्ट / सुधार</button>
             </div>`;
 
           card.querySelectorAll('.lead-link').forEach(l => l.addEventListener('click', () => recordLeadClick(v, l.dataset.action, subCtx || v.category)));
+          const sRep = card.querySelector('[data-shop-rep]');
+          if (sRep) sRep.onclick = () => openReportModal({
+            targetTab: v._tab || 'static_shops', targetId: v.id, targetName: v.name, cardEl: card, allowAutoHide: false,
+            reasons: ['नंबर बदल गया / बंद है', 'दुकान बंद हो गई', 'गलत पता / जानकारी', 'फ़्रॉड / शिकायत']
+          });
           const rateSlot = card.querySelector('.inline-rate-slot');
           card.querySelectorAll('[data-rate-toggle]').forEach(btn => {
             btn.addEventListener('click', () => toggleInlineStarWidget(v, rateSlot));
@@ -9952,7 +10723,13 @@
       ];
       for (const m of catMatchers) { if (m.re.test(q)) return selectServiceCategory(m.id, true); }
 
-      const hits = vendors.filter(v => v.name.toLowerCase().includes(q) || v.tagline.toLowerCase().includes(q) || v.area.toLowerCase().includes(q));
+      const hits = vendors.filter(v =>
+        (v.name || '').toLowerCase().includes(q) ||
+        (v.tagline || '').toLowerCase().includes(q) ||
+        (v.area || '').toLowerCase().includes(q) ||
+        (v.sub || '').toLowerCase().includes(q) ||
+        (v.other_category || '').toLowerCase().includes(q)
+      );
       if (hits.length > 0) {
         return botReplyWithTyping(() => addBotBubble(`<b>${hits.length} विकल्प</b> • "${escapeHTML(raw)}"`, buildPaginatedVendorCards(hits, raw)), 170);
       }
@@ -10428,10 +11205,11 @@
         cityConfig.botPhone = botParam.length === 10 ? '91' + botParam : botParam;
         saveJSON(STORAGE_KEYS.CONFIG, cityConfig);
       }
+      applyLiveDataToState(liveApiData);
       updateCityBranding();
-      mergeMyPosts();
       loadClassifiedsCsv();
       flushPendingPosts();
+      refreshLiveApiData();
       if (!params.get('area')) trySilentAutoLocation();
 
       const itemParam = params.get('item');

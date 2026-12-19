@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="मेरा देवरिया" />
+  <meta property="og:title" content="🩸 लाइव ब्लड अनुरोध — मेरा देवरिया" />
+  <meta property="og:description" content="देवरिया में सत्यापित लाइव ब्लड अनुरोध — स्वैच्छिक रक्तदान पूरी तरह निःशुल्क है।" />
+  <meta property="og:url" content="https://meradeoria007.github.io/mera-deoria/blood.html" />
+  <meta property="og:image" content="https://meradeoria007.github.io/mera-deoria/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="मेरा देवरिया लाइव ब्लड अनुरोध" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="logo-512.png" />
+  <link rel="apple-touch-icon" href="logo-512.png" />
+  <title>लाइव ब्लड टिकट — मेरा देवरिया</title>
+  <meta name="description" content="देवरिया में सत्यापित लाइव ब्लड अनुरोध — स्वैच्छिक रक्तदान पूरी तरह निःशुल्क है।" />
+  <meta name="theme-color" content="#064E3B" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100dvh;
+      font-family: "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.22), transparent 44%),
+        radial-gradient(circle at 85% 90%, rgba(225, 29, 72, 0.14), transparent 46%),
+        linear-gradient(160deg, #022C22 0%, #064E3B 55%, #065F46 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      color: #0B141A;
+    }
+    .shell {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 28px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 251, 248, 0.93));
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 24px 60px rgba(2, 34, 28, 0.45);
+    }
+    .hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(7, 94, 84, 0.12);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: contain; background: #fff; padding: 1px; border: 1.5px solid rgba(7, 94, 84, 0.25); }
+    .brand-t { font-size: 15px; font-weight: 800; color: #064E3B; line-height: 1.2; }
+    .brand-s { font-size: 11px; font-weight: 600; color: #475569; }
+    .ticket-id {
+      font-size: 11px; font-weight: 800; color: #075E54;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.30);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .hero-row {
+      display: flex; align-items: center; gap: 14px;
+      background: #FFF1F2; border: 1px solid #FECDD3;
+      border-radius: 20px; padding: 14px; margin-bottom: 12px;
+    }
+    .bg-badge {
+      width: 68px; height: 68px; border-radius: 20px; flex-shrink: 0;
+      background: linear-gradient(135deg, #E11D48, #BE123C);
+      color: #fff; font-size: 26px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 18px rgba(225, 29, 72, 0.28);
+    }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .meta-box {
+      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 9px 10px;
+    }
+    .meta-lbl { font-size: 10.5px; font-weight: 700; color: #64748B; }
+    .meta-val { font-size: 13px; font-weight: 800; color: #0F172A; margin-top: 2px; word-break: break-word; }
+    .meta-full { grid-column: 1 / -1; }
+    .countdown-box {
+      background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .slip-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 800; color: #065F46;
+      background: #D1FAE5; border: 1px solid #6EE7B7;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .warn-free {
+      background: #FEF3C7; border: 1px solid #FDE68A; color: #78350F;
+      border-radius: 14px; padding: 9px 12px; font-size: 11.5px; font-weight: 700;
+      line-height: 1.4; margin-bottom: 12px;
+    }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; padding: 13px 14px; border-radius: 16px; border: 0;
+      font-size: 14px; font-weight: 800; font-family: inherit;
+      text-decoration: none; cursor: pointer; transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-help {
+      background: linear-gradient(135deg, #25D366, #128C7E); color: #fff;
+      box-shadow: 0 10px 22px rgba(37, 211, 102, 0.30); margin-bottom: 9px;
+    }
+    .btn-share {
+      background: #075E54; color: #fff; margin-bottom: 9px;
+    }
+    .btn-report {
+      background: #FFF7ED; color: #C2410C; border: 1px solid #FDBA74;
+      font-size: 12px; padding: 9px 12px;
+    }
+    .btn-home {
+      background: #F1F5F9; color: #0F172A; border: 1px solid #CBD5E1;
+      font-size: 13px; padding: 11px; margin-top: 10px;
+    }
+    .helplines {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;
+    }
+    .hp {
+      text-decoration: none; text-align: center; padding: 10px 6px; border-radius: 14px;
+      background: #FFF1F2; border: 1px solid #FECDD3; color: #BE123C;
+      font-weight: 800; font-size: 14px; display: block;
+    }
+    .hp span { display: block; font-size: 10px; font-weight: 700; color: #475569; margin-top: 2px; }
+    .state-card {
+      border-radius: 20px; padding: 18px 14px; text-align: center; line-height: 1.5;
+    }
+    .state-ok { background: #ECFDF5; border: 1.5px solid #6EE7B7; color: #064E3B; }
+    .state-muted { background: #F1F5F9; border: 1.5px solid #CBD5E1; color: #334155; }
+    .state-pend { background: #FFFBEB; border: 1.5px solid #FDE68A; color: #78350F; }
+    .rep-box {
+      margin-top: 10px; padding: 12px; border-radius: 16px;
+      background: #FFF7ED; border: 1px solid #FDBA74; text-align: left;
+    }
+    .rep-box select, .rep-box input {
+      width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid #FDBA74;
+      background: #fff; font-family: inherit; font-size: 12px; margin-top: 6px;
+    }
+    .disclaimer {
+      margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(15, 23, 42, 0.08);
+      font-size: 10.5px; color: #64748B; line-height: 1.45; text-align: center;
+    }
+    .loading { text-align: center; padding: 30px 10px; color: #475569; font-weight: 700; font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hdr">
+      <a class="brand" href="./">
+        <img src="logo-512.png" alt="मेरा देवरिया" />
+        <div>
+          <div class="brand-t">मेरा देवरिया</div>
+          <div class="brand-s">लाइव ब्लड अनुरोध टिकट</div>
+        </div>
+      </a>
+      <span id="ticketBadge" class="ticket-id">BL-XXXX</span>
+    </header>
+
+    <div id="ticketBody">
+      <div class="loading">⏳ लाइव टिकट जानकारी लोड हो रही है...</div>
+    </div>
+
+    <p class="disclaimer">
+      मेरा देवरिया रक्तदान के लिए पैसे लेन-देन का विरोध करता है। स्क्रीनिंग व क्रॉस-मैच लाइसेंस प्राप्त ब्लड सेंटर में ही होते हैं।
+    </p>
+  </main>
+
+  <script>
+    const MD_API_URL = 'https://script.google.com/macros/s/AKfycbwSmaoB8KcAJyma54A161s8crFMfjyNnYyjsZZFEI1-ij-kD6J9BGa_KLeaibEviTN6/exec';
+    const CENTRAL_WA = '919140291472';
+    const REP_KEY = 'md_rep_id_v1';
+
+    function getReporterId() {
+      try {
+        let id = localStorage.getItem(REP_KEY);
+        if (!id) {
+          id = 'rep_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+          localStorage.setItem(REP_KEY, id);
+        }
+        return id;
+      } catch (e) {
+        return 'rep_anon';
+      }
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function formatIST(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso || '');
+      return d.toLocaleString('hi-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true
+      }) + ' IST';
+    }
+
+    function helplinesHtml() {
+      return `
+        <div class="helplines">
+          <a class="hp" href="tel:108">108<span>एम्बुलेंस</span></a>
+          <a class="hp" href="tel:102">102<span>जननी/शिशु</span></a>
+          <a class="hp" href="tel:112">112<span>इमरजेंसी</span></a>
+        </div>
+        <a class="btn btn-home" href="./">← मेरा देवरिया होम पर जाएँ</a>`;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const ticketId = (params.get('id') || '').trim().toUpperCase();
+    document.getElementById('ticketBadge').textContent = ticketId || 'BL-?';
+    const bodyEl = document.getElementById('ticketBody');
+
+    function renderState(kind, customMsg) {
+      if (kind === 'FULFILLED') {
+        bodyEl.innerHTML = `
+          <div class="state-card state-ok">
+            <div style="font-size:32px;margin-bottom:6px;">✅</div>
+            <div style="font-size:15px;font-weight:800;">✓ ब्लड की व्यवस्था हो चुकी है — कृपया अब कॉल न करें</div>
+            <div style="font-size:12px;margin-top:6px;opacity:0.85;">सभी मददगारों और रक्तदाताओं का हृदय से धन्यवाद।</div>
+          </div>
+          <a class="btn btn-home" href="./">← मेरा देवरिया होम पर जाएँ</a>`;
+        return;
+      }
+      if (kind === 'EXPIRED') {
+        bodyEl.innerHTML = `
+          <div class="state-card state-muted">
+            <div style="font-size:30px;margin-bottom:6px;">⏱️</div>
+            <div style="font-size:14.5px;font-weight:800;">यह अनुरोध समय-सीमा पूरी होने के बाद बंद हो गया है</div>
+            <div style="font-size:12px;margin-top:6px;">आपात स्थिति में नीचे सरकारी हेल्पलाइन पर सीधे कॉल करें।</div>
+          </div>
+          ${helplinesHtml()}`;
+        return;
+      }
+      if (kind === 'PENDING') {
+        bodyEl.innerHTML = `
+          <div class="state-card state-pend">
+            <div style="font-size:30px;margin-bottom:6px;">⏳</div>
+            <div style="font-size:14.5px;font-weight:800;">यह अनुरोध अभी सत्यापन प्रक्रिया में है</div>
+            <div style="font-size:12px;margin-top:6px;">सत्यापन पूरा होते ही यह लाइव टिकट सक्रिय हो जाएगा।</div>
+          </div>
+          ${helplinesHtml()}`;
+        return;
+      }
+      bodyEl.innerHTML = `
+        <div class="state-card state-muted">
+          <div style="font-size:30px;margin-bottom:6px;">ℹ️</div>
+          <div style="font-size:14.5px;font-weight:800;">${esc(customMsg || 'यह टिकट उपलब्ध नहीं है')}</div>
+        </div>
+        ${helplinesHtml()}`;
+    }
+
+    function renderActiveTicket(t) {
+      const id = t.id || ticketId;
+      const bg = t.blood_group || t.group || 'Blood';
+      const comp = t.component || 'Whole Blood';
+      const units = t.units || '1';
+      const hospital = t.hospital || 'देवरिया';
+      const ward = t.ward ? ` • वार्ड: ${t.ward}` : '';
+      const expMs = t.expires_at ? Date.parse(t.expires_at) : NaN;
+      if (!isNaN(expMs) && expMs <= Date.now()) {
+        renderState('EXPIRED');
+        return;
+      }
+
+      const ticketUrl = `https://meradeoria007.github.io/mera-deoria/blood.html?id=${encodeURIComponent(id)}`;
+      const helpMsg = `नमस्ते मेरा देवरिया 🙏,\nमैं लाइव ब्लड टिकट *${id}* (${bg}, ${comp}, ${units} यूनिट — ${hospital}) के लिए स्वैच्छिक रक्तदान में मदद कर सकता/सकती हूँ।`;
+      const shareMsg = `🩸 *देवरिया लाइव ब्लड अनुरोध (${id})*\nग्रुप: *${bg}* • ${comp} (${units} यूनिट)\nअस्पताल: ${hospital}${ward}\n\nरक्तदान पूरी तरह निःशुल्क है। लाइव स्टेटस देखें या मदद करें:\n${ticketUrl}`;
+
+      bodyEl.innerHTML = `
+        <div class="hero-row">
+          <div class="bg-badge">${esc(bg)}</div>
+          <div>
+            <div style="font-size:12px;font-weight:800;color:#BE123C;">सत्यापित लाइव ब्लड अनुरोध</div>
+            <div style="font-size:16px;font-weight:800;color:#0F172A;margin-top:2px;">${esc(comp)} • ${esc(units)} यूनिट</div>
+            <div style="font-size:11.5px;font-weight:600;color:#475569;margin-top:2px;">कोड: ${esc(id)}</div>
+          </div>
+        </div>
+
+        ${t.has_slip === true ? '<div class="slip-pill">✓ डॉक्टर स्लिप प्राप्त</div>' : ''}
+
+        <div class="meta-grid">
+          <div class="meta-box meta-full">
+            <div class="meta-lbl">🏥 अस्पताल व वार्ड</div>
+            <div class="meta-val">${esc(hospital)}${esc(ward)}</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-lbl">🩸 कंपोनेंट</div>
+            <div class="meta-val">${esc(comp)}</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-lbl">📦 आवश्यक यूनिट</div>
+            <div class="meta-val">${esc(units)} यूनिट</div>
+          </div>
+        </div>
+
+        <div class="countdown-box">
+          <div>
+            <div style="font-size:10.5px;font-weight:700;color:#065F46;">वैधता (IST)</div>
+            <div style="font-size:12px;font-weight:800;color:#064E3B;">${esc(formatIST(t.expires_at))}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:10px;font-weight:700;color:#047857;">शेष समय</div>
+            <div id="liveCountdown" style="font-size:13.5px;font-weight:800;color:#BE123C;">--:--:--</div>
+          </div>
+        </div>
+
+        <div class="warn-free">
+          ⚠️ रक्तदान पूरी तरह निःशुल्क है — पैसे माँगने वाले को तुरंत रिपोर्ट करें।
+        </div>
+
+        <a class="btn btn-help" href="https://wa.me/${CENTRAL_WA}?text=${encodeURIComponent(helpMsg)}" target="_blank" rel="noopener noreferrer">
+          💬 मैं मदद कर सकता/सकती हूँ
+        </a>
+        <button type="button" id="shareTicketBtn" class="btn btn-share">
+          📤 यह लाइव टिकट शेयर करें
+        </button>
+        <button type="button" id="toggleReportBtn" class="btn btn-report">
+          ⚠️ रिपोर्ट करें
+        </button>
+        <div id="reportSlot"></div>
+        <a class="btn btn-home" href="./">← मेरा देवरिया ऐप पर वापस जाएँ</a>
+      `;
+
+      // Live countdown timer
+      const cdEl = document.getElementById('liveCountdown');
+      if (!isNaN(expMs) && cdEl) {
+        const tick = () => {
+          const diff = expMs - Date.now();
+          if (diff <= 0) {
+            clearInterval(timer);
+            renderState('EXPIRED');
+            return;
+          }
+          const hrs = Math.floor(diff / 3600000);
+          const mins = Math.floor((diff % 3600000) / 60000);
+          const secs = Math.floor((diff % 60000) / 1000);
+          cdEl.textContent = `${String(hrs).padStart(2, '0')}घं ${String(mins).padStart(2, '0')}मि ${String(secs).padStart(2, '0')}से`;
+        };
+        tick();
+        const timer = setInterval(tick, 1000);
+      }
+
+      document.getElementById('shareTicketBtn').onclick = () => {
+        window.open('https://wa.me/?text=' + encodeURIComponent(shareMsg), '_blank', 'noopener,noreferrer');
+      };
+
+      document.getElementById('toggleReportBtn').onclick = () => {
+        const slot = document.getElementById('reportSlot');
+        if (slot.innerHTML) { slot.innerHTML = ''; return; }
+        slot.innerHTML = `
+          <div class="rep-box">
+            <div style="font-size:12px;font-weight:800;color:#9A3412;">इस टिकट की रिपोर्ट करें</div>
+            <select id="repReason">
+              <option value="पैसे माँग रहे हैं / फ़ेक">पैसे माँग रहे हैं / फ़ेक</option>
+              <option value="ब्लड की व्यवस्था हो चुकी है">ब्लड की व्यवस्था हो चुकी है</option>
+              <option value="गलत जानकारी / नंबर">गलत जानकारी / नंबर</option>
+              <option value="अनुचित अनुरोध">अनुचित अनुरोध</option>
+            </select>
+            <input id="repNote" type="text" maxlength="100" placeholder="अतिरिक्त विवरण (वैकल्पिक)" />
+            <button type="button" id="repSendBtn" class="btn btn-report" style="margin-top:8px;background:#C2410C;color:#fff;border:0;">रिपोर्ट भेजें</button>
+            <div id="repStatus" style="font-size:11.5px;font-weight:700;margin-top:6px;"></div>
+          </div>`;
+        document.getElementById('repSendBtn').onclick = async () => {
+          const btn = document.getElementById('repSendBtn');
+          const st = document.getElementById('repStatus');
+          btn.disabled = true;
+          st.style.color = '#9A3412';
+          st.textContent = '⏳ रिपोर्ट भेजी जा रही है...';
+          try {
+            const payload = {
+              action: 'report',
+              target_tab: 'blood_requests',
+              target_id: id,
+              reason: document.getElementById('repReason').value,
+              note: document.getElementById('repNote').value.trim(),
+              reporter_id: getReporterId()
+            };
+            const res = await fetch(MD_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) throw new Error(data.error || 'त्रुटि');
+            st.style.color = '#065F46';
+            st.textContent = '✓ रिपोर्ट दर्ज हो गई। हमारी टीम तुरंत जाँच करेगी।';
+          } catch (e) {
+            btn.disabled = false;
+            st.style.color = '#BE123C';
+            st.textContent = '❌ रिपोर्ट भेजने में समस्या आई। कृपया पुनः प्रयास करें।';
+          }
+        };
+      };
+    }
+
+    async function loadTicket() {
+      if (!ticketId || !/^BL-[A-Z0-9-]+$/i.test(ticketId)) {
+        renderState('ERROR', 'यह टिकट उपलब्ध नहीं है');
+        return;
+      }
+      try {
+        const res = await fetch(`${MD_API_URL}?action=ticket&id=${encodeURIComponent(ticketId)}`, { cache: 'no-store' });
+        const data = await res.json();
+        if (!data || !data.ok) {
+          const st = String(data && data.status || '').toUpperCase();
+          if (st === 'PENDING') return renderState('PENDING');
+          if (st === 'FULFILLED') return renderState('FULFILLED');
+          if (st === 'EXPIRED') return renderState('EXPIRED');
+          return renderState('ERROR', 'यह टिकट उपलब्ध नहीं है');
+        }
+        const t = data.ticket || data.data || data;
+        const st = String(t.status || '').toUpperCase();
+        if (st === 'FULFILLED') return renderState('FULFILLED');
+        if (st === 'EXPIRED') return renderState('EXPIRED');
+        if (st === 'PENDING') return renderState('PENDING');
+        if (st === 'REJECTED' || st === 'HIDDEN') return renderState('ERROR', 'यह टिकट उपलब्ध नहीं है');
+        renderActiveTicket(t);
+      } catch (e) {
+        renderState('ERROR', 'नेटवर्क त्रुटि — यह टिकट अभी लोड नहीं हो सका।');
+      }
+    }
+
+    loadTicket();
+  </script>
+</body>
+</html>
