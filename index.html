@@ -442,6 +442,309 @@
     .star-btn:active { transform: scale(1.25); }
     @keyframes badgePop { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
     .rating-flash { animation: badgePop 0.35s ease; }
+
+    /* =========================================================================
+       WHATSAPP LUSTRE & 3D LIQUID-GLASS UPGRADE (LIGHT GREEN #E8F5E9 / #F3FAF3)
+    ========================================================================= */
+    .wa-glass-wall {
+      background-color: #E8F5E9 !important;
+      background-image:
+        radial-gradient(at 14% 10%, rgba(37, 211, 102, 0.22) 0px, transparent 52%),
+        radial-gradient(at 86% 84%, rgba(7, 94, 84, 0.14) 0px, transparent 54%),
+        url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23075E54' stroke-opacity='0.06' stroke-width='1.3'%3E%3Ccircle cx='18' cy='18' r='6'/%3E%3Cpath d='M56 14h14v10H61l-5 4z'/%3E%3Cpath d='M16 64l6-10 6 10z'/%3E%3Crect x='54' y='52' width='13' height='13' rx='3'/%3E%3Cpath d='M38 38a4 4 0 1 1 8 0c0 3-4 6-4 6s-4-3-4-6z'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(168deg, #E8F5E9 0%, #F3FAF3 52%, #DEF3E0 100%) !important;
+    }
+    .dark .wa-glass-wall {
+      background-color: #0B141A !important;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(0, 168, 132, 0.14) 0px, transparent 50%),
+        radial-gradient(at 85% 85%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9EDEF' stroke-opacity='0.05' stroke-width='1.3'%3E%3Ccircle cx='18' cy='18' r='6'/%3E%3Cpath d='M56 14h14v10H61l-5 4z'/%3E%3Cpath d='M16 64l6-10 6 10z'/%3E%3Crect x='54' y='52' width='13' height='13' rx='3'/%3E%3C/g%3E%3C/svg%3E") !important;
+    }
+    .wa-header-glass {
+      background:
+        radial-gradient(120% 150% at 12% -35%, rgba(255,255,255,0.34), transparent 55%),
+        linear-gradient(180deg, #075E54 0%, #054E45 100%) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 24px rgba(7, 94, 84, 0.30), inset 0 1.5px 0 rgba(255, 255, 255, 0.30);
+    }
+
+    /* Extra-Large Deeply 3D Embossed Glossy Liquid-Glass Bottom Taskbar */
+    .dock-glass {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90), rgba(232, 245, 233, 0.78)) !important;
+      backdrop-filter: blur(22px) saturate(210%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(210%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.96) !important;
+      box-shadow:
+        0 14px 34px rgba(7, 94, 84, 0.24),
+        0 3px 10px rgba(11, 20, 26, 0.12),
+        inset 0 2px 0 rgba(255, 255, 255, 1),
+        inset 0 -4px 10px rgba(7, 94, 84, 0.08) !important;
+    }
+    .dark .dock-glass {
+      background: linear-gradient(180deg, rgba(32, 44, 51, 0.94), rgba(17, 27, 33, 0.86)) !important;
+      border-color: rgba(255, 255, 255, 0.15) !important;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.14) !important;
+    }
+    #dock {
+      left: 10px !important;
+      right: 10px !important;
+      bottom: 8px !important;
+      padding: 6px 8px 7px !important;
+      border-radius: 30px !important;
+    }
+    .dk {
+      height: 76px !important;
+      gap: 4px !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.01em;
+      color: #064E3B !important;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .dark .dk { color: #E2F5EC !important; }
+    .dk:active { transform: translateY(2px) scale(0.93) !important; }
+    .dk-orb {
+      width: 52px !important;
+      height: 52px !important;
+      border-radius: 50% !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.65) !important;
+      transform: translateY(-2px);
+      box-shadow:
+        0 10px 18px rgba(11, 20, 26, 0.28),
+        0 3px 6px rgba(11, 20, 26, 0.16),
+        inset 0 3px 4px rgba(255, 255, 255, 0.82),
+        inset 0 -6px 10px rgba(0, 0, 0, 0.26) !important;
+    }
+    .dk-orb::after {
+      top: 3px !important;
+      left: 15% !important;
+      width: 70% !important;
+      height: 42% !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.14) 68%, rgba(255, 255, 255, 0) 100%) !important;
+    }
+    .dk-blue {
+      background: radial-gradient(circle at 30% 22%, #93C5FD 0%, #3B82F6 44%, #1D4ED8 82%, #1E3A8A 100%) !important;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.42), inset 0 3px 4px rgba(255,255,255,0.85), inset 0 -6px 10px rgba(15,23,42,0.32) !important;
+    }
+    .dk-green {
+      background: radial-gradient(circle at 30% 22%, #86EFAC 0%, #25D366 44%, #16A34A 82%, #14532D 100%) !important;
+      box-shadow: 0 10px 20px rgba(37, 211, 102, 0.44), inset 0 3px 4px rgba(255,255,255,0.85), inset 0 -6px 10px rgba(5,46,22,0.32) !important;
+    }
+    .dk-orange {
+      background: radial-gradient(circle at 30% 22%, #FED7AA 0%, #FF9800 44%, #EA580C 82%, #9A3412 100%) !important;
+      box-shadow: 0 10px 20px rgba(249, 115, 22, 0.44), inset 0 3px 4px rgba(255,255,255,0.85), inset 0 -6px 10px rgba(124,45,18,0.34) !important;
+    }
+    .dk-emerald {
+      background: radial-gradient(circle at 30% 22%, #6EE7B7 0%, #10B981 44%, #075E54 84%, #022C22 100%) !important;
+      box-shadow: 0 10px 20px rgba(7, 94, 84, 0.44), inset 0 3px 4px rgba(255,255,255,0.82), inset 0 -6px 10px rgba(2,44,34,0.38) !important;
+    }
+
+    /* 5 Separate Darker Warm Amber-Orange Classified 3D Tiles */
+    .cls-warm-wrap {
+      background: linear-gradient(155deg, rgba(255, 243, 224, 0.95), rgba(255, 224, 178, 0.86));
+      border: 1.5px solid rgba(255, 183, 77, 0.72);
+      border-radius: 24px;
+      padding: 9px 8px 10px;
+      box-shadow:
+        0 10px 24px rgba(230, 81, 0, 0.14),
+        inset 0 2px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -6px 14px rgba(255, 152, 0, 0.16);
+    }
+    .dark .cls-warm-wrap {
+      background: linear-gradient(155deg, rgba(67, 29, 8, 0.85), rgba(48, 20, 6, 0.88));
+      border-color: rgba(255, 152, 0, 0.35);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 183, 77, 0.20);
+    }
+    .cls-3d-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 2px 7px;
+      border-radius: 17px;
+      background: linear-gradient(160deg, #FFE0B2 0%, #FFCC80 55%, #FFB74D 100%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      color: #BF360C;
+      box-shadow:
+        0 6px 13px rgba(230, 81, 0, 0.22),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -4px 7px rgba(230, 81, 0, 0.22);
+      transition: transform 0.13s ease, box-shadow 0.13s ease;
+    }
+    .cls-3d-tile:active { transform: translateY(1.5px) scale(0.94); }
+    .dark .cls-3d-tile {
+      background: linear-gradient(160deg, rgba(154, 52, 18, 0.88), rgba(124, 45, 18, 0.94));
+      border-color: rgba(253, 186, 116, 0.35);
+      color: #FFEDD5;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.36), inset 0 1.5px 2px rgba(255, 255, 255, 0.18), inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+    }
+    .cls-3d-icon {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      background: linear-gradient(145deg, #FF9800 0%, #FB8C00 45%, #E65100 100%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 5px 10px rgba(230, 81, 0, 0.35),
+        inset 0 2px 2px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.22);
+    }
+    .cls-3d-icon::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 14%;
+      width: 72%;
+      height: 36%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    /* 4 Enlarged & Prominent Lower Action Tabs + Tight Scaling When Star Review Expands */
+    .lower-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 2px;
+      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lower-action-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 66px;
+      padding: 11px 10px;
+      border-radius: 20px;
+      text-align: left;
+      text-decoration: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 9px 20px rgba(7, 94, 84, 0.14),
+        inset 0 2px 2px rgba(255, 255, 255, 0.90),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.08);
+      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lower-action-card:active { transform: scale(0.96); }
+    .la-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.20), inset 0 2px 2px rgba(255, 255, 255, 0.65);
+      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .la-title {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.2;
+      transition: font-size 0.24s ease;
+    }
+    .la-sub {
+      font-size: 9.8px;
+      font-weight: 600;
+      opacity: 0.80;
+      margin-top: 2px;
+      line-height: 1.15;
+      transition: all 0.24s ease;
+    }
+
+    /* COMPACT SCALED-DOWN MODE WHEN STAR REVIEW IS OPEN/EXPANDED */
+    #appShell.review-expanded .lower-actions-grid {
+      gap: 4px !important;
+      transform: scale(0.96);
+      transform-origin: top center;
+    }
+    #appShell.review-expanded .lower-action-card {
+      min-height: 36px !important;
+      padding: 5px 7px !important;
+      border-radius: 13px !important;
+      gap: 6px !important;
+      box-shadow: 0 3px 8px rgba(7, 94, 84, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+    }
+    #appShell.review-expanded .la-ico {
+      width: 24px !important;
+      height: 24px !important;
+      border-radius: 8px !important;
+      font-size: 13px !important;
+    }
+    #appShell.review-expanded .la-title { font-size: 10.5px !important; }
+    #appShell.review-expanded .la-sub { display: none !important; }
+
+    /* Interactive 3D Golden Star-Rating Widget (Just Above Search Bar) */
+    .star-dock-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(243, 250, 243, 0.90));
+      backdrop-filter: blur(20px) saturate(190%);
+      -webkit-backdrop-filter: blur(20px) saturate(190%);
+      border: 1.5px solid rgba(255, 255, 255, 0.98);
+      border-radius: 20px;
+      padding: 9px 11px;
+      box-shadow:
+        0 10px 24px rgba(7, 94, 84, 0.16),
+        inset 0 2px 0 rgba(255, 255, 255, 1),
+        inset 0 -4px 10px rgba(37, 211, 102, 0.08);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dark .star-dock-card {
+      background: linear-gradient(155deg, rgba(32, 44, 51, 0.95), rgba(17, 27, 33, 0.92));
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
+    .gold-star-3d {
+      font-size: 32px;
+      line-height: 1;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      padding: 2px 3px;
+      color: #CBD5E1;
+      text-shadow: 0 2px 3px rgba(15, 23, 42, 0.16);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease, filter 0.15s ease;
+    }
+    .dark .gold-star-3d { color: #475569; }
+    .gold-star-3d.lit {
+      color: #F59E0B;
+      background: linear-gradient(180deg, #FEF08A 0%, #FACC15 38%, #F59E0B 72%, #D97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 6px rgba(245, 158, 11, 0.55));
+      transform: scale(1.12);
+    }
+    .gold-star-3d:active { transform: scale(1.28); }
+    .fb-tag-btn {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(7, 94, 84, 0.20);
+      background: rgba(255, 255, 255, 0.88);
+      color: #064E3B;
+      transition: all 0.14s ease;
+    }
+    .dark .fb-tag-btn {
+      background: rgba(30, 41, 59, 0.88);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #E2F5EC;
+    }
+    .fb-tag-btn.active {
+      background: linear-gradient(135deg, #075E54, #10B981);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.30);
+    }
   </style>
 </head>
 
@@ -476,18 +779,16 @@
             </svg>
           </div>
           <p id="headerStatus" class="text-[11px] text-emerald-100/95 truncate">
-            ऑनलाइन • <span id="headerAreaTag">पूरा देवरिया</span>
+            ऑनलाइन • <span id="headerAreaTag">सलेमपुर रोड</span>
           </p>
         </div>
       </div>
 
       <!-- Right WhatsApp-Style Action Icons -->
       <div class="flex items-center gap-0.5 shrink-0">
-        <button onclick="promptAreaChange()" title="क्षेत्र चुनें" class="h-7 px-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-[10.5px] font-bold flex items-center gap-0.5 active:scale-95 transition">
-          <svg class="w-3 h-3 text-emerald-200 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
-          </svg>
-          <span id="areaPillText" class="max-w-[54px] truncate">क्षेत्र</span>
+        <button onclick="promptAreaChange()" title="क्षेत्र चुनें" class="h-7 px-2.5 rounded-full bg-white/18 hover:bg-white/28 border border-white/30 text-[10.5px] font-extrabold flex items-center gap-1 shadow-xs active:scale-95 transition">
+          <span aria-hidden="true">📍</span>
+          <span id="areaPillText" class="max-w-[76px] truncate">सलेमपुर रोड</span>
         </button>
 
         <button onclick="toggleTheme()" title="डार्क / लाइट" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center active:scale-90 transition">
@@ -511,12 +812,14 @@
     </div>
 
     <!-- 3. AUTHENTIC WHATSAPP CHAT THREAD -->
-    <main id="chatThread" class="flex-1 overflow-y-auto px-3.5 pt-2.5 pb-44 space-y-2.5 scroll-smooth select-text">
+    <main id="chatThread" class="flex-1 overflow-y-auto px-3.5 pt-2.5 pb-64 space-y-2.5 scroll-smooth select-text">
       <!-- Date Pill + WhatsApp Chat Bubbles render here -->
     </main>
 
-    <!-- 4. FLOATING WHATSAPP × LIQUID GLASS INPUT BAR + BOTTOM DOCK -->
-    <div class="pointer-events-none absolute bottom-0 inset-x-0 z-20 px-2.5 pb-[84px] pt-3 bg-gradient-to-t from-[#EFEAE2] via-[#EFEAE2]/85 to-transparent dark:from-[#0B141A] dark:via-[#0B141A]/85">
+    <!-- 4. FLOATING WHATSAPP × LIQUID GLASS INPUT BAR + STAR REVIEW DOCK + 3D BOTTOM DOCK -->
+    <div class="pointer-events-none absolute bottom-0 inset-x-0 z-20 px-2.5 pb-[98px] pt-3 bg-gradient-to-t from-[#E8F5E9] via-[#F3FAF3]/90 to-transparent dark:from-[#0B141A] dark:via-[#0B141A]/88">
+      <!-- Interactive 5-Star Feedback Widget (Just Above Search Bar) -->
+      <div id="starReviewDock" class="pointer-events-auto mb-2 hidden"></div>
       <!-- Authentic WhatsApp Capsule + Round Green Send Button -->
       <form id="chatForm" onsubmit="handleUserSubmit(event)" class="pointer-events-auto flex items-center gap-2">
         <div class="flex-1 wa-input-capsule rounded-full px-3.5 py-2 flex items-center gap-2">
@@ -537,39 +840,37 @@
       </form>
     </div>
 
-    <!-- Floating Liquid Glass Bottom Dock (Equal 4-Column Symmetrical Grid) -->
-    <nav id="dock" class="dock-glass pointer-events-auto rounded-[26px] px-2 py-1.5">
+    <!-- Floating 3D Embossed Liquid-Glass Bottom Taskbar (4 Extra-Large Equal Orbs) -->
+    <nav id="dock" class="dock-glass pointer-events-auto rounded-[30px] px-2 py-1.5">
       <button type="button" onclick="openCategoryDrawer()" class="dk">
         <span class="dk-orb dk-blue">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17.5" x2="20" y2="17.5"/>
           </svg>
         </span>कैटेगरी
       </button>
       <button type="button" onclick="restartChat()" class="dk">
-        <span class="dk-orb dk-teal">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
-            <path d="M12 3.2L3 10.5v9.8a1 1 0 001 1h5.8v-6.2h4.4v6.2H20a1 1 0 001-1v-9.8L12 3.2z"/>
-          </svg>
+        <span class="dk-orb dk-green">
+          <span style="font-size:25px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.28));" aria-hidden="true">🏠</span>
         </span>होम
       </button>
       <button type="button" onclick="shareMeraCity()" class="dk">
         <span class="dk-orb dk-orange">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M8 2h8a2 2 0 012 2v6.5a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 016 10.5V4a2 2 0 012-2z" fill="rgba(255,255,255,0.22)"/>
-            <rect x="8.5" y="4.5" width="7" height="4.5" rx="0.8" fill="#fff" stroke="none"/>
-            <path d="M6.5 12h11l1 8a2 2 0 01-2 2h-9a2 2 0 01-2-2l1-8z" fill="rgba(255,255,255,0.16)"/>
-            <circle cx="9.5" cy="15.2" r="0.9" fill="#fff" stroke="none"/><circle cx="12" cy="15.2" r="0.9" fill="#fff" stroke="none"/><circle cx="14.5" cy="15.2" r="0.9" fill="#fff" stroke="none"/>
-            <circle cx="9.5" cy="18.2" r="0.9" fill="#fff" stroke="none"/><circle cx="12" cy="18.2" r="0.9" fill="#fff" stroke="none"/><circle cx="14.5" cy="18.2" r="0.9" fill="#fff" stroke="none"/>
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.25));">
+            <rect x="6" y="5" width="11" height="18" rx="2.8" fill="rgba(255,255,255,0.26)" stroke="#fff" stroke-width="2"/>
+            <rect x="8.3" y="8" width="6.4" height="10.2" rx="1" fill="#fff"/>
+            <circle cx="11.5" cy="20.4" r="1" fill="#fff"/>
+            <path d="M19.5 9.8a4.2 4.2 0 010 6.4" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M22.4 7.2a7.6 7.6 0 010 11.6" stroke="#FEF08A" stroke-width="2.1" stroke-linecap="round"/>
           </svg>
         </span>शेयर
       </button>
       <button type="button" onclick="openGrow()" class="dk">
-        <span class="dk-orb dk-green">
-          <svg class="sap" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M16 29V14" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-            <path class="lf" d="M16 18c-6.5 0-9.5-3-9.5-8.5 6.5 0 9.5 3 9.5 8.5z" fill="#E8FFF0"/>
-            <path class="lf l2" d="M16 13c0-5.5 3-8.5 9.5-8.5 0 5.5-3 8.5-9.5 8.5z" fill="#FFFFFF"/>
+        <span class="dk-orb dk-emerald">
+          <svg class="sap" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.25));">
+            <path d="M16 29V13.5" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path class="lf" d="M16 18c-7 0-10-3.2-10-9 7 0 10 3.2 10 9z" fill="#DCFCE7"/>
+            <path class="lf l2" d="M16 13c0-5.8 3.2-9 10-9 0 5.8-3.2 9-10 9z" fill="#FFFFFF"/>
           </svg>
         </span>साथ बढ़ें
       </button>
@@ -7966,6 +8267,8 @@
         },
         total_verified: 0, total_ready: 0
       },
+      daily_donations_count: 0,
+      honor_roll: [],
       blocked_ids: []
     };
 
@@ -8064,6 +8367,8 @@
         },
         ambulances: Array.isArray(data.ambulances) ? data.ambulances : [],
         blood_centres: Array.isArray(data.blood_centres) ? data.blood_centres : [],
+        daily_donations_count: Number(data.daily_donations_count || data.today_donations || (data.donor_counts && data.donor_counts.today_count) || 0),
+        honor_roll: Array.isArray(data.honor_roll) ? data.honor_roll : [],
         blocked_ids: Array.isArray(data.blocked_ids) ? data.blocked_ids : []
       };
 
@@ -8435,10 +8740,10 @@
     }
 
     function updateHeaderSub() {
-      const areaLabel = savedArea ? savedArea.split('/')[0].trim() : `पूरा ${cityConfig.cityName}`;
+      const areaLabel = savedArea ? savedArea.split('/')[0].trim() : 'सलेमपुर रोड';
       headerStatus.innerHTML = `ऑनलाइन • <span id="headerAreaTag">${escapeHTML(areaLabel)}</span>`;
       const pill = document.getElementById('areaPillText');
-      if (pill) pill.textContent = savedArea ? areaLabel : 'क्षेत्र';
+      if (pill) pill.textContent = areaLabel;
     }
 
     function renderQuickChips() {
@@ -8528,7 +8833,7 @@
 
       botReplyWithTyping(() => {
         addBotBubble(`<b>नमस्ते ${escapeHTML(cityConfig.cityName)}! 🙏</b> क्या चाहिए?`, buildMainMenu());
-        setTimeout(maybeAskRating, 650);
+        setTimeout(renderBottomStarReviewWidget, 220);
       }, 170);
     }
 
@@ -8567,22 +8872,36 @@
       });
       wrap.appendChild(big);
 
-      // Tier 3: Classifieds (Yellowish icon background, white tag graphic, yellow key ring)
-      wrap.appendChild(mk(
-        'glass-tile w-full text-left px-3 py-2.5 rounded-3xl flex items-center gap-3 active:scale-[0.97] transition',
-        `<div class="w-11 h-11 rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-amber-500 flex items-center justify-center shrink-0 shadow-sm border border-yellow-200/70">
-           <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-             <path d="M13.6 4.5H7.2A2.7 2.7 0 004.5 7.2v6.4c0 .72.28 1.4.79 1.9l7.9 7.9a2.7 2.7 0 003.82 0l6.4-6.4a2.7 2.7 0 000-3.82l-7.9-7.9a2.7 2.7 0 00-1.91-.78z" fill="#FFFFFF"/>
-             <circle cx="9.6" cy="9.6" r="2.3" fill="#FACC15" stroke="#D97706" stroke-width="1.3"/>
-             <circle cx="6.2" cy="6.2" r="2.2" fill="none" stroke="#FACC15" stroke-width="1.8"/>
-           </svg>
-         </div>
-         <div class="min-w-0">
-           <div class="font-extrabold text-[15px] text-amber-900 dark:text-amber-300">क्लासीफाइड</div>
-           <div class="text-[11px] text-slate-600 dark:text-slate-300">💑 वर-वधू • खरीदें • बेचें • किराया • नौकरी</div>
-         </div>`,
-        () => openClassifieds()
-      ));
+      // Tier 3: Warm Container with 5 SEPARATE Darker Warm Amber-Orange 3D Classified Tiles
+      const clsWrap = document.createElement('div');
+      clsWrap.className = 'cls-warm-wrap w-full box-border space-y-2';
+      const clsHdr = document.createElement('div');
+      clsHdr.className = 'flex items-center justify-between px-1';
+      clsHdr.innerHTML = `
+        <span class="font-extrabold text-[12.5px] text-[#BF360C] dark:text-amber-200">🏷️ क्लासीफाइड • 5 विभाग</span>
+        <button type="button" id="btnAllCls" class="text-[10.5px] font-extrabold text-[#E65100] dark:text-amber-300 underline">सभी देखें →</button>`;
+      clsHdr.querySelector('#btnAllCls').onclick = () => openClassifieds('all');
+      clsWrap.appendChild(clsHdr);
+
+      const clsGrid = document.createElement('div');
+      clsGrid.className = 'grid grid-cols-5 gap-1.5 w-full box-border';
+      const clsFive = [
+        { key: 'varvadhu', icon: '💍', label: 'वर-वधू' },
+        { key: 'buy_ad',   icon: '🛍️', label: 'खरीदें' },
+        { key: 'sale',     icon: '🏷️', label: 'बेचें' },
+        { key: 'rent',     icon: '🏠', label: 'किराया' },
+        { key: 'job',      icon: '💼', label: 'नौकरी' }
+      ];
+      clsFive.forEach(item => {
+        clsGrid.appendChild(mk(
+          'cls-3d-tile min-w-0',
+          `<span class="cls-3d-icon">${item.icon}</span>
+           <span class="text-[10.5px] font-extrabold leading-tight text-center truncate w-full">${item.label}</span>`,
+          () => openClassifieds(item.key)
+        ));
+      });
+      clsWrap.appendChild(clsGrid);
+      wrap.appendChild(clsWrap);
 
       // Tier 4: 6 Everyday Utility Orbs
       const small = document.createElement('div');
@@ -8599,13 +8918,43 @@
       });
       wrap.appendChild(small);
 
-      // Tier 5: Single Quick Add Row (Share lives ONLY in bottom dock)
-      const bottomRow = document.createElement('div');
-      bottomRow.className = 'pt-0.5 w-full box-border';
-      bottomRow.innerHTML = `
-        <button type="button" id="btnAddShopMini" class="w-full glass-tile py-2 px-3 rounded-xl font-bold text-[11.5px] text-wa-teal dark:text-wa-green active:scale-95">🌱 सेवा / बायोडाटा जोड़ें</button>`;
-      bottomRow.querySelector('#btnAddShopMini').onclick = () => openGrow();
-      wrap.appendChild(bottomRow);
+      // Tier 5: 4 ENLARGED & PROMINENT LOWER ACTION TABS (auto-scale down smoothly when Star Review expands)
+      const lowerActions = document.createElement('div');
+      lowerActions.id = 'lowerActionTabs';
+      lowerActions.className = 'lower-actions-grid w-full box-border';
+      lowerActions.innerHTML = `
+        <button type="button" id="laAddShop" class="lower-action-card" style="background:linear-gradient(145deg,#ECFDF5,#D1FAE5);color:#064E3B;">
+          <span class="la-ico" style="background:linear-gradient(145deg,#10B981,#075E54);">🏪</span>
+          <span class="min-w-0 flex-1">
+            <div class="la-title">दुकान / सेवा जोड़ें</div>
+            <div class="la-sub">मुफ़्त लिस्टिंग व बायोडाटा</div>
+          </span>
+        </button>
+        <button type="button" id="laReport" class="lower-action-card" style="background:linear-gradient(145deg,#FFF7ED,#FFEDD5);color:#9A3412;">
+          <span class="la-ico" style="background:linear-gradient(145deg,#FB923C,#EA580C);">🚨</span>
+          <span class="min-w-0 flex-1">
+            <div class="la-title">रिपोर्ट करें</div>
+            <div class="la-sub">गलत नंबर / फ़्रॉड शिकायत</div>
+          </span>
+        </button>
+        <a id="laContactWa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${getCleanBotPhoneDigits()}?text=Hi" class="lower-action-card" style="background:linear-gradient(145deg,#E8F5E9,#C8E6C9);color:#064E3B;">
+          <span class="la-ico" style="background:linear-gradient(145deg,#43E682,#128C7E);">${SVG_ICONS.whatsapp}</span>
+          <span class="min-w-0 flex-1">
+            <div class="la-title">संपर्क करें</div>
+            <div class="la-sub">सीधा WhatsApp सपोर्ट</div>
+          </span>
+        </a>
+        <button type="button" id="laStaffDesk" class="lower-action-card" style="background:linear-gradient(145deg,#FFF1F2,#FFE4E6);color:#881337;">
+          <span class="la-ico" style="background:linear-gradient(145deg,#FB7185,#BE123C);">🩸</span>
+          <span class="min-w-0 flex-1">
+            <div class="la-title">ब्लड डोनर अपडेट</div>
+            <div class="la-sub">Staff Desk • PIN एंट्री</div>
+          </span>
+        </button>`;
+      lowerActions.querySelector('#laAddShop').onclick = () => openGrow('shop');
+      lowerActions.querySelector('#laReport').onclick = () => openCentralReportPanel();
+      lowerActions.querySelector('#laStaffDesk').onclick = () => openStaffDeskModal();
+      wrap.appendChild(lowerActions);
 
       return wrap;
     }
@@ -8686,6 +9035,7 @@
     }
 
     function openClassifieds(filter = 'all') {
+      hideBottomStarReviewDock();
       const gpEl = document.getElementById('gp'); if (gpEl) gpEl.remove();
       const cdEl = document.getElementById('catDrawer'); if (cdEl) cdEl.remove();
       addUserBubble(filter === 'varvadhu' ? '💑 वर-वधू (रिश्ते)' : '🏷️ क्लासीफाइड');
@@ -10313,6 +10663,7 @@
     }
 
     function openEmergencyHub() {
+      hideBottomStarReviewDock();
       const gpEl = document.getElementById('gp'); if (gpEl) gpEl.remove();
       const cdEl = document.getElementById('catDrawer'); if (cdEl) cdEl.remove();
       addUserBubble('🚑 आपातकालीन • ब्लड एवं एम्बुलेंस');
@@ -10320,6 +10671,24 @@
         const wrap = document.createElement('div');
         wrap.dataset.mainMenu = '1';
         wrap.className = 'mt-2 space-y-3 w-full box-border';
+
+        // 0. COMMUNITY PRIDE TICKER + HONOR ROLL ("रक्तवीर सम्मान")
+        const todayCount = getTodayDonationCount();
+        const honorList = getHonorRollList();
+        const prideBanner = document.createElement('div');
+        prideBanner.className = 'rounded-2xl p-3 border border-amber-400/80 shadow-md space-y-2';
+        prideBanner.style.background = 'linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 55%, #FDE68A 100%)';
+        prideBanner.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-extrabold text-[13px] text-amber-950 leading-snug">आज देवरिया में <span id="emDailyCount" class="px-1.5 py-0.5 rounded-lg bg-amber-600 text-white font-black">${todayCount}</span> लोगों ने रक्तदान किया! 🤝</div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full bg-white/90 border border-amber-400 text-amber-900 text-[10px] font-extrabold">🏅 रक्तवीर सम्मान</span>
+          </div>
+          ${honorList.length ? `<div class="flex flex-wrap gap-1.5 pt-0.5">
+            ${honorList.slice(0, 6).map(h => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 border border-amber-300 text-[10.5px] font-extrabold text-slate-900">🏅 ${escapeHTML(h.name)} • <span class="text-rose-700">${escapeHTML(h.blood_group)}</span></span>`).join('')}
+          </div>` : `<div class="text-[11px] font-semibold text-amber-900/90">सत्यापित रक्तदाताओं को <b>🏅 रक्तवीर सम्मान</b> बैज मिलता है — नीचे स्टाफ़ डेस्क से आज का रक्तदान दर्ज करें।</div>`}
+          <button type="button" id="emStaffDeskBtn" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-rose-700 to-red-700 text-white font-extrabold text-[11.5px] shadow-xs active:scale-95 transition">🩸 ब्लड डोनर अपडेट (Staff Desk • PIN)</button>`;
+        prideBanner.querySelector('#emStaffDeskBtn').onclick = () => openStaffDeskModal();
+        wrap.appendChild(prideBanner);
 
         // 1. Pinned Govt Helplines (108, 102, 112)
         const hpSec = document.createElement('div');
@@ -10450,6 +10819,7 @@
     }
 
     function selectServiceCategory(catId, skipEcho = false) {
+      hideBottomStarReviewDock();
       if (!skipEcho) {
         const meta = CITY_CATEGORIES.find(c => c.id === catId);
         addUserBubble(meta ? `${meta.icon} ${meta.title}` : (CATEGORY_LABELS[catId] || catId));
@@ -11195,6 +11565,441 @@
           updateHeaderSub();
         }, () => {}, { enableHighAccuracy: false, timeout: 4000, maximumAge: 600000 });
       }).catch(() => {});
+    }
+
+
+    // =========================================================================
+    // INTERACTIVE 5-STAR FEEDBACK WIDGET (JUST ABOVE SEARCH BAR) + COMPACT SCALING
+    // =========================================================================
+    const MD_DAILY_DON_KEY = 'md_daily_donations_v1';
+    const MD_STAFF_PIN = '1472';
+    let bottomReviewDismissed = false;
+
+    function getISTDateKey() {
+      try {
+        return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+      } catch (e) {
+        return new Date().toISOString().slice(0, 10);
+      }
+    }
+
+    function getLocalTodayDonations() {
+      const store = loadJSON(MD_DAILY_DON_KEY, { date: '', count: 0, entries: [] });
+      if (store.date !== getISTDateKey()) return { date: getISTDateKey(), count: 0, entries: [] };
+      return store;
+    }
+
+    function recordLocalDonation(entry) {
+      const store = getLocalTodayDonations();
+      store.count = (Number(store.count) || 0) + 1;
+      store.entries = [entry, ...(store.entries || [])].slice(0, 12);
+      saveJSON(MD_DAILY_DON_KEY, store);
+      return store;
+    }
+
+    function getTodayDonationCount() {
+      const srv = Number(liveApiData && (liveApiData.daily_donations_count || liveApiData.today_donations || (liveApiData.donor_counts && liveApiData.donor_counts.today_count)) || 0);
+      const loc = Number(getLocalTodayDonations().count || 0);
+      return Math.max(srv, loc);
+    }
+
+    function getHonorRollList() {
+      const srv = Array.isArray(liveApiData && liveApiData.honor_roll) ? liveApiData.honor_roll : [];
+      const loc = Array.isArray(getLocalTodayDonations().entries) ? getLocalTodayDonations().entries : [];
+      const merged = [...loc, ...srv];
+      const seen = new Set();
+      const out = [];
+      for (const item of merged) {
+        const nm = String(item.name || '').trim().split(/\s+/)[0] || 'रक्तवीर';
+        const bg = String(item.blood_group || '').trim();
+        const k = nm + '|' + bg;
+        if (!bg || seen.has(k)) continue;
+        seen.add(k);
+        out.push({ name: nm, blood_group: bg, units: item.units || 1 });
+      }
+      return out;
+    }
+
+    function setReviewExpandedState(isExpanded) {
+      const shell = document.getElementById('appShell');
+      if (shell) shell.classList.toggle('review-expanded', Boolean(isExpanded));
+    }
+
+    function hideBottomStarReviewDock() {
+      const dock = document.getElementById('starReviewDock');
+      if (dock) { dock.classList.add('hidden'); dock.innerHTML = ''; }
+      setReviewExpandedState(false);
+    }
+
+    function renderBottomStarReviewWidget() {
+      const dock = document.getElementById('starReviewDock');
+      if (!dock || bottomReviewDismissed) return;
+
+      // Use latest contacted vendor if queued, otherwise "अजय मेडिकल स्टोर"
+      const queue = loadJSON(RATE_KEY, []);
+      const queued = queue.length ? queue[queue.length - 1] : null;
+      const defaultVendor = vendors.find(v => (v.name || '').includes('अजय मेडिकल स्टोर')) || { id: 'ajay_medical', name: 'अजय मेडिकल स्टोर', area: 'देवरिया' };
+      const targetVendor = (queued && (vendors.find(v => v.id === queued.id) || queued)) || defaultVendor;
+
+      dock.classList.remove('hidden');
+      setReviewExpandedState(false);
+
+      const timeStr = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase();
+      let selectedStars = 0;
+      const selectedTags = new Set();
+      const FB_TAGS = ['बहुत बढ़िया', 'सही दाम', 'अच्छा व्यवहार', 'मददगार'];
+
+      const renderInitial = () => {
+        setReviewExpandedState(false);
+        dock.innerHTML = `
+          <div class="star-dock-card space-y-2 msg-pop">
+            <div class="flex items-start justify-between gap-2">
+              <div class="text-[12.5px] font-extrabold text-slate-900 dark:text-white leading-snug">
+                <b>${escapeHTML(targetVendor.name)}</b> से बात हुई थी — कैसा रहा?
+              </div>
+              <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">${escapeHTML(timeStr)}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="fbBtnGood" class="flex-1 py-1.5 px-2.5 rounded-xl bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white font-extrabold text-[11.5px] shadow-xs active:scale-95 transition">👍 बढ़िया</button>
+              <button type="button" id="fbBtnBad" class="flex-1 py-1.5 px-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 font-extrabold text-[11.5px] active:scale-95 transition">👎 ठीक नहीं</button>
+              <button type="button" id="fbBtnLater" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-[11px] active:scale-95 transition">बाद में</button>
+            </div>
+          </div>`;
+
+        dock.querySelector('#fbBtnGood').onclick = () => renderExpanded(5);
+        dock.querySelector('#fbBtnBad').onclick = () => renderExpanded(2);
+        dock.querySelector('#fbBtnLater').onclick = () => {
+          bottomReviewDismissed = true;
+          hideBottomStarReviewDock();
+        };
+      };
+
+      const renderExpanded = (presetStars) => {
+        selectedStars = presetStars;
+        setReviewExpandedState(true);
+        dock.innerHTML = `
+          <div class="star-dock-card space-y-2 msg-pop">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[12px] font-extrabold text-[#075E54] dark:text-emerald-300 truncate">⭐ ${escapeHTML(targetVendor.name)} — रेटिंग दें</div>
+              <button type="button" id="fbExpClose" aria-label="बंद करें" class="w-6 h-6 rounded-full bg-slate-200/80 dark:bg-slate-700 text-xs font-bold flex items-center justify-center">✕</button>
+            </div>
+            <div class="flex items-center justify-center gap-1.5 py-0.5" role="radiogroup" aria-label="5-स्टार रेटिंग">
+              ${[1, 2, 3, 4, 5].map(n => `<button type="button" data-gstar="${n}" class="gold-star-3d ${n <= selectedStars ? 'lit' : ''}" aria-label="${n} स्टार">★</button>`).join('')}
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-1.5">
+              ${FB_TAGS.map(t => `<button type="button" data-ftag="${escapeHTML(t)}" class="fb-tag-btn">${escapeHTML(t)}</button>`).join('')}
+            </div>
+            <button type="button" id="fbSubmitBtn" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#25D366] to-[#075E54] text-white font-extrabold text-[13px] shadow-md active:scale-[0.98] transition">सबमिट करें</button>
+          </div>`;
+
+        const starBtns = dock.querySelectorAll('[data-gstar]');
+        const paintStars = (val) => {
+          selectedStars = val;
+          starBtns.forEach(b => b.classList.toggle('lit', +b.dataset.gstar <= val));
+        };
+        starBtns.forEach(b => b.onclick = () => paintStars(+b.dataset.gstar));
+
+        dock.querySelectorAll('[data-ftag]').forEach(tb => {
+          tb.onclick = () => {
+            const tag = tb.dataset.ftag;
+            if (selectedTags.has(tag)) { selectedTags.delete(tag); tb.classList.remove('active'); }
+            else { selectedTags.add(tag); tb.classList.add('active'); }
+          };
+        });
+
+        dock.querySelector('#fbExpClose').onclick = () => renderInitial();
+
+        dock.querySelector('#fbSubmitBtn').onclick = () => {
+          const score = selectedStars || 5;
+          const tagNote = Array.from(selectedTags).join(', ');
+          addStarRating(targetVendor, score, tagNote);
+          if (queued) {
+            const rem = loadJSON(RATE_KEY, []).filter(x => x.id !== queued.id);
+            saveJSON(RATE_KEY, rem);
+          }
+          // Non-blocking server log
+          try {
+            fetch(MD_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'review',
+                vendor_id: targetVendor.id || '',
+                vendor_name: targetVendor.name || '',
+                stars: score,
+                tags: tagNote,
+                reporter_id: getReporterId()
+              })
+            }).catch(() => {});
+          } catch (e) {}
+
+          bottomReviewDismissed = true;
+          dock.innerHTML = `
+            <div class="star-dock-card text-center py-2.5 text-[13px] font-extrabold text-[#065F46] dark:text-emerald-300 msg-pop">
+              ✓ फ़ीडबैक के लिए धन्यवाद!
+            </div>`;
+          setTimeout(() => hideBottomStarReviewDock(), 2200);
+        };
+      };
+
+      renderInitial();
+    }
+
+    // =========================================================================
+    // DEDICATED CENTRALIZED REPORT PANEL (🚨 रिपोर्ट करें)
+    // =========================================================================
+    function openCentralReportPanel() {
+      const shell = document.getElementById('appShell');
+      const prev = document.getElementById('centralReportOverlay'); if (prev) prev.remove();
+      const el = document.createElement('div');
+      el.id = 'centralReportOverlay';
+      el.className = 'gp';
+      const close = () => el.remove();
+
+      el.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <div class="font-extrabold text-[16px] text-orange-900 dark:text-orange-200">🚨 रिपोर्ट / सुधार केंद्र</div>
+          <button type="button" id="crX" class="w-9 h-9 rounded-full glass-tile text-lg">✕</button>
+        </div>
+        <div class="rounded-2xl p-3 bg-orange-50/95 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800 text-[11.5px] mb-2 leading-snug">
+          गलत नंबर, बंद दुकान, अधिक पैसा माँगने, फ़ेक विज्ञापन या ब्लड अनुरोध से जुड़ी किसी भी समस्या की तुरंत रिपोर्ट करें।
+        </div>
+        <form id="crForm" class="space-y-1">
+          <input name="website" tabindex="-1" autocomplete="off" style="display:none" />
+          <label class="gl">किस विभाग की रिपोर्ट है? *</label>
+          <select id="crTab" class="gi">
+            <option value="static_shops">दुकान / डॉक्टर / सेवा</option>
+            <option value="buy_sell">खरीदें / बेचें विज्ञापन</option>
+            <option value="var_vadhu">वर-वधू बायोडाटा</option>
+            <option value="blood_requests">ब्लड अनुरोध / डोनर शिकायत</option>
+            <option value="general">अन्य / सामान्य सुझाव</option>
+          </select>
+          <label class="gl">दुकान / व्यक्ति / विज्ञापन का नाम *</label>
+          <input id="crTargetName" class="gi" required placeholder="जैसे: दुकान का नाम या कोड (BL-1234)" />
+          <label class="gl">समस्या का कारण *</label>
+          <select id="crReason" class="gi">
+            <option value="नंबर बदल गया / बंद है">नंबर बदल गया / बंद है</option>
+            <option value="दुकान बंद हो गई">दुकान बंद हो गई</option>
+            <option value="फ़ेक / पैसे माँग रहे हैं">फ़ेक / पैसे माँग रहे हैं</option>
+            <option value="गलत पता / जानकारी">गलत पता / जानकारी</option>
+            <option value="बिक गया / भर गया">बिक गया / भर गया</option>
+            <option value="अनुचित सामग्री">अनुचित सामग्री</option>
+          </select>
+          <label class="gl">विवरण / नया सही नंबर (वैकल्पिक)</label>
+          <textarea id="crNote" class="gi" rows="2" maxlength="200" placeholder="संक्षिप्त विवरण लिखें..."></textarea>
+          <div id="crErr" class="hidden text-rose-700 text-[12px] font-bold pt-1"></div>
+          <button type="submit" id="crSubmit" class="w-full mt-3 py-3 rounded-2xl bg-gradient-to-r from-orange-600 to-rose-600 text-white font-extrabold text-[13.5px] shadow-md active:scale-95 transition">🚨 रिपोर्ट दर्ज करें</button>
+        </form>`;
+
+      shell.appendChild(el);
+      el.querySelector('#crX').onclick = close;
+      el.querySelector('#crForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const targetName = el.querySelector('#crTargetName').value.trim();
+        const errEl = el.querySelector('#crErr');
+        if (!targetName) { errEl.textContent = 'कृपया नाम या कोड लिखें।'; errEl.classList.remove('hidden'); return; }
+        errEl.classList.add('hidden');
+        const btn = el.querySelector('#crSubmit');
+        btn.disabled = true; btn.textContent = '⏳ रिपोर्ट भेजी जा रही है...';
+        try {
+          await mdPostApi({
+            action: 'report',
+            target_tab: el.querySelector('#crTab').value,
+            target_id: targetName,
+            target_name: targetName,
+            reason: el.querySelector('#crReason').value,
+            note: el.querySelector('#crNote').value.trim(),
+            reporter_id: getReporterId()
+          });
+          el.innerHTML = `
+            <div class="flex items-center justify-between mb-3">
+              <div class="font-extrabold text-[16px] text-[#075E54] dark:text-emerald-300">✅ रिपोर्ट दर्ज हो गई</div>
+              <button type="button" id="crDoneX" class="w-9 h-9 rounded-full glass-tile text-lg">✕</button>
+            </div>
+            <div class="rounded-3xl p-4 bg-emerald-50/95 dark:bg-emerald-950/45 border border-emerald-200 dark:border-emerald-800 space-y-2 text-[13px]">
+              <div class="font-extrabold">धन्यवाद! आपकी रिपोर्ट सुरक्षित रूप से दर्ज कर ली गई है।</div>
+              <div class="text-[12px] opacity-85">हमारी टीम जल्द ही इसकी जाँच कर आवश्यक सुधार करेगी।</div>
+            </div>
+            <button type="button" id="crCloseBtn" class="w-full mt-3 py-2.5 rounded-2xl bg-[#075E54] text-white font-extrabold text-[13px]">ठीक है</button>`;
+          el.querySelector('#crDoneX').onclick = close;
+          el.querySelector('#crCloseBtn').onclick = close;
+        } catch (ex) {
+          btn.disabled = false; btn.textContent = '🚨 रिपोर्ट दर्ज करें';
+          errEl.textContent = '❌ ' + ex.message; errEl.classList.remove('hidden');
+        }
+      };
+    }
+
+    // =========================================================================
+    // BLOOD DONATION CENTRE STAFF DESK (PIN 1472 + staff_log_donation + HONOR ROLL)
+    // =========================================================================
+    function openStaffDeskModal() {
+      const shell = document.getElementById('appShell');
+      const prev = document.getElementById('staffDeskOverlay'); if (prev) prev.remove();
+      const el = document.createElement('div');
+      el.id = 'staffDeskOverlay';
+      el.className = 'gp';
+      const close = () => el.remove();
+
+      const renderPinStep = () => {
+        el.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <div class="font-extrabold text-[16px] text-rose-800 dark:text-rose-200">🩸 ब्लड डोनर अपडेट (Staff Desk)</div>
+            <button type="button" id="sdX" class="w-9 h-9 rounded-full glass-tile text-lg">✕</button>
+          </div>
+          <div class="rounded-3xl p-4 bg-white/90 dark:bg-slate-900/90 border border-rose-200 dark:border-rose-800 shadow-lg space-y-3">
+            <div class="text-center space-y-1">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-rose-600 to-red-700 text-white text-2xl flex items-center justify-center shadow-md">🔐</div>
+              <div class="font-extrabold text-[15px]">स्टाफ़ लॉगिन — देवरिया ब्लड सेंटर</div>
+              <div class="text-[11.5px] opacity-75">केवल अधिकृत अस्पताल / ब्लड सेंटर स्टाफ़ के लिए</div>
+            </div>
+            <form id="sdPinForm" class="space-y-2.5">
+              <label class="gl">स्टाफ़ कोड (PIN) दर्ज करें *</label>
+              <input id="sdPinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" class="gi text-center text-[20px] font-black tracking-[0.4em]" placeholder="••••" required />
+              <div id="sdPinErr" class="hidden text-rose-700 text-[12px] font-bold text-center"></div>
+              <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#075E54] to-[#059669] text-white font-extrabold text-[13.5px] shadow-md active:scale-95 transition">🔓 सत्यापित करें</button>
+            </form>
+          </div>`;
+        el.querySelector('#sdX').onclick = close;
+        el.querySelector('#sdPinForm').onsubmit = (e) => {
+          e.preventDefault();
+          const val = el.querySelector('#sdPinInput').value.trim();
+          if (val !== MD_STAFF_PIN) {
+            const err = el.querySelector('#sdPinErr');
+            err.textContent = '❌ गलत स्टाफ़ PIN। कृपया सही 4-अंकीय कोड दर्ज करें।';
+            err.classList.remove('hidden');
+            return;
+          }
+          try { sessionStorage.setItem('md_staff_unlocked', '1'); } catch (ex) {}
+          renderEntryForm();
+        };
+      };
+
+      const renderEntryForm = () => {
+        const todayCount = getTodayDonationCount();
+        el.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <div class="font-extrabold text-[15.5px] text-rose-800 dark:text-rose-200">🩸 रक्तदान केंद्र प्रविष्टि (Blood Centre Entry)</div>
+              <div class="text-[11px] font-bold text-[#075E54] dark:text-emerald-300">आज देवरिया में ${todayCount} लोगों ने रक्तदान किया! 🤝</div>
+            </div>
+            <button type="button" id="sdX" class="w-9 h-9 rounded-full glass-tile text-lg">✕</button>
+          </div>
+          <form id="sdEntryForm" class="space-y-1">
+            <input name="website" tabindex="-1" autocomplete="off" style="display:none" />
+            <label class="gl">डोनर मोबाइल नंबर (10 अंक) *</label>
+            <input id="sdPhone" type="tel" maxlength="10" inputmode="numeric" class="gi" required placeholder="10 अंकों का मोबाइल नंबर" />
+
+            <label class="gl">डोनर का नाम (या Family Donor) *</label>
+            <input id="sdName" class="gi" required placeholder="जैसे: रोहित मिश्रा / फैमिली डोनर" />
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="gl">ब्लड ग्रुप *</label>
+                <select id="sdGroup" class="gi">
+                  ${['A+', 'B+', 'O+', 'AB+', 'A-', 'B-', 'O-', 'AB-'].map(g => `<option value="${g}">${g}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="gl">यूनिट (Units Donated) *</label>
+                <select id="sdUnits" class="gi">
+                  <option value="1">1 यूनिट</option>
+                  <option value="2">2 यूनिट</option>
+                  <option value="3">3 यूनिट</option>
+                  <option value="4">4 यूनिट</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="gl">उद्देश्य (Purpose) *</label>
+            <select id="sdPurpose" class="gi">
+              <option value="🚨 इमरजेंसी मरीज़">🚨 इमरजेंसी मरीज़</option>
+              <option value="👨‍👩‍👦 परिवार के लिए (Family)">👨‍👩‍👦 परिवार के लिए (Family)</option>
+              <option value="🤝 स्वैच्छिक (Voluntary)">🤝 स्वैच्छिक (Voluntary)</option>
+            </select>
+
+            <label class="flex items-start gap-2 pt-2.5 text-[11.5px] font-bold leading-snug cursor-pointer">
+              <input id="sdVerifyChk" type="checkbox" class="mt-0.5 w-4 h-4 accent-rose-600" />
+              <span>प्रमाणित किया जाता है कि रक्तदान आज पूरा हुआ (Aadhaar/Register verified)</span>
+            </label>
+
+            <div id="sdErr" class="hidden text-rose-700 text-[12px] font-bold pt-1"></div>
+            <button type="submit" id="sdSubmitBtn" class="w-full mt-3 py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-red-700 text-white font-extrabold text-[13.5px] shadow-md active:scale-95 transition">🩸 रक्तदान दर्ज करें (Submit)</button>
+          </form>`;
+
+        el.querySelector('#sdX').onclick = close;
+        el.querySelector('#sdEntryForm').onsubmit = async (e) => {
+          e.preventDefault();
+          const errEl = el.querySelector('#sdErr');
+          const showErr = (m) => { errEl.textContent = m; errEl.classList.remove('hidden'); };
+          const phone = el.querySelector('#sdPhone').value.replace(/\D/g, '');
+          const name = el.querySelector('#sdName').value.trim();
+          const group = el.querySelector('#sdGroup').value;
+          const units = parseInt(el.querySelector('#sdUnits').value, 10) || 1;
+          const purpose = el.querySelector('#sdPurpose').value;
+          const verified = el.querySelector('#sdVerifyChk').checked;
+
+          if (!/^[6-9]\d{9}$/.test(phone)) return showErr('कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।');
+          if (!name) return showErr('कृपया डोनर का नाम दर्ज करें।');
+          if (!verified) return showErr('कृपया प्रमाणित करने वाले चेकबॉक्स पर टिक करें।');
+          errEl.classList.add('hidden');
+
+          const btn = el.querySelector('#sdSubmitBtn');
+          btn.disabled = true; btn.textContent = '⏳ रक्तदान दर्ज हो रहा है...';
+
+          const payload = {
+            action: 'staff_log_donation',
+            pin: MD_STAFF_PIN,
+            phone,
+            name,
+            blood_group: group,
+            units,
+            purpose,
+            availability: 'ACTIVE',
+            delivery_check: 'OK',
+            last_donated_date: getISTDateKey(),
+            notes: 'Staff verified at centre',
+            verified_today: true
+          };
+
+          try {
+            const res = await mdPostApi(payload);
+            const firstName = name.split(/\s+/)[0] || name;
+            recordLocalDonation({ name: firstName, blood_group: group, units, purpose, date: getISTDateKey() });
+            if (res.daily_donations_count) liveApiData.daily_donations_count = Number(res.daily_donations_count);
+            if (Array.isArray(res.honor_roll)) liveApiData.honor_roll = res.honor_roll;
+            saveJSON(MD_LIVE_CACHE_KEY, liveApiData);
+            const liveBadge = document.getElementById('emDailyCount');
+            if (liveBadge) liveBadge.textContent = String(getTodayDonationCount());
+
+            el.innerHTML = `
+              <div class="flex items-center justify-between mb-3">
+                <div class="font-extrabold text-[16px] text-[#075E54] dark:text-emerald-300">✅ रक्तदान दर्ज हो गया!</div>
+                <button type="button" id="sdDoneX" class="w-9 h-9 rounded-full glass-tile text-lg">✕</button>
+              </div>
+              <div class="rounded-3xl p-4 bg-amber-50/95 dark:bg-amber-950/40 border border-amber-300 space-y-2.5 text-center">
+                <div class="inline-block px-3 py-1 rounded-full bg-amber-400/30 border border-amber-500 text-amber-950 dark:text-amber-200 text-[12px] font-black">🏅 रक्तवीर सम्मान</div>
+                <div class="text-[16px] font-extrabold text-slate-900 dark:text-white">${escapeHTML(name)} (${escapeHTML(group)} • ${units} यूनिट)</div>
+                <div class="text-[12px] font-bold text-[#075E54] dark:text-emerald-300">आज देवरिया में ${getTodayDonationCount()} लोगों ने रक्तदान किया! 🤝</div>
+                <div class="text-[11px] opacity-80">डेटाबेस में ACTIVE • Staff verified at centre के रूप में सुरक्षित।</div>
+              </div>
+              <button type="button" id="sdAnother" class="w-full mt-3 py-2.5 rounded-2xl bg-gradient-to-r from-rose-600 to-red-700 text-white font-extrabold text-[13px]">➕ एक और रक्तदान दर्ज करें</button>
+              <button type="button" id="sdCloseDone" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">बंद करें</button>`;
+            el.querySelector('#sdDoneX').onclick = close;
+            el.querySelector('#sdCloseDone').onclick = close;
+            el.querySelector('#sdAnother').onclick = () => renderEntryForm();
+          } catch (ex) {
+            btn.disabled = false; btn.textContent = '🩸 रक्तदान दर्ज करें (Submit)';
+            showErr('❌ ' + ex.message);
+          }
+        };
+      };
+
+      shell.appendChild(el);
+      let unlocked = false;
+      try { unlocked = sessionStorage.getItem('md_staff_unlocked') === '1'; } catch (e) {}
+      if (unlocked) renderEntryForm();
+      else renderPinStep();
     }
 
     window.onload = function () {
