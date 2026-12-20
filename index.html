@@ -226,6 +226,35 @@
       color: #ffffff;
     }
 
+    /* Subtle Yellowish Depth + Warm-Gold Hairline Border for Emergency/Blood Area Dropdowns (Light Mode) */
+    .em-area-select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 13px;
+      border-radius: 14px;
+      font-weight: 700;
+      outline: none;
+    }
+    html:not(.dark) .em-area-select {
+      background: linear-gradient(180deg, #fffef8 0%, #fef9e6 55%, #fbf0c8 100%);
+      border: 1px solid rgba(212, 152, 16, 0.38);
+      color: #5b2e00;
+      box-shadow: 0 6px 14px rgba(186, 132, 14, 0.11), 0 2px 5px rgba(0, 0, 0, 0.04), inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -2px 4px rgba(212, 152, 16, 0.10);
+    }
+    html:not(.dark) .em-area-select option {
+      background: #fffef8;
+      color: #3b1f00;
+    }
+    .dark .em-area-select {
+      background: #1f2c34;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f5f9;
+    }
+    .dark .em-area-select option {
+      background: #1f2c34;
+      color: #f1f5f9;
+    }
+
     /* Row 1: 3 Pure White Squircle Cards */
     .home-sq-card {
       background: #ffffff;
@@ -10380,7 +10409,7 @@
               <div><label class="gl" for="dGender">लिंग (रिकवरी रिमाइंडर हेतु) *</label><select id="dGender" class="gi"><option value="male">पुरुष (90 दिन)</option><option value="female">महिला (120 दिन)</option></select></div>
             </div>
             <label class="gl" for="dArea">क्षेत्र *</label>
-            <select id="dArea" class="gi">${areaOpts}</select>
+            <select id="dArea" class="em-area-select">${areaOpts}</select>
             <label class="gl" for="dLastDate">पिछला रक्तदान दिनांक (वैकल्पिक)</label>
             <input id="dLastDate" type="date" class="gi">
             <label class="flex items-start gap-2 mt-3 text-[11.5px] leading-snug cursor-pointer"><input type="checkbox" id="dConsent" data-consent="1" class="mt-0.5 w-4 h-4 accent-emerald-700 shrink-0"> <span>मैं स्वैच्छिक रूप से रक्तदान हेतु जुड़ रहा/रही हूँ; मेरा नंबर सार्वजनिक वेबसाइट पर नहीं दिखाया जाएगा, केवल सत्यापन व ज़रूरत पर संपर्क के लिए सुरक्षित रखा जाएगा। *</span></label>
@@ -10574,7 +10603,7 @@
         areaWrap.className = 'space-y-1';
         areaWrap.innerHTML = `
           <label for="emAreaSelect" class="block text-[11px] font-extrabold text-slate-600 dark:text-slate-300">📍 क्षेत्र चुनें</label>
-          <select id="emAreaSelect" class="w-full px-3 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#e5e7eb] dark:border-slate-700 text-[13px] font-bold text-slate-900 dark:text-white shadow-2xs focus:outline-none">
+          <select id="emAreaSelect" class="em-area-select">
             <option value="ALL" ${initialArea === 'ALL' ? 'selected' : ''}>🌍 पूरा देवरिया (सभी क्षेत्र)</option>
             ${cityConfig.areas.map(a => `<option value="${escapeHTML(a)}" ${initialArea === a ? 'selected' : ''}>📍 ${escapeHTML(a)}</option>`).join('')}
           </select>`;
