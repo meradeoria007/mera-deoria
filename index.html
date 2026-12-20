@@ -166,6 +166,66 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36) !important;
     }
 
+    /* Top Red 3D Liquid Glass Emergency SOS Banner (Zero Red Bleed onto White) */
+    .home-sos-card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      border-radius: 20px;
+      padding: 11px 14px;
+      margin-bottom: 11px;
+      background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      transition: transform 0.12s ease;
+    }
+    .home-sos-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 3%;
+      right: 3%;
+      height: 46%;
+      border-radius: 0 0 50% 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+    .home-sos-card:active { transform: scale(0.975); }
+    .sos-left-orb {
+      position: relative;
+      z-index: 1;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.48);
+    }
+    .sos-right-arrow {
+      position: relative;
+      z-index: 1;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+    }
+
     /* Row 1: 3 Pure White Squircle Cards */
     .home-sq-card {
       background: #ffffff;
@@ -8641,6 +8701,18 @@
       const cnt = id => vendors.filter(v => v.category === id).length;
       const mk = (cls, htmlStr, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = htmlStr; b.onclick = fn; return b; };
 
+      // TOP BANNER — Sleek Red 3D Liquid Glass Emergency SOS Card (Above Row 1)
+      wrap.appendChild(mk(
+        'home-sos-card',
+        `<span class="sos-left-orb" aria-hidden="true">🚑</span>
+         <div class="relative z-10 min-w-0 flex-1">
+           <div class="font-extrabold text-[15px] leading-tight text-white">इमरजेंसी SOS</div>
+           <div class="text-[11px] font-semibold text-white/95 mt-0.5 truncate">एम्बुलेंस • ब्लड बैंक • पुलिस • 108/112</div>
+         </div>
+         <span class="sos-right-arrow" aria-hidden="true">→</span>`,
+        () => openEmergencyHub()
+      ));
+
       // ROW 1 — 3 Clean Pure White Squircle Cards (डॉक्टर, शादी, रेस्टोरेंट)
       const row1 = document.createElement('div');
       row1.className = 'grid grid-cols-3 gap-[10px] w-full box-border';
@@ -9561,13 +9633,23 @@
               <label class="gl" for="vvPhoto">फ़ोटो (वैकल्पिक — स्वचालित कंप्रेस होगी)</label>
               <input id="vvPhoto" type="file" accept="image/*" class="gi text-xs">
               <div id="vvPhotoPrev" class="mt-1.5"></div>
-              <label class="flex items-start gap-2 mt-3 text-[11.5px] leading-snug"><input type="checkbox" id="vvConsent" class="mt-0.5"> <span>मैं स्वेच्छा से सहमत हूँ कि यह वर-वधू बायोडाटा मेरा देवरिया वेबसाइट पर सार्वजनिक रूप से दिखेगा और इच्छुक परिवार मेरे नंबर पर संपर्क कर सकते हैं। *</span></label>
+              <label class="flex items-start gap-2 mt-3 text-[11.5px] leading-snug cursor-pointer"><input type="checkbox" id="vvConsent" data-consent="1" class="mt-0.5 w-4 h-4 accent-pink-600 shrink-0"> <span>मैं स्वेच्छा से सहमत हूँ कि यह वर-वधू बायोडाटा मेरा देवरिया वेबसाइट पर सार्वजनिक रूप से दिखेगा और इच्छुक परिवार मेरे नंबर पर संपर्क कर सकते हैं। *</span></label>
               <div id="gpErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
               <button type="submit" id="vvSubBtn" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-pink-600 to-rose-600 text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">💑 बायोडाटा भेजें व कोड पाएँ</button>
               <button type="button" id="gpBack" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">← वापस</button>
             </form>`;
           wire();
           el.querySelector('#gpBack').onclick = home;
+          const vvFormEl = el.querySelector('#vvForm');
+          const vvConsentEl = vvFormEl.querySelector('input[type="checkbox"][data-consent="1"]');
+          if (vvConsentEl) {
+            vvConsentEl.addEventListener('change', () => {
+              if (vvConsentEl.checked) {
+                const errNode = vvFormEl.querySelector('#gpErr');
+                if (errNode) errNode.textContent = '';
+              }
+            });
+          }
           el.querySelector('#vvPhoto').onchange = async e => {
             const f = e.target.files && e.target.files[0];
             const prev = el.querySelector('#vvPhotoPrev');
@@ -9581,17 +9663,19 @@
               prev.innerHTML = `<div class="text-[11px] text-rose-600 font-bold">❌ ${escapeHTML(err.message)}</div>`;
             }
           };
-          el.querySelector('#vvForm').onsubmit = async e => {
+          vvFormEl.onsubmit = async e => {
             e.preventDefault();
-            const g = id => el.querySelector('#' + id).value.trim();
-            const err = m => { el.querySelector('#gpErr').textContent = m; };
+            const form = e.currentTarget;
+            const g = id => (form.querySelector('#' + id)?.value || '').trim();
+            const err = m => { const en = form.querySelector('#gpErr'); if (en) en.textContent = m; };
             const ageNum = parseInt(g('vvAge'), 10);
             const num = clean10(g('vvPhone'));
+            const consentEl = form.querySelector('input[type="checkbox"][data-consent="1"]');
             if (g('vvName').length < 2) return err('कृपया नाम / परिचय लिखें');
             if (!ageNum || ageNum < 18 || ageNum > 65) return err('सही उम्र (18–65 वर्ष) लिखें');
             if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का भारतीय मोबाइल नंबर डालें');
-            if (!el.querySelector('#vvConsent').checked) return err('कृपया सार्वजनिक लिस्टिंग की सहमति का बॉक्स टिक करें');
-            const btn = el.querySelector('#vvSubBtn');
+            if (!consentEl || consentEl.checked !== true) return err('कृपया जानकारी सार्वजनिक करने की सहमति (Consent) टिक करें।');
+            const btn = form.querySelector('#vvSubBtn');
             btn.disabled = true; err(''); btn.textContent = '⏳ भेजा जा रहा है...';
             try {
               const res = await mdPostApi({
@@ -9601,10 +9685,10 @@
                 edu_detail: g('vvEduDet') || g('vvEdu'), occupation: g('vvOcc'),
                 job_detail: g('vvJobDet') || g('vvOcc'), manglik: g('vvManglik'),
                 area: g('vvArea'), family: g('vvFamily'), contact_role: g('vvRole'),
-                phone: num, public_consent: true,
+                phone: num, consent: true, public_consent: true,
                 photo_base64: compressedPhoto ? compressedPhoto.base64 : ''
               });
-              const code = res.id || res.code || 'VV-NEW';
+              const code = res.verify_code || res.code || res.id || 'VV-NEW';
               renderPendingSuccess({
                 title: 'वर-वधू बायोडाटा सत्यापन (Reverse-OTP)',
                 code,
@@ -10292,20 +10376,32 @@
             <select id="dArea" class="gi">${areaOpts}</select>
             <label class="gl" for="dLastDate">पिछला रक्तदान दिनांक (वैकल्पिक)</label>
             <input id="dLastDate" type="date" class="gi">
-            <label class="flex items-start gap-2 mt-3 text-[11.5px] leading-snug"><input type="checkbox" id="dConsent" class="mt-0.5"> <span>मैं स्वैच्छिक रूप से रक्तदान हेतु जुड़ रहा/रही हूँ; मेरा नंबर सार्वजनिक वेबसाइट पर नहीं दिखाया जाएगा, केवल सत्यापन व ज़रूरत पर संपर्क के लिए सुरक्षित रखा जाएगा। *</span></label>
+            <label class="flex items-start gap-2 mt-3 text-[11.5px] leading-snug cursor-pointer"><input type="checkbox" id="dConsent" data-consent="1" class="mt-0.5 w-4 h-4 accent-emerald-700 shrink-0"> <span>मैं स्वैच्छिक रूप से रक्तदान हेतु जुड़ रहा/रही हूँ; मेरा नंबर सार्वजनिक वेबसाइट पर नहीं दिखाया जाएगा, केवल सत्यापन व ज़रूरत पर संपर्क के लिए सुरक्षित रखा जाएगा। *</span></label>
             <div id="emErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
             <button type="submit" id="dSubBtn" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-[#075E54] to-[#059669] text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🩸 स्वैच्छिक रक्तदाता पंजीकरण करें</button>
           </form>`;
         el.querySelector('#emX').onclick = close;
-        el.querySelector('#donorRegForm').onsubmit = async e => {
+        const donorFormEl = el.querySelector('#donorRegForm');
+        const dConsentEl = donorFormEl.querySelector('input[type="checkbox"][data-consent="1"]');
+        if (dConsentEl) {
+          dConsentEl.addEventListener('change', () => {
+            if (dConsentEl.checked) {
+              const en = donorFormEl.querySelector('#emErr');
+              if (en) en.textContent = '';
+            }
+          });
+        }
+        donorFormEl.onsubmit = async e => {
           e.preventDefault();
-          const g = id => el.querySelector('#' + id).value.trim();
-          const err = m => { el.querySelector('#emErr').textContent = m; };
+          const form = e.currentTarget;
+          const g = id => (form.querySelector('#' + id)?.value || '').trim();
+          const err = m => { const en = form.querySelector('#emErr'); if (en) en.textContent = m; };
           const num = clean10(g('dPhone'));
+          const consentEl = form.querySelector('input[type="checkbox"][data-consent="1"]');
           if (g('dName').length < 2) return err('कृपया अपना नाम लिखें');
           if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का भारतीय मोबाइल नंबर डालें');
-          if (!el.querySelector('#dConsent').checked) return err('कृपया सहमति का बॉक्स टिक करें');
-          const btn = el.querySelector('#dSubBtn');
+          if (!consentEl || consentEl.checked !== true) return err('कृपया सहमति का बॉक्स टिक करें');
+          const btn = form.querySelector('#dSubBtn');
           btn.disabled = true; err(''); btn.textContent = '⏳ पंजीकरण हो रहा है...';
           try {
             const res = await mdPostApi({
@@ -10314,7 +10410,7 @@
               area: g('dArea'), gender: g('dGender'),
               last_donated_date: g('dLastDate'), consent: true
             });
-            const code = res.id || res.code || 'BD-NEW';
+            const code = res.verify_code || res.code || res.id || 'BD-NEW';
             el.innerHTML = `${head('✅ रक्तदाता पंजीकरण दर्ज!')}
               <div class="rounded-3xl p-4 bg-emerald-50/95 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 space-y-2.5 text-[12.5px] leading-relaxed">
                 <div class="px-3 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-300 text-center">
@@ -10360,11 +10456,21 @@
           <input id="bSlip" type="file" accept="image/*" class="gi text-xs">
           <div class="text-[10.5px] opacity-75 mt-1">🔒 स्लिप केवल एडमिन सत्यापन के लिए निजी रखी जाती है, सार्वजनिक नहीं दिखाई जाती।</div>
           <div id="bSlipPrev" class="mt-1"></div>
-          <label class="flex items-start gap-2 mt-3 text-[11.5px] leading-snug"><input type="checkbox" id="bTruth" class="mt-0.5"> <span>मैं पुष्टि करता/करती हूँ कि यह वास्तविक मरीज़ की आवश्यकता है और रक्तदान पूरी तरह निःशुल्क होगा। *</span></label>
+          <label class="flex items-start gap-2 mt-3 text-[11.5px] leading-snug cursor-pointer"><input type="checkbox" id="bTruth" data-consent="1" class="mt-0.5 w-4 h-4 accent-rose-600 shrink-0"> <span>मैं पुष्टि करता/करती हूँ कि यह वास्तविक मरीज़ की आवश्यकता है और रक्तदान पूरी तरह निःशुल्क होगा। *</span></label>
           <div id="emErr" class="text-[12px] font-bold text-rose-600 mt-2 min-h-[16px]" role="alert"></div>
           <button type="submit" id="bSubBtn" class="w-full mt-2 py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-red-700 text-white font-extrabold text-[14px] shadow-lg active:scale-95 transition">🚨 लाइव ब्लड टिकट बनाएँ</button>
         </form>`;
       el.querySelector('#emX').onclick = close;
+      const bloodFormEl = el.querySelector('#bloodReqForm');
+      const bConsentEl = bloodFormEl.querySelector('input[type="checkbox"][data-consent="1"]');
+      if (bConsentEl) {
+        bConsentEl.addEventListener('change', () => {
+          if (bConsentEl.checked) {
+            const en = bloodFormEl.querySelector('#emErr');
+            if (en) en.textContent = '';
+          }
+        });
+      }
       el.querySelector('#bSlip').onchange = async e => {
         const f = e.target.files && e.target.files[0];
         const prev = el.querySelector('#bSlipPrev');
@@ -10378,18 +10484,20 @@
           prev.innerHTML = `<div class="text-[11px] text-rose-600 font-bold">❌ ${escapeHTML(err.message)}</div>`;
         }
       };
-      el.querySelector('#bloodReqForm').onsubmit = async e => {
+      bloodFormEl.onsubmit = async e => {
         e.preventDefault();
-        const g = id => el.querySelector('#' + id).value.trim();
-        const err = m => { el.querySelector('#emErr').textContent = m; };
+        const form = e.currentTarget;
+        const g = id => (form.querySelector('#' + id)?.value || '').trim();
+        const err = m => { const en = form.querySelector('#emErr'); if (en) en.textContent = m; };
         const units = parseInt(g('bUnits'), 10);
         const validHours = parseInt(g('bHours'), 10);
         const num = clean10(g('bPhone'));
+        const consentEl = form.querySelector('input[type="checkbox"][data-consent="1"]');
         if (g('bHosp').length < 3) return err('कृपया अस्पताल का नाम लिखें');
         if (!units || units < 1 || units > 10) return err('यूनिट 1 से 10 के बीच लिखें');
         if (!/^[6-9]\d{9}$/.test(num)) return err('सही 10 अंकों का भारतीय मोबाइल नंबर डालें');
-        if (!el.querySelector('#bTruth').checked) return err('कृपया निःशुल्क रक्तदान व सत्यता की पुष्टि का बॉक्स टिक करें');
-        const btn = el.querySelector('#bSubBtn');
+        if (!consentEl || consentEl.checked !== true) return err('कृपया निःशुल्क रक्तदान व सत्यता की पुष्टि का बॉक्स टिक करें');
+        const btn = form.querySelector('#bSubBtn');
         btn.disabled = true; err(''); btn.textContent = '⏳ टिकट बनाया जा रहा है...';
         try {
           const res = await mdPostApi({
@@ -10398,7 +10506,7 @@
             hospital: g('bHosp'), ward: g('bWard'), valid_hours: validHours,
             attendant_phone: num, phone: num,
             slip_photo_base64: slipPhoto ? slipPhoto.base64 : '',
-            free_donation_confirmed: true
+            consent: true, free_donation_confirmed: true
           });
           const code = res.id || res.code || 'BL-NEW';
           const ticketLink = `https://meradeoria007.github.io/mera-deoria/blood.html?id=${encodeURIComponent(code)}`;
@@ -11682,7 +11790,7 @@
             </select>
 
             <label class="flex items-start gap-2 pt-2.5 text-[11.5px] font-bold leading-snug cursor-pointer">
-              <input id="sdVerifyChk" type="checkbox" class="mt-0.5 w-4 h-4 accent-rose-600" />
+              <input id="sdVerifyChk" data-consent="1" type="checkbox" class="mt-0.5 w-4 h-4 accent-rose-600 shrink-0" />
               <span>प्रमाणित किया जाता है कि रक्तदान आज पूरा हुआ (Aadhaar/Register verified)</span>
             </label>
 
@@ -11691,23 +11799,35 @@
           </form>`;
 
         el.querySelector('#sdX').onclick = close;
-        el.querySelector('#sdEntryForm').onsubmit = async (e) => {
+        const sdFormEl = el.querySelector('#sdEntryForm');
+        const sdChkEl = sdFormEl.querySelector('input[type="checkbox"][data-consent="1"]');
+        if (sdChkEl) {
+          sdChkEl.addEventListener('change', () => {
+            if (sdChkEl.checked) {
+              const en = sdFormEl.querySelector('#sdErr');
+              if (en) { en.textContent = ''; en.classList.add('hidden'); }
+            }
+          });
+        }
+        sdFormEl.onsubmit = async (e) => {
           e.preventDefault();
-          const errEl = el.querySelector('#sdErr');
+          const form = e.currentTarget;
+          const errEl = form.querySelector('#sdErr');
           const showErr = (m) => { errEl.textContent = m; errEl.classList.remove('hidden'); };
-          const phone = el.querySelector('#sdPhone').value.replace(/\D/g, '');
-          const name = el.querySelector('#sdName').value.trim();
-          const group = el.querySelector('#sdGroup').value;
-          const units = parseInt(el.querySelector('#sdUnits').value, 10) || 1;
-          const purpose = el.querySelector('#sdPurpose').value;
-          const verified = el.querySelector('#sdVerifyChk').checked;
+          const phone = (form.querySelector('#sdPhone')?.value || '').replace(/\D/g, '');
+          const name = (form.querySelector('#sdName')?.value || '').trim();
+          const group = form.querySelector('#sdGroup')?.value || '';
+          const units = parseInt(form.querySelector('#sdUnits')?.value || '1', 10) || 1;
+          const purpose = form.querySelector('#sdPurpose')?.value || '';
+          const consentEl = form.querySelector('input[type="checkbox"][data-consent="1"]');
+          const verified = Boolean(consentEl && consentEl.checked === true);
 
           if (!/^[6-9]\d{9}$/.test(phone)) return showErr('कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।');
           if (!name) return showErr('कृपया डोनर का नाम दर्ज करें।');
           if (!verified) return showErr('कृपया प्रमाणित करने वाले चेकबॉक्स पर टिक करें।');
           errEl.classList.add('hidden');
 
-          const btn = el.querySelector('#sdSubmitBtn');
+          const btn = form.querySelector('#sdSubmitBtn');
           btn.disabled = true; btn.textContent = '⏳ रक्तदान दर्ज हो रहा है...';
 
           const payload = {
@@ -11722,6 +11842,7 @@
             delivery_check: 'OK',
             last_donated_date: getISTDateKey(),
             notes: 'Staff verified at centre',
+            consent: true,
             verified_today: true
           };
 
