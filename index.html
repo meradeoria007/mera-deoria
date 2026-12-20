@@ -18,7 +18,10 @@
   <link rel="apple-touch-icon" href="logo-512.png" />
   <title>मेरा देवरिया</title>
   <meta name="description" content="डॉक्टर, शादी, रेस्टोरेंट, रिपेयर, मेडिकल और 670+ सेवाएँ — सीधे WhatsApp पर संपर्क करें" />
-  <meta name="theme-color" content="#075E54" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#117563" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -745,6 +748,124 @@
       border-color: transparent;
       box-shadow: 0 4px 10px rgba(16, 185, 129, 0.30);
     }
+
+    /* =========================================================================
+       FINAL HOME SCREEN VISUAL REFRESH (CLEAN WHATSAPP DOODLE + AIRY LIQUID GLASS)
+    ========================================================================= */
+    html, body { overflow-x: hidden; }
+    #chatThread { overflow-x: hidden; }
+    .wa-glass-wall {
+      background-color: #ebe5dc !important;
+      background-image:
+        radial-gradient(at 15% 12%, rgba(255, 255, 255, 0.38) 0px, transparent 52%),
+        radial-gradient(at 85% 85%, rgba(17, 117, 99, 0.08) 0px, transparent 54%),
+        url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23075E54' stroke-opacity='0.075' stroke-width='1.3'%3E%3Ccircle cx='18' cy='18' r='6'/%3E%3Cpath d='M56 14h14v10H61l-5 4z'/%3E%3Cpath d='M16 64l6-10 6 10z'/%3E%3Crect x='54' y='52' width='13' height='13' rx='3'/%3E%3Cpath d='M38 38a4 4 0 1 1 8 0c0 3-4 6-4 6s-4-3-4-6z'/%3E%3C/g%3E%3C/svg%3E") !important;
+    }
+    .dark .wa-glass-wall {
+      background-color: #0b141a !important;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(0, 168, 132, 0.12) 0px, transparent 50%),
+        radial-gradient(at 85% 85%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9EDEF' stroke-opacity='0.05' stroke-width='1.3'%3E%3Ccircle cx='18' cy='18' r='6'/%3E%3Cpath d='M56 14h14v10H61l-5 4z'/%3E%3Cpath d='M16 64l6-10 6 10z'/%3E%3Crect x='54' y='52' width='13' height='13' rx='3'/%3E%3C/g%3E%3C/svg%3E") !important;
+    }
+
+    /* Airy Translucent White Liquid Glass Main Bubble */
+    .main-menu-bubble {
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(20px) saturate(185%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+      box-shadow:
+        0 14px 34px rgba(11, 20, 26, 0.10),
+        0 2px 6px rgba(11, 20, 26, 0.05),
+        inset 0 2px 0 rgba(255, 255, 255, 1) !important;
+      overflow: visible !important;
+    }
+    .dark .main-menu-bubble {
+      background: rgba(32, 44, 51, 0.88) !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), inset 0 1.5px 0 rgba(255, 255, 255, 0.10) !important;
+    }
+
+    /* Glossy 3D Liquid Glass Highlights for 3 Top Squircle Tiles, 6 Mini Orbs & Soft Action Pills */
+    .main-menu-bubble .grid-cols-3 > button.glass-tile {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.70)) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+      box-shadow:
+        0 10px 22px rgba(11, 20, 26, 0.09),
+        inset 0 2px 1px rgba(255, 255, 255, 1),
+        inset 0 -6px 12px rgba(17, 117, 99, 0.05) !important;
+    }
+    .dark .main-menu-bubble .grid-cols-3 > button.glass-tile {
+      background: linear-gradient(155deg, rgba(38, 52, 60, 0.90), rgba(20, 30, 36, 0.78)) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+    .main-menu-bubble .grid-cols-3 > button.glass-tile > div:first-child {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 16px rgba(11, 20, 26, 0.20), inset 0 2px 3px rgba(255, 255, 255, 0.75), inset 0 -4px 7px rgba(0, 0, 0, 0.18) !important;
+    }
+    .main-menu-bubble .grid-cols-3 > button.glass-tile > div:first-child::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 14%;
+      width: 72%;
+      height: 38%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+    .main-menu-bubble .grid-cols-6 > button > div:first-child {
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
+      box-shadow: 0 7px 14px rgba(11, 20, 26, 0.18), inset 0 2px 3px rgba(255, 255, 255, 0.78), inset 0 -4px 6px rgba(0, 0, 0, 0.18) !important;
+    }
+    .main-menu-bubble .grid-cols-6 > button > div:first-child::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 16%;
+      width: 68%;
+      height: 36%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+    .lower-action-card {
+      box-shadow:
+        0 10px 22px rgba(11, 20, 26, 0.10),
+        inset 0 2px 2px rgba(255, 255, 255, 0.96),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    /* Horizontal Classifieds Card (~10% wider than inner column grid, zero horizontal scroll) */
+    .main-menu-bubble .cls-warm-wrap {
+      width: min(110%, calc(100vw - 16px)) !important;
+      margin-left: 50% !important;
+      transform: translateX(-50%) !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Airy White Frosted 3D Liquid Glass Styling for Bottom Dock & Orbs (Zero Functional Changes) */
+    .dock-glass {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.72)) !important;
+      backdrop-filter: blur(24px) saturate(200%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(200%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+      box-shadow:
+        0 14px 34px rgba(11, 20, 26, 0.15),
+        0 3px 10px rgba(11, 20, 26, 0.08),
+        inset 0 2px 0 rgba(255, 255, 255, 1),
+        inset 0 -3px 8px rgba(17, 117, 99, 0.05) !important;
+    }
+    .dark .dock-glass {
+      background: linear-gradient(180deg, rgba(32, 44, 51, 0.92), rgba(17, 27, 33, 0.84)) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.14) !important;
+    }
   </style>
 </head>
 
@@ -817,7 +938,7 @@
     </main>
 
     <!-- 4. FLOATING WHATSAPP × LIQUID GLASS INPUT BAR + STAR REVIEW DOCK + 3D BOTTOM DOCK -->
-    <div class="pointer-events-none absolute bottom-0 inset-x-0 z-20 px-2.5 pb-[98px] pt-3 bg-gradient-to-t from-[#E8F5E9] via-[#F3FAF3]/90 to-transparent dark:from-[#0B141A] dark:via-[#0B141A]/88">
+    <div class="pointer-events-none absolute bottom-0 inset-x-0 z-20 px-2.5 pb-[98px] pt-3 bg-gradient-to-t from-[#ebe5dc] via-[#ebe5dc]/90 to-transparent dark:from-[#0b141a] dark:via-[#0b141a]/88">
       <!-- Interactive 5-Star Feedback Widget (Just Above Search Bar) -->
       <div id="starReviewDock" class="pointer-events-auto mb-2 hidden"></div>
       <!-- Authentic WhatsApp Capsule + Round Green Send Button -->
@@ -889,6 +1010,12 @@
           </div>
           <button onclick="toggleOwnerModal(false)" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xl leading-none">&times;</button>
         </div>
+
+        <!-- PWA Standalone Install Item inside ⋮ Menu -->
+        <button type="button" onclick="triggerPwaInstall()" class="w-full px-4 py-2.5 bg-emerald-50/95 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border-b border-emerald-200/80 dark:border-emerald-800/80 text-left text-[12.5px] font-extrabold text-[#117563] dark:text-emerald-300 flex items-center justify-between active:scale-[0.99] transition shrink-0">
+          <span>📲 ऐप इंस्टॉल करें (फ़ुल-स्क्रीन)</span>
+          <span class="text-[11px] opacity-80">→</span>
+        </button>
 
         <!-- Tabs -->
         <div class="flex border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-bold shrink-0">
@@ -8563,46 +8690,15 @@
     function getBrandMark() { return cityConfig.brandMark || '🤗📍'; }
 
     const APP_ROOT_URL = 'https://meradeoria007.github.io/mera-deoria/';
+    const APP_CHAT_GATE_URL = 'https://meradeoria007.github.io/mera-deoria/chat.html';
 
     function getMeraReferenceSentence() {
-      return `मेरा ${cityConfig.cityName}\n${APP_ROOT_URL}`;
+      return `👉 देवरिया की मुफ़्त लिस्टिंग देखें व नंबर सेव करें:\n${APP_CHAT_GATE_URL}`;
     }
 
     function buildSmartProviderMessage(vendor, subCtx = '') {
-      const bizName = (vendor.name || '').trim();
-      const specificService = (subCtx && subCtx !== vendor.category ? subCtx : (vendor.sub || '')).trim();
-      const lower = specificService.toLowerCase();
-      let needLine = `मुझे ${specificService || 'आपकी सेवा'} के बारे में बात करनी थी।`;
-
-      if (vendor.category === 'emergency') {
-        needLine = /ब्लड|blood/.test(lower)
-          ? `मुझे अर्जेंट ब्लड की उपलब्धता के बारे में बात करनी थी।`
-          : `मुझे तुरंत ${specificService || 'इमरजेंसी सेवा'} की उपलब्धता के बारे में बात करनी थी।`;
-      } else if (vendor.category === 'medical') {
-        needLine = `मुझे दवा की उपलब्धता के बारे में पूछना था।`;
-      } else if (vendor.category === 'doctor') {
-        needLine = /लैब|पैथ|टेस्ट/.test(lower)
-          ? `मुझे ${specificService} और रिपोर्ट के समय के बारे में पूछना था।`
-          : `मुझे अपॉइंटमेंट और देखने के समय के बारे में बात करनी थी।`;
-      } else if (vendor.category === 'restaurant') {
-        needLine = `मुझे ${specificService || 'टेबल बुकिंग'} की उपलब्धता के बारे में बात करनी थी।`;
-      } else if (vendor.category === 'shadi') {
-        needLine = `मुझे ${specificService || 'शादी बुकिंग'} की उपलब्धता के बारे में बात करनी थी।`;
-      } else if (vendor.category === 'travel') {
-        needLine = /बस/.test(lower)
-          ? `मुझे ${specificService} के समय और सीट की उपलब्धता के बारे में पूछना था।`
-          : `मुझे ${specificService || 'गाड़ी बुकिंग'} की उपलब्धता के बारे में बात करनी थी।`;
-      } else if (vendor.category === 'parlour') {
-        needLine = `मुझे ${specificService || 'पार्लर अपॉइंटमेंट'} की उपलब्धता के बारे में बात करनी थी।`;
-      } else if (vendor.category === 'buy') {
-        needLine = `मुझे ${specificService || 'ऑर्डर'} की उपलब्धता के बारे में बात करनी थी।`;
-      } else if (vendor.category === 'repair') {
-        needLine = `मुझे ${specificService || 'रिपेयर काम'} के लिए आपकी उपलब्धता के बारे में बात करनी थी।`;
-      } else if (vendor.category === 'csc') {
-        needLine = `मुझे ${specificService || 'ऑनलाइन काम'} के बारे में बात करनी थी।`;
-      }
-
-      return `नमस्ते ${bizName} जी 🙏,\n\n${needLine}\n\n${getMeraReferenceSentence()}`;
+      const bizName = (vendor && vendor.name ? vendor.name : '').trim();
+      return `नमस्ते ${bizName}, मैंने आपका नंबर मेरा देवरिया पर देखा — मुझे जानकारी चाहिए थी।\n\n👉 देवरिया की मुफ़्त लिस्टिंग देखें व नंबर सेव करें:\n${APP_CHAT_GATE_URL}`;
     }
 
     function buildOlxBuyerMessage(item) {
@@ -12000,6 +12096,31 @@
       try { unlocked = sessionStorage.getItem('md_staff_unlocked') === '1'; } catch (e) {}
       if (unlocked) renderEntryForm();
       else renderPinStep();
+    }
+
+    // =========================================================================
+    // PWA STANDALONE INSTALL HANDLER (⋮ MENU)
+    // =========================================================================
+    window.__deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      window.__deferredInstallPrompt = e;
+    });
+
+    async function triggerPwaInstall() {
+      const promptEvt = window.__deferredInstallPrompt;
+      if (promptEvt) {
+        try {
+          promptEvt.prompt();
+          const res = await promptEvt.userChoice;
+          window.__deferredInstallPrompt = null;
+          toggleOwnerModal(false);
+          if (res && res.outcome === 'accepted') showToast('मेरा देवरिया ऐप इंस्टॉल हो रहा है 📲');
+          return;
+        } catch (err) {}
+      }
+      toggleOwnerModal(false);
+      showToast('Chrome मेन्यू (⋮) में "Add to Home Screen" दबाकर फ़ुल-स्क्रीन इंस्टॉल करें 📲');
     }
 
     window.onload = function () {
