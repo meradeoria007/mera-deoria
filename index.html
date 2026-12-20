@@ -8683,7 +8683,14 @@
 
       if (autoCat === 'varvadhu' || autoCat === 'classifieds') return openClassifieds(autoCat === 'varvadhu' ? 'varvadhu' : 'all');
       if (autoCat === 'olx' && f.olx) return openOlxHub();
-      if (autoCat === 'blood') return f.bloodClub ? openBloodCommunityHub() : openEmergencyHub();
+      if (autoCat === 'blood') {
+        const urlMode = new URLSearchParams(window.location.search).get('mode');
+        openEmergencyHub(true);
+        if (urlMode === 'donor') setTimeout(() => openEmergencyFormOverlay('donor'), 220);
+        else if (urlMode === 'request') setTimeout(() => openEmergencyFormOverlay('request'), 220);
+        else if (urlMode === 'staff') setTimeout(() => openStaffDeskModal(), 220);
+        return;
+      }
       if (autoCat === 'jobs' && f.jobs) return openJobsHub();
       if (autoCat === 'rent' && f.rent) return openRentHub();
       if (autoCat && CATEGORY_LABELS[autoCat]) return selectServiceCategory(autoCat, true);
@@ -10533,159 +10540,196 @@
       };
     }
 
-    function openEmergencyHub() {
+    function openEmergencyHub(expandBlood = false) {
       hideBottomStarReviewDock();
       const gpEl = document.getElementById('gp'); if (gpEl) gpEl.remove();
       const cdEl = document.getElementById('catDrawer'); if (cdEl) cdEl.remove();
-      addUserBubble('🚑 आपातकालीन • ब्लड एवं एम्बुलेंस');
+      addUserBubble('🚑 इमरजेंसी SOS • एम्बुलेंस व ब्लड सहायता');
       botReplyWithTyping(() => {
         const wrap = document.createElement('div');
         wrap.dataset.mainMenu = '1';
-        wrap.className = 'mt-2 space-y-3 w-full box-border';
+        wrap.className = 'mt-1.5 space-y-3 w-full box-border';
 
-        // 0. COMMUNITY PRIDE TICKER + HONOR ROLL ("रक्तवीर सम्मान")
-        const todayCount = getTodayDonationCount();
-        const honorList = getHonorRollList();
-        const prideBanner = document.createElement('div');
-        prideBanner.className = 'rounded-2xl p-3 border border-amber-400/80 shadow-md space-y-2';
-        prideBanner.style.background = 'linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 55%, #FDE68A 100%)';
-        prideBanner.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div class="font-extrabold text-[13px] text-amber-950 leading-snug">आज देवरिया में <span id="emDailyCount" class="px-1.5 py-0.5 rounded-lg bg-amber-600 text-white font-black">${todayCount}</span> लोगों ने रक्तदान किया! 🤝</div>
-            <span class="shrink-0 px-2 py-0.5 rounded-full bg-white/90 border border-amber-400 text-amber-900 text-[10px] font-extrabold">🏅 रक्तवीर सम्मान</span>
-          </div>
-          ${honorList.length ? `<div class="flex flex-wrap gap-1.5 pt-0.5">
-            ${honorList.slice(0, 6).map(h => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 border border-amber-300 text-[10.5px] font-extrabold text-slate-900">🏅 ${escapeHTML(h.name)} • <span class="text-rose-700">${escapeHTML(h.blood_group)}</span></span>`).join('')}
-          </div>` : `<div class="text-[11px] font-semibold text-amber-900/90">सत्यापित रक्तदाताओं को <b>🏅 रक्तवीर सम्मान</b> बैज मिलता है — नीचे स्टाफ़ डेस्क से आज का रक्तदान दर्ज करें।</div>`}
-          <button type="button" id="emStaffDeskBtn" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-rose-700 to-red-700 text-white font-extrabold text-[11.5px] shadow-xs active:scale-95 transition">🩸 ब्लड डोनर अपडेट (Staff Desk • PIN)</button>`;
-        prideBanner.querySelector('#emStaffDeskBtn').onclick = () => openStaffDeskModal();
-        wrap.appendChild(prideBanner);
-
-        // 1. Pinned Govt Helplines (108, 102, 112)
+        // 1. TOP — ALL KEY EMERGENCY NUMBER BOXES (1-tap tel: quick dial)
         const hpSec = document.createElement('div');
-        hpSec.className = 'space-y-1.5';
+        hpSec.className = 'grid grid-cols-3 gap-2';
         hpSec.innerHTML = `
-          <div class="text-[11.5px] font-extrabold text-rose-700 dark:text-rose-300">1. सरकारी आपातकालीन हेल्पलाइन (24×7 मुफ़्त)</div>
-          <div class="grid grid-cols-3 gap-2">
-            <a href="tel:108" class="py-3 px-1 rounded-2xl bg-gradient-to-br from-rose-600 to-red-700 text-white text-center shadow-md active:scale-95 transition block">
-              <div class="text-xl font-black leading-none">108</div>
-              <div class="text-[10.5px] font-bold mt-1">🚑 एम्बुलेंस</div>
-            </a>
-            <a href="tel:102" class="py-3 px-1 rounded-2xl bg-gradient-to-br from-pink-600 to-rose-600 text-white text-center shadow-md active:scale-95 transition block">
-              <div class="text-xl font-black leading-none">102</div>
-              <div class="text-[10.5px] font-bold mt-1">🤱 जननी/शिशु</div>
-            </a>
-            <a href="tel:112" class="py-3 px-1 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 text-white text-center shadow-md active:scale-95 transition block">
-              <div class="text-xl font-black leading-none">112</div>
-              <div class="text-[10.5px] font-bold mt-1">👮 इमरजेंसी</div>
-            </a>
-          </div>`;
+          <a href="tel:108" class="py-3 px-1 rounded-2xl bg-gradient-to-br from-rose-600 to-red-700 text-white text-center shadow-sm active:scale-95 transition block">
+            <div class="text-xl font-black leading-none">108</div>
+            <div class="text-[10.5px] font-bold mt-1">🚑 एम्बुलेंस</div>
+          </a>
+          <a href="tel:112" class="py-3 px-1 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 text-white text-center shadow-sm active:scale-95 transition block">
+            <div class="text-xl font-black leading-none">112</div>
+            <div class="text-[10.5px] font-bold mt-1">👮 पुलिस / SOS</div>
+          </a>
+          <a href="tel:102" class="py-3 px-1 rounded-2xl bg-gradient-to-br from-pink-600 to-rose-600 text-white text-center shadow-sm active:scale-95 transition block">
+            <div class="text-xl font-black leading-none">102</div>
+            <div class="text-[10.5px] font-bold mt-1">🤱 जननी/शिशु</div>
+          </a>`;
         wrap.appendChild(hpSec);
 
-        // 2. Live Ambulances (from data.ambulances)
-        const ambList = Array.isArray(liveApiData.ambulances) ? liveApiData.ambulances : [];
-        const ambSec = document.createElement('div');
-        ambSec.className = 'space-y-1.5';
-        ambSec.innerHTML = `
-          <div class="text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100">2. 🚑 एम्बुलेंस (लाइव)</div>
-          ${ambList.length ? ambList.map(a => {
-            const p1 = String(a.phone || '').replace(/\D/g, '');
-            const p2 = String(a.backup_phone || '').replace(/\D/g, '');
-            return `<div class="glass-tile rounded-2xl p-2.5 space-y-1.5">
-              <div class="flex items-start justify-between gap-1.5">
-                <div class="font-extrabold text-[12.5px] leading-snug">${escapeHTML(a.name || 'एम्बुलेंस सेवा')}</div>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 shrink-0">${escapeHTML(a.availability || 'उपलब्ध')}</span>
-              </div>
-              <div class="flex flex-wrap gap-1 text-[10px]">
-                ${a.vehicle_type ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">${escapeHTML(a.vehicle_type)}</span>` : ''}
-                ${a.area ? `<span class="px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-700 font-bold">📍 ${escapeHTML(a.area)}</span>` : ''}
-                ${a.approx_rate ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">₹ ${escapeHTML(a.approx_rate)}</span>` : ''}
-                ${a.last_confirmed_at ? `<span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-900 font-bold">पुष्टि: ${escapeHTML(a.last_confirmed_at)}</span>` : ''}
-              </div>
-              <div class="flex gap-1.5">
-                ${p1 ? `<a href="tel:${p1}" class="flex-1 py-2 rounded-xl bg-[#075E54] text-white font-extrabold text-xs text-center active:scale-95">📞 कॉल करें</a>` : ''}
-                ${p2 ? `<a href="tel:${p2}" class="px-3 py-2 rounded-xl glass-tile font-bold text-xs text-center active:scale-95">📞 बैकअप</a>` : ''}
-              </div>
-            </div>`;
-          }).join('') : `<div class="glass-tile rounded-2xl p-3 text-[11.5px] text-slate-700 dark:text-slate-200">लाइव प्राइवेट एम्बुलेंस सूची अपडेट की जा रही है — तत्काल सहायता के लिए ऊपर <b>108</b> या <b>112</b> पर सीधे कॉल करें।</div>`}`;
-        wrap.appendChild(ambSec);
+        // 2. SECOND — AREA DROPDOWN SELECTOR (9 Deoria areas; defaults to पूरा देवरिया when unset)
+        const initialArea = (savedArea && cityConfig.areas.includes(savedArea)) ? savedArea : 'ALL';
+        const areaWrap = document.createElement('div');
+        areaWrap.className = 'space-y-1';
+        areaWrap.innerHTML = `
+          <label for="emAreaSelect" class="block text-[11px] font-extrabold text-slate-600 dark:text-slate-300">📍 क्षेत्र चुनें</label>
+          <select id="emAreaSelect" class="w-full px-3 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#e5e7eb] dark:border-slate-700 text-[13px] font-bold text-slate-900 dark:text-white shadow-2xs focus:outline-none">
+            <option value="ALL" ${initialArea === 'ALL' ? 'selected' : ''}>🌍 पूरा देवरिया (सभी क्षेत्र)</option>
+            ${cityConfig.areas.map(a => `<option value="${escapeHTML(a)}" ${initialArea === a ? 'selected' : ''}>📍 ${escapeHTML(a)}</option>`).join('')}
+          </select>`;
+        wrap.appendChild(areaWrap);
 
-        // 3. Licensed Blood Centres (from data.blood_centres) + e-RaktKosh link
-        const bcList = Array.isArray(liveApiData.blood_centres) ? liveApiData.blood_centres : [];
-        const bcSec = document.createElement('div');
-        bcSec.className = 'space-y-1.5';
-        bcSec.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div class="text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100">3. 🏥 लाइसेंस प्राप्त ब्लड सेंटर</div>
-            <a href="https://eraktkosh.mohfw.gov.in/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200 text-[10px] font-extrabold">🌐 e-RaktKosh ↗</a>
+        // 3. THIRD — TOP 5 EMERGENCY SERVICES (HOSPITALS / AMBULANCE / BLOOD SERVICES)
+        const servicesSlot = document.createElement('div');
+        servicesSlot.className = 'space-y-2';
+        wrap.appendChild(servicesSlot);
+
+        const buildEmergencyListForArea = (selectedArea) => {
+          const liveAmbs = (Array.isArray(liveApiData.ambulances) ? liveApiData.ambulances : [])
+            .filter(a => a && a.phone)
+            .map((a, idx) => ({
+              id: a.id || ('live_amb_' + idx),
+              name: a.name || 'एम्बुलेंस सेवा',
+              category: 'emergency',
+              area: a.area || cityConfig.areas[0],
+              sub: a.vehicle_type ? `एम्बुलेंस • ${a.vehicle_type}` : '24×7 एम्बुलेंस सेवा',
+              tagline: [a.approx_rate ? `अनुमानित शुल्क: ₹${a.approx_rate}` : '', a.availability || '24×7 उपलब्ध'].filter(Boolean).join(' • '),
+              phone: String(a.phone || '').replace(/\D/g, ''),
+              rating: '4.9',
+              featured: true,
+              open24: true
+            }));
+
+          const liveCentres = (Array.isArray(liveApiData.blood_centres) ? liveApiData.blood_centres : [])
+            .filter(c => c && c.phone)
+            .map((c, idx) => ({
+              id: c.id || ('live_bc_' + idx),
+              name: c.name || 'लाइसेंस प्राप्त ब्लड सेंटर',
+              category: 'emergency',
+              area: c.city || cityConfig.areas[0],
+              sub: c.components ? `ब्लड सेंटर • ${c.components}` : 'लाइसेंस प्राप्त ब्लड सेंटर',
+              tagline: c.last_verified_at ? `सत्यापित: ${c.last_verified_at}` : '24×7 ब्लड सेवा',
+              phone: String(c.phone || '').replace(/\D/g, ''),
+              rating: '4.9',
+              featured: true,
+              open24: true
+            }));
+
+          const baseEm = [...liveAmbs, ...liveCentres, ...vendors.filter(v => v.category === 'emergency')];
+          const extraHosp = vendors.filter(v => v.category === 'doctor' && /हॉस्पिटल|अस्पताल|hospital|trauma|icu|24/i.test(`${v.name} ${v.sub} ${v.tagline}`));
+
+          const scoreItem = (v) => (v.featured ? 15 : 0) + (v.open24 ? 10 : 0) + (parseFloat(v.rating) || 4.5);
+          const sortFn = (a, b) => scoreItem(b) - scoreItem(a);
+
+          if (!selectedArea || selectedArea === 'ALL') {
+            return [...baseEm].sort(sortFn);
+          }
+
+          const exactEm = baseEm.filter(v => v.area === selectedArea).sort(sortFn);
+          const exactHosp = extraHosp.filter(v => v.area === selectedArea).sort(sortFn);
+          const seen = new Set([...exactEm, ...exactHosp].map(v => v.id));
+          const merged = [...exactEm, ...exactHosp];
+          if (merged.length < 5) {
+            const nearby = baseEm.filter(v => !seen.has(v.id)).sort(sortFn);
+            merged.push(...nearby);
+          }
+          return merged;
+        };
+
+        const renderEmergencyServices = (selectedArea) => {
+          servicesSlot.innerHTML = '';
+          const list = buildEmergencyListForArea(selectedArea);
+          const areaLabel = selectedArea === 'ALL' ? 'पूरा देवरिया' : selectedArea.split('/')[0].trim();
+          const headEl = document.createElement('div');
+          headEl.className = 'flex items-center justify-between text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100';
+          headEl.innerHTML = `<span>🏥 प्रमुख आपातकालीन सेवाएँ (${escapeHTML(areaLabel)})</span><span class="text-[10.5px] text-slate-500 font-bold">टॉप 5</span>`;
+          servicesSlot.appendChild(headEl);
+
+          const cardsEl = buildPaginatedVendorCards(list, 'इमरजेंसी', 5);
+          cardsEl.classList.remove('w-[284px]', 'sm:w-[316px]');
+          cardsEl.classList.add('w-full');
+          servicesSlot.appendChild(cardsEl);
+        };
+
+        renderEmergencyServices(initialArea);
+        areaWrap.querySelector('#emAreaSelect').addEventListener('change', (e) => {
+          renderEmergencyServices(e.target.value);
+        });
+
+        // 4. FOURTH — ONE DEDICATED BLOOD CARD + EXPANDABLE BLOOD PANEL (EXACT PART 2 ORDER)
+        const bloodWrap = document.createElement('div');
+        bloodWrap.className = 'space-y-2.5 pt-1';
+
+        const bloodToggleBtn = document.createElement('button');
+        bloodToggleBtn.type = 'button';
+        bloodToggleBtn.className = 'w-full p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#eceff1] dark:border-slate-700 shadow-[0_6px_16px_rgba(0,0,0,0.06)] flex items-center justify-between gap-3 text-left active:scale-[0.985] transition';
+        bloodToggleBtn.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 text-white flex items-center justify-center text-xl shrink-0 shadow-xs">🩸</span>
+            <div class="min-w-0">
+              <div class="font-extrabold text-[13.5px] text-slate-900 dark:text-white leading-tight">रक्तदान एवं ब्लड सहायता (Blood Bank &amp; Donors)</div>
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-300 mt-0.5 truncate">रक्तवीर बनें • ब्लड अनुरोध करें • e-RaktKosh</div>
+            </div>
           </div>
-          ${bcList.length ? bcList.map(c => {
-            const ph = String(c.phone || '').replace(/\D/g, '');
-            return `<div class="glass-tile rounded-2xl p-2.5 space-y-1.5">
-              <div class="font-extrabold text-[12.5px] leading-snug">${escapeHTML(c.name || 'ब्लड सेंटर')}${c.city ? ' (' + escapeHTML(c.city) + ')' : ''}</div>
-              <div class="flex flex-wrap gap-1 text-[10px]">
-                ${c.components ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">🩸 ${escapeHTML(c.components)}</span>` : ''}
-                ${c.last_verified_at ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold">जाँच: ${escapeHTML(c.last_verified_at)}</span>` : ''}
-              </div>
-              ${ph ? `<a href="tel:${ph}" class="block w-full py-2 rounded-xl bg-rose-600 text-white font-extrabold text-xs text-center active:scale-95">📞 सीधे कॉल करें (${escapeHTML(ph)})</a>` : ''}
-            </div>`;
-          }).join('') : `<div class="glass-tile rounded-2xl p-3 text-[11.5px] text-slate-700 dark:text-slate-200">देवरिया व गोरखपुर ब्लड सेंटर विवरण लोड हो रहे हैं — लाइव स्टॉक के लिए <a href="https://eraktkosh.mohfw.gov.in/" target="_blank" rel="noopener noreferrer" class="underline font-bold text-rose-700 dark:text-rose-300">e-RaktKosh</a> देखें।</div>`}`;
-        wrap.appendChild(bcSec);
+          <span id="bloodCardChev" class="w-7 h-7 rounded-full bg-[#f3f4f6] dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center text-sm font-extrabold shrink-0">${expandBlood ? '▴' : '▾'}</span>`;
+        bloodWrap.appendChild(bloodToggleBtn);
 
-        // 4. Voluntary Blood Donor Counts ONLY (ZERO donor names or phone numbers)
+        const bloodPanel = document.createElement('div');
+        bloodPanel.className = (expandBlood ? '' : 'hidden ') + 'rounded-2xl p-3 bg-white dark:bg-slate-900 border border-[#eceff1] dark:border-slate-700 shadow-[0_6px_16px_rgba(0,0,0,0.05)] space-y-3';
+
         const dc = (liveApiData.donor_counts && liveApiData.donor_counts.by_group) || {};
         const groups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
-        const dcSec = document.createElement('div');
-        dcSec.className = 'space-y-1.5';
-        dcSec.innerHTML = `
-          <div class="text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100">4. 🩸 स्वैच्छिक रक्तदाता संख्या</div>
-          <div class="grid grid-cols-4 gap-1.5">
-            ${groups.map(gr => {
-              const obj = dc[gr] || { verified: 0, ready: 0 };
-              return `<div class="glass-tile rounded-xl py-2 px-1 text-center">
-                <div class="font-black text-[13px] text-rose-700 dark:text-rose-300">${gr}</div>
-                <div class="text-[10px] font-bold text-slate-700 dark:text-slate-200">${Number(obj.ready) || 0} / ${Number(obj.verified) || 0}</div>
-              </div>`;
-            }).join('')}
+        const todayCount = getTodayDonationCount();
+
+        // PART 2 EXACT ORDER: (1) Primary 2 Action Buttons -> (2) e-RaktKosh Link -> (3) Very Bottom Compact Counts + Staff Desk
+        bloodPanel.innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btnOpenDonorForm" class="py-3 px-2 rounded-2xl bg-gradient-to-r from-[#117563] to-[#0b5c4d] text-white font-extrabold text-[12.5px] shadow-sm active:scale-95 transition">🩸 रक्तवीर बनें</button>
+            <button type="button" id="btnOpenBloodReqForm" class="py-3 px-2 rounded-2xl bg-gradient-to-r from-rose-600 to-red-700 text-white font-extrabold text-[12.5px] shadow-sm active:scale-95 transition">🆘 ब्लड अनुरोध करें</button>
           </div>
-          <div class="text-[10.5px] text-slate-600 dark:text-slate-300"><i>पुष्टि किए गए सक्रिय डोनर (सक्रिय / कुल) — अंतिम पात्रता हमेशा ब्लड सेंटर तय करता है।</i></div>`;
-        wrap.appendChild(dcSec);
 
-        // 5. Honest Desk Notice
-        const noticeSec = document.createElement('div');
-        noticeSec.className = 'rounded-2xl p-2.5 bg-amber-50/95 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-[11px] leading-snug text-amber-950 dark:text-amber-100';
-        noticeSec.innerHTML = '⏰ <b>मैनुअल ब्लड अनुरोध सत्यापन का समय:</b> सुबह 7 बजे – रात 10 बजे — <i>108/112, एम्बुलेंस व ब्लड सेंटर 24×7 सीधे कॉल करें।</i>';
-        wrap.appendChild(noticeSec);
+          <a href="https://eraktkosh.mohfw.gov.in/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-2xl bg-white dark:bg-slate-800 border border-[#eceff1] dark:border-slate-700 shadow-2xs flex items-center justify-between text-[12px] font-extrabold text-slate-900 dark:text-white active:scale-[0.98] transition">
+            <span>🌐 e-RaktKosh (सरकारी ब्लड स्टॉक पोर्टल)</span>
+            <span class="text-rose-600 dark:text-rose-400">↗</span>
+          </a>
 
-        // 6. Two In-App Forms (Volunteer Donor + Live Expiring Blood Request Ticket)
-        const formsSec = document.createElement('div');
-        formsSec.className = 'grid grid-cols-2 gap-2';
-        formsSec.innerHTML = `
-          <button type="button" id="btnOpenDonorForm" class="py-3 px-2 rounded-2xl bg-gradient-to-r from-[#075E54] to-[#059669] text-white font-extrabold text-[12px] shadow-md active:scale-95 transition">🩸 रक्तदाता बनें</button>
-          <button type="button" id="btnOpenBloodReqForm" class="py-3 px-2 rounded-2xl bg-gradient-to-r from-rose-600 to-red-700 text-white font-extrabold text-[12px] shadow-md active:scale-95 transition">🚨 ब्लड अनुरोध बनाएँ</button>`;
-        formsSec.querySelector('#btnOpenDonorForm').onclick = () => openEmergencyFormOverlay('donor');
-        formsSec.querySelector('#btnOpenBloodReqForm').onclick = () => openEmergencyFormOverlay('request');
-        wrap.appendChild(formsSec);
+          <div class="pt-2 border-t border-[#eceff1] dark:border-slate-800 space-y-2">
+            <div class="flex items-center justify-between text-[10.5px] font-bold text-slate-500 dark:text-slate-400">
+              <span>रक्तदाता उपलब्धता (सक्रिय / कुल)</span>
+              <span>आज रक्तदान: <b id="emDailyCount" class="text-slate-800 dark:text-slate-200">${todayCount}</b></span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              ${groups.map(gr => {
+                const obj = dc[gr] || { verified: 0, ready: 0 };
+                return `<div class="rounded-xl py-1.5 px-1 text-center bg-[#f8f9fa] dark:bg-slate-800 border border-[#eceff1] dark:border-slate-700">
+                  <div class="font-black text-[12px] text-rose-700 dark:text-rose-300">${gr}</div>
+                  <div class="text-[9.5px] font-bold text-slate-600 dark:text-slate-300">${Number(obj.ready) || 0} / ${Number(obj.verified) || 0}</div>
+                </div>`;
+              }).join('')}
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[10.5px]">
+              <button type="button" id="emStaffDeskBtn" class="font-bold text-slate-500 dark:text-slate-400 underline">🩸 स्टाफ़ डेस्क (PIN)</button>
+              <a target="_blank" rel="noopener noreferrer" href="https://wa.me/${getCleanBotPhoneDigits()}?text=${encodeURIComponent('DELETE मेरा डेटा हटाएँ')}" class="font-bold text-slate-500 dark:text-slate-400 underline">डेटा हटाएँ (DPDP)</a>
+            </div>
+          </div>`;
 
-        // Existing verified emergency directory cards below
-        const emVendors = vendors.filter(v => v.category === 'emergency');
-        if (emVendors.length) {
-          const dirHead = document.createElement('div');
-          dirHead.className = 'text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100 pt-1';
-          dirHead.textContent = `देवरिया आपातकालीन व 24×7 अस्पताल (${emVendors.length})`;
-          wrap.appendChild(dirHead);
-          wrap.appendChild(buildPaginatedVendorCards(emVendors, 'इमरजेंसी'));
-        }
+        bloodPanel.querySelector('#btnOpenDonorForm').onclick = () => openEmergencyFormOverlay('donor');
+        bloodPanel.querySelector('#btnOpenBloodReqForm').onclick = () => openEmergencyFormOverlay('request');
+        bloodPanel.querySelector('#emStaffDeskBtn').onclick = () => openStaffDeskModal();
 
-        // 7. DPDP Privacy & Deletion Footer
-        const dpdpSec = document.createElement('div');
-        dpdpSec.className = 'rounded-2xl p-2.5 bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[10.5px] text-slate-600 dark:text-slate-300 space-y-1.5 leading-snug';
-        dpdpSec.innerHTML = `
-          <div>🔒 <b>प्राइवेसी व DPDP सुरक्षा:</b> हम केवल आवश्यक संपर्क जानकारी रखते हैं। कोई भी डेटा हटाने के लिए <b>meradeoria007@gmail.com</b> पर लिखें या नीचे क्लिक करें:</div>
-          <a target="_blank" rel="noopener noreferrer" href="https://wa.me/${getCleanBotPhoneDigits()}?text=${encodeURIComponent('DELETE मेरा डेटा हटाएँ')}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-extrabold text-[10.5px]" style="color:#c2410c;background:#fff7ed;border:1px solid #fed7aa;">🗑️ DELETE मेरा डेटा हटाएँ (WhatsApp)</a>`;
-        wrap.appendChild(dpdpSec);
+        bloodToggleBtn.onclick = () => {
+          const willOpen = bloodPanel.classList.contains('hidden');
+          bloodPanel.classList.toggle('hidden', !willOpen);
+          const chev = bloodToggleBtn.querySelector('#bloodCardChev');
+          if (chev) chev.textContent = willOpen ? '▴' : '▾';
+          if (willOpen) scrollToElementTop(bloodWrap, 12);
+        };
 
-        addBotBubble(`<b>🚑 आपातकालीन • ब्लड एवं एम्बुलेंस डेस्क</b>`, wrap);
+        bloodWrap.appendChild(bloodPanel);
+        wrap.appendChild(bloodWrap);
+
+        addBotBubble(`<b>🚨 इमरजेंसी SOS</b>`, wrap);
       }, 140);
     }
 

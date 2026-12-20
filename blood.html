@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="मेरा देवरिया" />
-  <meta property="og:title" content="🩸 लाइव ब्लड अनुरोध — मेरा देवरिया (+91 90442 01881)" />
-  <meta property="og:description" content="देवरिया में सत्यापित लाइव ब्लड अनुरोध — स्वैच्छिक रक्तदान पूरी तरह निःशुल्क है।" />
+  <meta property="og:title" content="🩸 रक्तदान एवं ब्लड सहायता — मेरा देवरिया (+91 90442 01881)" />
+  <meta property="og:description" content="देवरिया में स्वैच्छिक रक्तदान, ब्लड अनुरोध व e-RaktKosh सहायता — पूरी तरह निःशुल्क।" />
   <meta property="og:url" content="https://meradeoria007.github.io/mera-deoria/blood.html" />
   <meta property="og:image" content="https://meradeoria007.github.io/mera-deoria/og-card.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="मेरा देवरिया लाइव ब्लड अनुरोध" />
+  <meta property="og:image:alt" content="मेरा देवरिया ब्लड सहायता" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#117563" />
   <link rel="icon" type="image/png" href="logo-512.png" />
   <link rel="apple-touch-icon" href="logo-512.png" />
-  <title>लाइव ब्लड टिकट — मेरा देवरिया</title>
-  <meta name="description" content="देवरिया में सत्यापित लाइव ब्लड अनुरोध — स्वैच्छिक रक्तदान पूरी तरह निःशुल्क है।" />
+  <title>रक्तदान एवं ब्लड सहायता — मेरा देवरिया</title>
+  <meta name="description" content="देवरिया में स्वैच्छिक रक्तदान, ब्लड अनुरोध व e-RaktKosh सहायता — पूरी तरह निःशुल्क।" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -69,18 +69,32 @@
       padding: 5px 11px; border-radius: 999px; white-space: nowrap;
     }
     .inner { padding: 16px; background: #ffffff; }
-    .pride-ticker {
-      display: none; align-items: center; justify-content: space-between; gap: 8px;
-      background: #ffffff;
-      border: 1px solid #eceff1;
-      border-radius: 16px; padding: 9px 12px; margin-bottom: 12px;
-      color: #111827; font-size: 12px; font-weight: 800;
+    .primary-actions {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px;
+    }
+    .act-card {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      padding: 15px 10px; border-radius: 20px; text-decoration: none; color: #ffffff;
+      font-size: 13.5px; font-weight: 800; text-align: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.10); transition: transform 0.12s ease;
+    }
+    .act-card:active { transform: scale(0.97); }
+    .act-donor { background: linear-gradient(145deg, #117563, #0b5c4d); }
+    .act-req { background: linear-gradient(145deg, #e11d48, #be123c); }
+    .act-card span.sub { font-size: 10.5px; font-weight: 600; opacity: 0.92; }
+
+    .raktkosh-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 14px; border-radius: 18px; text-decoration: none;
+      background: #ffffff; border: 1px solid #eceff1; color: #0b141a;
+      font-size: 13px; font-weight: 800; margin-bottom: 14px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     }
+    .raktkosh-card:active { transform: scale(0.98); }
+
     .hero-row {
       display: flex; align-items: center; gap: 14px;
-      background: #ffffff;
-      border: 1px solid #eceff1;
+      background: #ffffff; border: 1px solid #eceff1;
       border-radius: 22px; padding: 14px; margin-bottom: 12px;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
     }
@@ -93,8 +107,7 @@
     }
     .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
     .meta-box {
-      background: #ffffff;
-      border: 1px solid #eceff1;
+      background: #ffffff; border: 1px solid #eceff1;
       border-radius: 16px; padding: 9px 11px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
     }
@@ -102,8 +115,7 @@
     .meta-val { font-size: 13px; font-weight: 800; color: #0b141a; margin-top: 2px; word-break: break-word; }
     .meta-full { grid-column: 1 / -1; }
     .countdown-box {
-      background: #f8f9fa;
-      border: 1px solid #eceff1; border-radius: 16px;
+      background: #f8f9fa; border: 1px solid #eceff1; border-radius: 16px;
       padding: 10px 12px; margin-bottom: 10px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
@@ -114,8 +126,7 @@
       padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
     }
     .warn-free {
-      background: #f8f9fa;
-      border: 1px solid #e5e7eb; color: #374151;
+      background: #f8f9fa; border: 1px solid #e5e7eb; color: #374151;
       border-radius: 15px; padding: 9px 12px; font-size: 11.5px; font-weight: 700;
       line-height: 1.4; margin-bottom: 12px;
     }
@@ -128,13 +139,11 @@
     .btn:active { transform: scale(0.97); }
     .btn-help {
       background: linear-gradient(180deg, #25d366 0%, #128c7e 100%); color: #ffffff;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.10);
-      margin-bottom: 9px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.10); margin-bottom: 9px;
     }
     .btn-share {
       background: linear-gradient(180deg, #117563 0%, #0b5c4d 100%); color: #ffffff;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
-      margin-bottom: 9px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08); margin-bottom: 9px;
     }
     .btn-report {
       background: #ffffff; color: #c2410c; border: 1px solid #fdba74;
@@ -142,8 +151,7 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
     }
     .btn-home {
-      background: #ffffff;
-      color: #111827; border: 1px solid #eceff1;
+      background: #ffffff; color: #111827; border: 1px solid #eceff1;
       font-size: 13px; padding: 11px; margin-top: 10px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
     }
@@ -173,8 +181,29 @@
       width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid #e5e7eb;
       background: #ffffff; font-family: inherit; font-size: 12px; margin-top: 6px;
     }
+    .bottom-stats {
+      margin-top: 16px; padding-top: 12px; border-top: 1px solid #eceff1;
+    }
+    .stats-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; font-weight: 700; color: #64748b; margin-bottom: 8px;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+    }
+    .stat-cell {
+      background: #f8f9fa; border: 1px solid #eceff1; border-radius: 12px;
+      padding: 7px 4px; text-align: center;
+    }
+    .stat-bg { font-size: 12.5px; font-weight: 800; color: #be123c; }
+    .stat-num { font-size: 10px; font-weight: 700; color: #475569; margin-top: 1px; }
+    .staff-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 10px; font-size: 11px;
+    }
+    .staff-row a { color: #64748b; font-weight: 700; text-decoration: underline; }
     .disclaimer {
-      margin-top: 14px; padding-top: 10px; border-top: 1px solid #eceff1;
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid #eceff1;
       font-size: 10.5px; color: #64748b; line-height: 1.45; text-align: center;
     }
     .loading { text-align: center; padding: 30px 10px; color: #117563; font-weight: 700; font-size: 13.5px; }
@@ -194,20 +223,15 @@
               <path d="M12 2l2.4 1.9 3.1-.3 1.1 2.9 2.7 1.6-.6 3.1 1.3 2.8-2 2.4.1 3.1-3 .9-1.7 2.6-3-.7-3 .7-1.7-2.6-3-.9.1-3.1-2-2.4 1.3-2.8-.6-3.1 2.7-1.6 1.1-2.9 3.1.3L12 2zm-1.1 14.1l6.1-6.1-1.4-1.4-4.7 4.7-2.3-2.3-1.4 1.4 3.7 3.7z"/>
             </svg>
           </div>
-          <div class="brand-s">लाइव ब्लड अनुरोध टिकट • +91 90442 01881</div>
+          <div class="brand-s">रक्तदान एवं ब्लड सहायता • +91 90442 01881</div>
         </div>
       </a>
-      <span id="ticketBadge" class="ticket-id">BL-XXXX</span>
+      <span id="ticketBadge" class="ticket-id">ब्लड डेस्क</span>
     </header>
 
     <div class="inner">
-      <div id="prideTicker" class="pride-ticker">
-        <span id="prideText">आज देवरिया में 0 लोगों ने रक्तदान किया! 🤝</span>
-        <span style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:999px;padding:2px 8px;font-size:10px;">🏅 रक्तवीर सम्मान</span>
-      </div>
-
       <div id="ticketBody">
-        <div class="loading">⏳ लाइव टिकट जानकारी लोड हो रही है...</div>
+        <div class="loading">⏳ जानकारी लोड हो रही है...</div>
       </div>
 
       <p class="disclaimer">
@@ -220,6 +244,7 @@
     const MD_API_URL = 'https://script.google.com/macros/s/AKfycbwSmaoB8KcAJyma54A161s8crFMfjyNnYyjsZZFEI1-ij-kD6J9BGa_KLeaibEviTN6/exec';
     const CENTRAL_WA = '919044201881';
     const REP_KEY = 'md_rep_id_v1';
+    const GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
     function getReporterId() {
       try {
@@ -247,30 +272,69 @@
       }) + ' IST';
     }
 
-    function showPrideCount(n) {
-      const count = Number(n) || 0;
-      const box = document.getElementById('prideTicker');
-      const txt = document.getElementById('prideText');
-      if (box && txt && count > 0) {
-        txt.textContent = `आज देवरिया में ${count} लोगों ने रक्तदान किया! 🤝`;
-        box.style.display = 'flex';
-      }
-    }
-
     function helplinesHtml() {
       return `
         <div class="helplines">
           <a class="hp" href="tel:108">108<span>एम्बुलेंस</span></a>
-          <a class="hp" href="tel:102">102<span>जननी/शिशु</span></a>
           <a class="hp" href="tel:112">112<span>इमरजेंसी</span></a>
+          <a class="hp" href="tel:102">102<span>जननी/शिशु</span></a>
         </div>
         <a class="btn btn-home" href="./">← मेरा देवरिया होम पर जाएँ</a>`;
     }
 
     const params = new URLSearchParams(window.location.search);
     const ticketId = (params.get('id') || '').trim().toUpperCase();
-    document.getElementById('ticketBadge').textContent = ticketId || 'BL-?';
+    const badgeEl = document.getElementById('ticketBadge');
     const bodyEl = document.getElementById('ticketBody');
+
+    function renderBloodHub(liveData) {
+      badgeEl.textContent = 'ब्लड सहायता';
+      const dc = (liveData && liveData.donor_counts && liveData.donor_counts.by_group) || {};
+      const todayCount = Number(liveData && (liveData.daily_donations_count || liveData.today_donations || (liveData.donor_counts && liveData.donor_counts.today_count)) || 0);
+
+      // EXACT PART 2 ORDER:
+      // 1. Primary 2 Action Buttons -> 2. e-RaktKosh Link -> 3. Very Bottom Compact Availability Counts & Staff Desk
+      bodyEl.innerHTML = `
+        <div class="primary-actions">
+          <a class="act-card act-donor" href="./?cat=blood&mode=donor">
+            <span style="font-size:24px;">🩸</span>
+            <span>रक्तवीर बनें</span>
+            <span class="sub">रक्तदाता पंजीकरण</span>
+          </a>
+          <a class="act-card act-req" href="./?cat=blood&mode=request">
+            <span style="font-size:24px;">🆘</span>
+            <span>ब्लड अनुरोध करें</span>
+            <span class="sub">लाइव टिकट बनाएँ</span>
+          </a>
+        </div>
+
+        <a class="raktkosh-card" href="https://eraktkosh.mohfw.gov.in/" target="_blank" rel="noopener noreferrer">
+          <span>🌐 e-RaktKosh (सरकारी ब्लड स्टॉक पोर्टल)</span>
+          <span style="color:#be123c;font-size:16px;">↗</span>
+        </a>
+
+        <a class="btn btn-home" href="./">← मेरा देवरिया होम पर जाएँ</a>
+
+        <section class="bottom-stats">
+          <div class="stats-hdr">
+            <span>रक्तदाता उपलब्धता (सक्रिय / कुल)</span>
+            <span>आज रक्तदान: <b>${todayCount}</b></span>
+          </div>
+          <div class="stats-grid">
+            ${GROUPS.map(gr => {
+              const obj = dc[gr] || { verified: 0, ready: 0 };
+              return `<div class="stat-cell">
+                <div class="stat-bg">${gr}</div>
+                <div class="stat-num">${Number(obj.ready) || 0} / ${Number(obj.verified) || 0}</div>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="staff-row">
+            <a href="./?cat=blood&mode=staff">🩸 स्टाफ़ डेस्क (PIN)</a>
+            <a href="https://wa.me/${CENTRAL_WA}?text=${encodeURIComponent('Hi')}" target="_blank" rel="noopener noreferrer">💬 WhatsApp सहायता</a>
+          </div>
+        </section>`;
+    }
 
     function renderState(kind, customMsg) {
       if (kind === 'FULFILLED') {
@@ -288,7 +352,6 @@
           <div class="state-card state-muted">
             <div style="font-size:30px;margin-bottom:6px;">⏱️</div>
             <div style="font-size:14.5px;font-weight:800;">यह अनुरोध समय-सीमा पूरी होने के बाद बंद हो गया है</div>
-            <div style="font-size:12px;margin-top:6px;">आपात स्थिति में नीचे सरकारी हेल्पलाइन पर सीधे कॉल करें।</div>
           </div>
           ${helplinesHtml()}`;
         return;
@@ -298,7 +361,6 @@
           <div class="state-card state-pend">
             <div style="font-size:30px;margin-bottom:6px;">⏳</div>
             <div style="font-size:14.5px;font-weight:800;">यह अनुरोध अभी सत्यापन प्रक्रिया में है</div>
-            <div style="font-size:12px;margin-top:6px;">सत्यापन पूरा होते ही यह लाइव टिकट सक्रिय हो जाएगा।</div>
           </div>
           ${helplinesHtml()}`;
         return;
@@ -380,6 +442,10 @@
           ⚠️ रिपोर्ट करें
         </button>
         <div id="reportSlot"></div>
+        <a class="raktkosh-card" style="margin-top:10px;margin-bottom:0;" href="https://eraktkosh.mohfw.gov.in/" target="_blank" rel="noopener noreferrer">
+          <span>🌐 e-RaktKosh (सरकारी ब्लड स्टॉक पोर्टल)</span>
+          <span style="color:#be123c;font-size:16px;">↗</span>
+        </a>
         <a class="btn btn-home" href="./">← मेरा देवरिया ऐप पर वापस जाएँ</a>
       `;
 
@@ -454,17 +520,25 @@
       };
     }
 
-    async function loadTicket() {
-      if (!ticketId || !/^BL-[A-Z0-9-]+$/i.test(ticketId)) {
+    async function init() {
+      if (!ticketId) {
+        renderBloodHub(null);
+        try {
+          const res = await fetch(MD_API_URL, { cache: 'no-store' });
+          const data = await res.json();
+          if (data && data.ok) renderBloodHub(data);
+        } catch (e) {}
+        return;
+      }
+
+      badgeEl.textContent = ticketId;
+      if (!/^BL-[A-Z0-9-]+$/i.test(ticketId)) {
         renderState('ERROR', 'यह टिकट उपलब्ध नहीं है');
         return;
       }
       try {
         const res = await fetch(`${MD_API_URL}?action=ticket&id=${encodeURIComponent(ticketId)}`, { cache: 'no-store' });
         const data = await res.json();
-        if (data && (data.daily_donations_count || data.today_donations)) {
-          showPrideCount(data.daily_donations_count || data.today_donations);
-        }
         if (!data || !data.ok) {
           const st = String(data && data.status || '').toUpperCase();
           if (st === 'PENDING') return renderState('PENDING');
@@ -484,7 +558,7 @@
       }
     }
 
-    loadTicket();
+    init();
   </script>
 </body>
 </html>
