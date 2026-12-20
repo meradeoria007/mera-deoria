@@ -6,7 +6,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="मेरा देवरिया • Mera Deoria" />
   <meta property="og:title" content="मेरा देवरिया" />
-  <meta property="og:description" content="डॉक्टर, शादी, रेस्टोरेंट, रिपेयर, मेडिकल और 670+ सेवाएँ — सीधे WhatsApp पर संपर्क करें" />
+  <meta property="og:description" content="डॉक्टर, शादी, रेस्टोरेंट, रिपेयर, मेडिकल और 670+ सेवाएँ — सीधे WhatsApp (+91 90442 01881) पर संपर्क करें" />
   <meta property="og:url" content="https://meradeoria007.github.io/mera-deoria/" />
   <meta property="og:image" content="https://meradeoria007.github.io/mera-deoria/og-card.png" />
   <meta property="og:image:type" content="image/png" />
@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="logo-512.png" />
   <link rel="apple-touch-icon" href="logo-512.png" />
   <title>मेरा देवरिया</title>
-  <meta name="description" content="डॉक्टर, शादी, रेस्टोरेंट, रिपेयर, मेडिकल और 670+ सेवाएँ — सीधे WhatsApp पर संपर्क करें" />
+  <meta name="description" content="डॉक्टर, शादी, रेस्टोरेंट, रिपेयर, मेडिकल और 670+ सेवाएँ — सीधे WhatsApp (+91 90442 01881) पर संपर्क करें" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#117563" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -59,547 +59,146 @@
 
   <style>
     /* =========================================================================
-       AUTHENTIC WHATSAPP WALLPAPER + SUBTLE LIQUID GLASS LUMINOSITY
+       CLEAN PURE WHITE UI — ZERO GREENISH COLOUR MIXING, ZERO RADIAL HAZE
     ========================================================================= */
+    html, body {
+      overflow-x: hidden;
+      background-color: #ffffff;
+    }
+    .dark html, html.dark, html.dark body {
+      background-color: #0b141a;
+    }
+
+    /* Pure clean neutral-white app wall (ZERO radial blobs, ZERO green tint) */
     .wa-glass-wall {
-      background-color: #EFEAE2;
-      background-image:
-        radial-gradient(at 15% 12%, rgba(37, 211, 102, 0.10) 0px, transparent 50%),
-        radial-gradient(at 85% 85%, rgba(7, 94, 84, 0.08) 0px, transparent 50%),
-        url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23075E54' stroke-opacity='0.065' stroke-width='1.3'%3E%3Ccircle cx='18' cy='18' r='6'/%3E%3Cpath d='M56 14h14v10H61l-5 4z'/%3E%3Cpath d='M16 64l6-10 6 10z'/%3E%3Crect x='54' y='52' width='13' height='13' rx='3'/%3E%3Cpath d='M38 38a4 4 0 1 1 8 0c0 3-4 6-4 6s-4-3-4-6z'/%3E%3C/g%3E%3C/svg%3E");
+      background: #f8f9fa;
+      isolation: isolate;
     }
     .dark .wa-glass-wall {
-      background-color: #0B141A;
-      background-image:
-        radial-gradient(at 15% 15%, rgba(0, 168, 132, 0.12) 0px, transparent 50%),
-        radial-gradient(at 85% 85%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
-        url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9EDEF' stroke-opacity='0.05' stroke-width='1.3'%3E%3Ccircle cx='18' cy='18' r='6'/%3E%3Cpath d='M56 14h14v10H61l-5 4z'/%3E%3Cpath d='M16 64l6-10 6 10z'/%3E%3Crect x='54' y='52' width='13' height='13' rx='3'/%3E%3Cpath d='M38 38a4 4 0 1 1 8 0c0 3-4 6-4 6s-4-3-4-6z'/%3E%3C/g%3E%3C/svg%3E");
+      background: #0b141a;
     }
 
-    /* Authentic WhatsApp Teal Header with iPhone Liquid Glass Sheen */
+    #chatThread {
+      overflow-x: hidden;
+      background: #f8f9fa;
+    }
+    .dark #chatThread {
+      background: #0b141a;
+    }
+
+    /* Top Brand Header Bar — ONLY coloured top chrome */
     .wa-header-glass {
-      background: linear-gradient(180deg, rgba(7, 94, 84, 0.94), rgba(0, 114, 96, 0.90));
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 6px 20px rgba(7, 94, 84, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      background: linear-gradient(180deg, #117563 0%, #0b5c4d 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
     .dark .wa-header-glass {
-      background: linear-gradient(180deg, rgba(31, 44, 52, 0.92), rgba(24, 36, 43, 0.90));
+      background: linear-gradient(180deg, #1f2c34 0%, #18242b 100%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
-    /* WhatsApp Status Bar Strip (Frosted Glass) */
-    .wa-strip-glass {
-      background: rgba(255, 255, 255, 0.68);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border-bottom: 1px solid rgba(7, 94, 84, 0.10);
-    }
-    .dark .wa-strip-glass {
-      background: rgba(17, 27, 33, 0.72);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
+    #storiesBar { display: none; }
 
-    /* Authentic WhatsApp Incoming Bubble + Corner Tail + Liquid Glass Frost */
+    /* Pure White Chat Bubbles (neutral grey shadows only) */
     .wa-bubble-in {
       position: relative;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(18px) saturate(175%);
-      -webkit-backdrop-filter: blur(18px) saturate(175%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 3px 12px rgba(11, 20, 26, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-      border-radius: 0 16px 16px 16px;
-    }
-    .wa-bubble-in::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: -8px;
-      width: 10px;
-      height: 12px;
-      background: rgba(255, 255, 255, 0.88);
-      clip-path: polygon(100% 0, 0 0, 100% 100%);
+      background: #ffffff;
+      border: 1px solid #eceff1;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      border-radius: 22px 22px 22px 6px;
     }
     .dark .wa-bubble-in {
-      background: rgba(32, 44, 51, 0.86);
+      background: #1f2c34;
       border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-    .dark .wa-bubble-in::before {
-      background: rgba(32, 44, 51, 0.86);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
     }
 
-    /* Authentic WhatsApp Outgoing Mint Bubble + Corner Tail + Liquid Glass Sheen */
     .wa-bubble-out {
       position: relative;
-      background: rgba(217, 253, 211, 0.92);
-      backdrop-filter: blur(16px) saturate(170%);
-      -webkit-backdrop-filter: blur(16px) saturate(170%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 2px 10px rgba(7, 94, 84, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      border-radius: 16px 0 16px 16px;
-      color: #111B21;
-    }
-    .wa-bubble-out::after {
-      content: "";
-      position: absolute;
-      top: -1px;
-      right: -8px;
-      width: 10px;
-      height: 12px;
-      background: rgba(217, 253, 211, 0.92);
-      clip-path: polygon(0 0, 100% 0, 0 100%);
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      border-radius: 18px 4px 18px 18px;
+      color: #111827;
     }
     .dark .wa-bubble-out {
-      background: rgba(0, 92, 75, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #E9EDEF;
-    }
-    .dark .wa-bubble-out::after {
-      background: rgba(0, 92, 75, 0.92);
+      background: #005c4b;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      color: #e9edef;
     }
 
-    /* Inner Liquid Glass Cards & Chips */
+    /* Pure White Cards & Tiles (neutral borders & neutral shadows only) */
     .glass-tile {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #eceff1;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
     }
     .dark .glass-tile {
-      background: rgba(17, 27, 33, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
+      background: #1f2c34;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.30);
+    }
+    .glass-tile:active { transform: scale(0.985); transition: transform 0.12s ease; }
+
+    /* Pure White Main Home Card (exact Image 1 look) */
+    .main-menu-row {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      justify-content: center !important;
+    }
+    .main-menu-bubble {
+      width: calc(100% - 16px) !important;
+      max-width: calc(100% - 16px) !important;
+      margin: 0 auto !important;
+      box-sizing: border-box !important;
+      background: #ffffff !important;
+      border-radius: 28px !important;
+      border: 1px solid #eceff1 !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06) !important;
+      padding: 14px 12px 10px !important;
+      overflow: visible !important;
+    }
+    .dark .main-menu-bubble {
+      background: #1f2c34 !important;
+      border-color: rgba(255, 255, 255, 0.10) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36) !important;
     }
 
-    .wa-input-capsule {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 6px 22px rgba(11, 20, 26, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-    }
-    .dark .wa-input-capsule {
-      background: rgba(32, 44, 51, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.42);
-    }
-
-    @keyframes popIn {
-      0% { opacity: 0; transform: translateY(8px) scale(0.97); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .msg-pop { animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    @keyframes dotPulse {
-      0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
-      30% { transform: translateY(-3px); opacity: 1; }
-    }
-    .t-dot-1 { animation: dotPulse 0.9s infinite 0s; }
-    .t-dot-2 { animation: dotPulse 0.9s infinite 0.15s; }
-    .t-dot-3 { animation: dotPulse 0.9s infinite 0.3s; }
-
-    @keyframes sosPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.5); }
-      50% { box-shadow: 0 0 0 5px rgba(225, 29, 72, 0); }
-    }
-    .sos-ring { animation: sosPulse 1.9s infinite; }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* =========================================================================
-       LIQUID BUBBLE GLASS LAYER (WhatsApp look kept, iPhone-style glass added)
-    ========================================================================= */
-    .wa-glass-wall { isolation: isolate; }
-    .wa-glass-wall::before {
-      content: ""; position: absolute; inset: -25%; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(38% 30% at 22% 18%, rgba(37, 211, 102, 0.34), transparent 70%),
-        radial-gradient(34% 28% at 82% 30%, rgba(52, 183, 241, 0.24), transparent 70%),
-        radial-gradient(40% 32% at 70% 82%, rgba(255, 193, 7, 0.20), transparent 70%),
-        radial-gradient(36% 30% at 18% 78%, rgba(7, 94, 84, 0.26), transparent 70%);
-      animation: liquidDrift 22s ease-in-out infinite alternate; will-change: transform;
-    }
-    .wa-glass-wall::after {
-      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 7%, rgba(255,255,255,.14) 8% 62%, rgba(255,255,255,.6) 64% 67%, transparent 69%) 88% 22% / 74px 74px no-repeat,
-        radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 7%, rgba(255,255,255,.14) 8% 62%, rgba(255,255,255,.6) 64% 67%, transparent 69%) 8% 58% / 52px 52px no-repeat,
-        radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 7%, rgba(255,255,255,.14) 8% 62%, rgba(255,255,255,.6) 64% 67%, transparent 69%) 78% 74% / 104px 104px no-repeat;
-      animation: bubbleFloat 9s ease-in-out infinite alternate;
-    }
-    .dark .wa-glass-wall::before { opacity: .55; }
-    .dark .wa-glass-wall::after { opacity: .28; }
-    @keyframes liquidDrift {
-      0% { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); }
-      50% { transform: translate3d(3%, 2%, 0) rotate(6deg) scale(1.06); }
-      100% { transform: translate3d(-2%, 4%, 0) rotate(-4deg) scale(1.02); }
-    }
-    @keyframes bubbleFloat { from { transform: translateY(10px); } to { transform: translateY(-14px); } }
-    @keyframes bubbleBob { from { transform: translateY(0); } to { transform: translateY(-2.5px); } }
-
-    /* Header + strip: glossy glass with a soft light sweep */
-    .wa-header-glass {
-      background:
-        radial-gradient(120% 150% at 10% -30%, rgba(255,255,255,.32), transparent 55%),
-        linear-gradient(180deg, rgba(7, 94, 84, 0.93), rgba(0, 114, 96, 0.88));
-    }
-    .dark .wa-header-glass {
-      background:
-        radial-gradient(120% 150% at 10% -30%, rgba(255,255,255,.10), transparent 55%),
-        linear-gradient(180deg, rgba(31, 44, 52, 0.92), rgba(24, 36, 43, 0.90));
-    }
-    .wa-strip-glass {
-      background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.50));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 8px 20px rgba(7,94,84,.07);
-    }
-
-    /* Status circles become glossy glass bubbles */
-    #storiesBar button > div:first-child {
-      position: relative;
-      box-shadow: 0 7px 14px rgba(11,20,26,.20), inset 0 2px 3px rgba(255,255,255,.60), inset 0 -3px 6px rgba(0,0,0,.20);
-    }
-    #storiesBar button > div:first-child::after {
-      content: ""; position: absolute; top: 3px; left: 17%; width: 66%; height: 40%; border-radius: 50%;
-      background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,0)); pointer-events: none;
-    }
-    #storiesBar button > div:first-child > div {
-      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.98), rgba(255,255,255,.70) 60%, rgba(255,255,255,.50)) !important;
-    }
-    .dark #storiesBar button > div:first-child > div {
-      background: radial-gradient(circle at 30% 25%, rgba(70,88,98,.95), rgba(24,36,43,.95)) !important;
-    }
-    #storiesBar button { animation: bubbleBob 3.4s ease-in-out infinite alternate; }
-    #storiesBar button:nth-child(2n) { animation-delay: -1.1s; }
-    #storiesBar button:nth-child(3n) { animation-delay: -2.2s; }
-
-    /* Cards and tiles: liquid glass with a specular edge */
-    .glass-tile {
-      position: relative; isolation: isolate;
-      background: linear-gradient(145deg, rgba(255,255,255,.84), rgba(255,255,255,.46));
-      backdrop-filter: blur(14px) saturate(190%); -webkit-backdrop-filter: blur(14px) saturate(190%);
-      border: 1px solid rgba(255,255,255,.85);
-      box-shadow: 0 10px 26px rgba(7,94,84,.10), 0 1px 3px rgba(11,20,26,.06), inset 0 1.5px 0 rgba(255,255,255,1), inset 0 -10px 18px rgba(37,211,102,.05);
-    }
-    .glass-tile::before {
-      content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
-      background: linear-gradient(160deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 42%);
-    }
-    .dark .glass-tile {
-      background: linear-gradient(145deg, rgba(32,44,51,.80), rgba(17,27,33,.55));
-      border: 1px solid rgba(255,255,255,.12);
-      box-shadow: 0 10px 26px rgba(0,0,0,.35), inset 0 1.5px 0 rgba(255,255,255,.10);
-    }
-    .dark .glass-tile::before { background: linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 42%); }
-    .glass-tile [class*="bg-gradient-to-br"] {
-      position: relative;
-      box-shadow: 0 5px 12px rgba(0,0,0,.20), inset 0 2px 2px rgba(255,255,255,.55), inset 0 -3px 5px rgba(0,0,0,.18);
-    }
-    .glass-tile:active { transform: scale(.985); transition: transform .12s; }
-
-    /* Chat bubbles: rounder, with liquid depth (tails untouched) */
-    .wa-bubble-in {
-      border-radius: 0 22px 22px 22px;
-      box-shadow: 0 8px 24px rgba(7,94,84,.10), 0 1px 3px rgba(0,0,0,.06), inset 0 1.5px 0 #fff, inset 0 -10px 18px rgba(37,211,102,.06);
-    }
-    .wa-bubble-out {
-      border-radius: 22px 0 22px 22px;
-      box-shadow: 0 8px 22px rgba(7,94,84,.14), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -10px 16px rgba(37,211,102,.12);
-    }
-
-    /* Buttons: glossy WhatsApp-green pill, glass call/map/share bubbles */
-    .glass-tile a[href^="https://wa.me/91"] {
-      background: linear-gradient(180deg, #43E682 0%, #1FBF5B 100%) !important;
-      border: 1px solid rgba(255,255,255,.45) !important;
-      box-shadow: 0 8px 16px rgba(37,211,102,.38), inset 0 1.5px 0 rgba(255,255,255,.65), inset 0 -3px 6px rgba(0,0,0,.14);
-    }
-    .glass-tile a[href^="tel:"], .glass-tile a[href*="google.com/maps"], .glass-tile a[href^="https://wa.me/?"] {
-      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.60)) !important;
-      border: 1px solid rgba(255,255,255,.95) !important;
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 5px 12px rgba(11,20,26,.10), inset 0 1.5px 0 #fff;
-    }
-    #quickChipBar > * {
-      background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(255,255,255,.58)) !important;
-      border: 1px solid rgba(255,255,255,.95) !important;
-      backdrop-filter: blur(14px) saturate(190%); -webkit-backdrop-filter: blur(14px) saturate(190%);
-      box-shadow: 0 6px 14px rgba(11,20,26,.10), inset 0 1.5px 0 #fff;
-    }
-    .dark #quickChipBar > * {
-      background: linear-gradient(180deg, rgba(48,64,73,.85), rgba(24,36,43,.70)) !important;
-      border: 1px solid rgba(255,255,255,.12) !important;
-      box-shadow: 0 6px 14px rgba(0,0,0,.35), inset 0 1.5px 0 rgba(255,255,255,.10);
-    }
-    #chatForm button[type="submit"] {
-      background: radial-gradient(circle at 30% 24%, #6BF5A6, #25D366 46%, #0A8F5A 100%) !important;
-      box-shadow: 0 9px 18px rgba(18,140,126,.45), inset 0 2px 3px rgba(255,255,255,.70), inset 0 -4px 8px rgba(0,0,0,.18);
-    }
-    .wa-input-capsule {
-      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.70));
-      box-shadow: 0 10px 26px rgba(11,20,26,.14), inset 0 1.5px 0 #fff, inset 0 -6px 12px rgba(37,211,102,.06);
-    }
-    .dark .wa-input-capsule { background: linear-gradient(180deg, rgba(48,64,73,.90), rgba(32,44,51,.82)); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .wa-glass-wall::before, .wa-glass-wall::after, #storiesBar button { animation: none !important; }
-    }
-
-    /* =========================================================================
-       FLOATING LIQUID GLASS DOCK + GROW OVERLAY + 5-STAR & VAR-VADHU UI
-    ========================================================================= */
-    #storiesBar { display: none; }
-    .dock-glass {
-      background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.58));
-      backdrop-filter: blur(18px) saturate(190%);
-      -webkit-backdrop-filter: blur(18px) saturate(190%);
-      border: 1px solid rgba(255,255,255,.9);
-      box-shadow: 0 10px 28px rgba(7,94,84,.16), inset 0 1.5px 0 #fff;
-    }
-    .dark .dock-glass {
-      background: linear-gradient(180deg, rgba(32,44,51,.92), rgba(17,27,33,.74));
-      border-color: rgba(255,255,255,.12);
-      box-shadow: 0 10px 28px rgba(0,0,0,.4), inset 0 1.5px 0 rgba(255,255,255,.1);
-    }
-    .dk { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; width: 100%; height: 62px; font-size: 11px; font-weight: 800; color: #0B141A; background: none; border: 0; transition: transform .12s; padding: 2px 0; }
-    .dark .dk { color: #E2F5EC; }
-    .dk:active { transform: scale(.94); }
-    .dk-orb { position: relative; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; color: #fff; font-size: 20px; box-shadow: 0 5px 12px rgba(11,20,26,.18), inset 0 2px 2px rgba(255,255,255,.65), inset 0 -3px 5px rgba(0,0,0,.14); }
-    .dk-orb::after { content: ""; position: absolute; top: 3px; left: 18%; width: 64%; height: 36%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,0)); pointer-events: none; }
-    .dk-blue { background: radial-gradient(circle at 30% 24%, #60A5FA, #2563EB 52%, #1D4ED8); }
-    .dk-teal { background: radial-gradient(circle at 30% 24%, #2FA394, #075E54 55%, #04403A); }
-    .dk-orange { background: radial-gradient(circle at 30% 24%, #FDBA74, #F97316 52%, #C2410C); }
-    .dk-green { background: radial-gradient(circle at 30% 24%, #6BF5A6, #25D366 46%, #0A8F5A); }
-
-    /* Symmetrical Main Glass Card & Floating Bottom Dock */
-    .main-menu-row { padding-left: 0 !important; padding-right: 0 !important; justify-content: center !important; }
-    .main-menu-bubble { width: calc(100% - 20px) !important; max-width: calc(100% - 20px) !important; margin: 0 auto !important; box-sizing: border-box !important; }
-    #dock {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 10px;
-      width: auto;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      align-items: center;
-      box-sizing: border-box;
-      z-index: 25;
-    }
-
-    /* Bottom-Up Category Drawer */
-    .cat-drawer-backdrop {
-      position: absolute; inset: 0; z-index: 55;
-      background: rgba(11, 20, 26, 0.48);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      display: flex; align-items: flex-end;
-    }
-    .cat-drawer-sheet {
-      width: 100%; height: 78%;
-      border-radius: 28px 28px 0 0;
-      display: flex; flex-direction: column; overflow: hidden;
-      background: linear-gradient(180deg, rgba(248,252,250,.96), rgba(235,245,240,.95));
-      border-top: 1px solid rgba(255,255,255,.9);
-      box-shadow: 0 -14px 40px rgba(7,94,84,.22);
-      color: #0B141A;
-    }
-    .dark .cat-drawer-sheet {
-      background: linear-gradient(180deg, rgba(20,32,39,.97), rgba(11,20,26,.97));
-      border-top-color: rgba(255,255,255,.14);
-      color: #E2F5EC;
-    }
-    .cat-tab-active {
-      background: linear-gradient(135deg, rgba(7,94,84,.14), rgba(37,211,102,.16));
-      border-right: 3px solid #075E54;
-      color: #075E54;
-    }
-    .dark .cat-tab-active {
-      background: linear-gradient(135deg, rgba(37,211,102,.18), rgba(18,140,126,.20));
-      border-right-color: #25D366;
-      color: #6BF5A6;
-    }
-
-    .sap .lf { transform-box: fill-box; transform-origin: bottom center; animation: sprout 3.6s ease-in-out infinite; }
-    .sap .l2 { animation-delay: .5s; }
-    @keyframes sprout { 0%, 100% { transform: scale(.82) rotate(-4deg); } 50% { transform: scale(1) rotate(3deg); } }
-    @media (prefers-reduced-motion: reduce) { .sap .lf { animation: none; } }
-
-    .gp {
-      position: absolute; inset: 0; z-index: 60; overflow-y: auto; padding: 16px 16px 32px; color: #0B141A;
-      background: linear-gradient(180deg, rgba(233,243,239,.96), rgba(233,243,239,.90));
-      backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
-    }
-    .dark .gp { color: #E2F5EC; background: linear-gradient(180deg, rgba(11,20,26,.96), rgba(11,20,26,.92)); }
-    .gi {
-      width: 100%; padding: 9px 12px; border-radius: 14px; font-size: 13.5px; color: #0B141A;
-      background: rgba(255,255,255,.92); border: 1px solid rgba(7,94,84,.22);
-      box-shadow: inset 0 1px 2px rgba(11,20,26,.06);
-    }
-    .dark .gi { color: #E2F5EC; background: rgba(31,44,52,.94); border-color: rgba(255,255,255,.14); }
-    .gl { display: block; font-size: 11.5px; font-weight: 800; margin: 9px 0 3px; }
-
-    .star-btn { font-size: 22px; line-height: 1; transition: transform .12s, color .12s; cursor: pointer; background: none; border: 0; padding: 2px; }
-    .star-btn:active { transform: scale(1.25); }
-    @keyframes badgePop { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
-    .rating-flash { animation: badgePop 0.35s ease; }
-
-    /* =========================================================================
-       WHATSAPP LUSTRE & 3D LIQUID-GLASS UPGRADE (LIGHT GREEN #E8F5E9 / #F3FAF3)
-    ========================================================================= */
-    .wa-glass-wall {
-      background-color: #E8F5E9 !important;
-      background-image:
-        radial-gradient(at 14% 10%, rgba(37, 211, 102, 0.22) 0px, transparent 52%),
-        radial-gradient(at 86% 84%, rgba(7, 94, 84, 0.14) 0px, transparent 54%),
-        url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23075E54' stroke-opacity='0.06' stroke-width='1.3'%3E%3Ccircle cx='18' cy='18' r='6'/%3E%3Cpath d='M56 14h14v10H61l-5 4z'/%3E%3Cpath d='M16 64l6-10 6 10z'/%3E%3Crect x='54' y='52' width='13' height='13' rx='3'/%3E%3Cpath d='M38 38a4 4 0 1 1 8 0c0 3-4 6-4 6s-4-3-4-6z'/%3E%3C/g%3E%3C/svg%3E"),
-        linear-gradient(168deg, #E8F5E9 0%, #F3FAF3 52%, #DEF3E0 100%) !important;
-    }
-    .dark .wa-glass-wall {
-      background-color: #0B141A !important;
-      background-image:
-        radial-gradient(at 15% 15%, rgba(0, 168, 132, 0.14) 0px, transparent 50%),
-        radial-gradient(at 85% 85%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
-        url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9EDEF' stroke-opacity='0.05' stroke-width='1.3'%3E%3Ccircle cx='18' cy='18' r='6'/%3E%3Cpath d='M56 14h14v10H61l-5 4z'/%3E%3Cpath d='M16 64l6-10 6 10z'/%3E%3Crect x='54' y='52' width='13' height='13' rx='3'/%3E%3C/g%3E%3C/svg%3E") !important;
-    }
-    .wa-header-glass {
-      background:
-        radial-gradient(120% 150% at 12% -35%, rgba(255,255,255,0.34), transparent 55%),
-        linear-gradient(180deg, #075E54 0%, #054E45 100%) !important;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 8px 24px rgba(7, 94, 84, 0.30), inset 0 1.5px 0 rgba(255, 255, 255, 0.30);
-    }
-
-    /* Extra-Large Deeply 3D Embossed Glossy Liquid-Glass Bottom Taskbar */
-    .dock-glass {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90), rgba(232, 245, 233, 0.78)) !important;
-      backdrop-filter: blur(22px) saturate(210%) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(210%) !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.96) !important;
-      box-shadow:
-        0 14px 34px rgba(7, 94, 84, 0.24),
-        0 3px 10px rgba(11, 20, 26, 0.12),
-        inset 0 2px 0 rgba(255, 255, 255, 1),
-        inset 0 -4px 10px rgba(7, 94, 84, 0.08) !important;
-    }
-    .dark .dock-glass {
-      background: linear-gradient(180deg, rgba(32, 44, 51, 0.94), rgba(17, 27, 33, 0.86)) !important;
-      border-color: rgba(255, 255, 255, 0.15) !important;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.14) !important;
-    }
-    #dock {
-      left: 10px !important;
-      right: 10px !important;
-      bottom: 8px !important;
-      padding: 6px 8px 7px !important;
-      border-radius: 30px !important;
-    }
-    .dk {
-      height: 76px !important;
-      gap: 4px !important;
-      font-size: 11px !important;
-      font-weight: 800 !important;
-      letter-spacing: -0.01em;
-      color: #064E3B !important;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1) !important;
-    }
-    .dark .dk { color: #E2F5EC !important; }
-    .dk:active { transform: translateY(2px) scale(0.93) !important; }
-    .dk-orb {
-      width: 52px !important;
-      height: 52px !important;
-      border-radius: 50% !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.65) !important;
-      transform: translateY(-2px);
-      box-shadow:
-        0 10px 18px rgba(11, 20, 26, 0.28),
-        0 3px 6px rgba(11, 20, 26, 0.16),
-        inset 0 3px 4px rgba(255, 255, 255, 0.82),
-        inset 0 -6px 10px rgba(0, 0, 0, 0.26) !important;
-    }
-    .dk-orb::after {
-      top: 3px !important;
-      left: 15% !important;
-      width: 70% !important;
-      height: 42% !important;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.14) 68%, rgba(255, 255, 255, 0) 100%) !important;
-    }
-    .dk-blue {
-      background: radial-gradient(circle at 30% 22%, #93C5FD 0%, #3B82F6 44%, #1D4ED8 82%, #1E3A8A 100%) !important;
-      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.42), inset 0 3px 4px rgba(255,255,255,0.85), inset 0 -6px 10px rgba(15,23,42,0.32) !important;
-    }
-    .dk-green {
-      background: radial-gradient(circle at 30% 22%, #86EFAC 0%, #25D366 44%, #16A34A 82%, #14532D 100%) !important;
-      box-shadow: 0 10px 20px rgba(37, 211, 102, 0.44), inset 0 3px 4px rgba(255,255,255,0.85), inset 0 -6px 10px rgba(5,46,22,0.32) !important;
-    }
-    .dk-orange {
-      background: radial-gradient(circle at 30% 22%, #FED7AA 0%, #FF9800 44%, #EA580C 82%, #9A3412 100%) !important;
-      box-shadow: 0 10px 20px rgba(249, 115, 22, 0.44), inset 0 3px 4px rgba(255,255,255,0.85), inset 0 -6px 10px rgba(124,45,18,0.34) !important;
-    }
-    .dk-emerald {
-      background: radial-gradient(circle at 30% 22%, #6EE7B7 0%, #10B981 44%, #075E54 84%, #022C22 100%) !important;
-      box-shadow: 0 10px 20px rgba(7, 94, 84, 0.44), inset 0 3px 4px rgba(255,255,255,0.82), inset 0 -6px 10px rgba(2,44,34,0.38) !important;
-    }
-
-    /* 5 Separate Darker Warm Amber-Orange Classified 3D Tiles */
-    .cls-warm-wrap {
-      background: linear-gradient(155deg, rgba(255, 243, 224, 0.95), rgba(255, 224, 178, 0.86));
-      border: 1.5px solid rgba(255, 183, 77, 0.72);
-      border-radius: 24px;
-      padding: 9px 8px 10px;
-      box-shadow:
-        0 10px 24px rgba(230, 81, 0, 0.14),
-        inset 0 2px 0 rgba(255, 255, 255, 0.92),
-        inset 0 -6px 14px rgba(255, 152, 0, 0.16);
-    }
-    .dark .cls-warm-wrap {
-      background: linear-gradient(155deg, rgba(67, 29, 8, 0.85), rgba(48, 20, 6, 0.88));
-      border-color: rgba(255, 152, 0, 0.35);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 183, 77, 0.20);
-    }
-    .cls-3d-tile {
-      position: relative;
+    /* Row 1: 3 Pure White Squircle Cards */
+    .home-sq-card {
+      background: #ffffff;
+      border-radius: 22px;
+      border: 1px solid #f0f2f4;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.06);
+      padding: 12px 6px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 8px 2px 7px;
-      border-radius: 17px;
-      background: linear-gradient(160deg, #FFE0B2 0%, #FFCC80 55%, #FFB74D 100%);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      color: #BF360C;
-      box-shadow:
-        0 6px 13px rgba(230, 81, 0, 0.22),
-        inset 0 2px 3px rgba(255, 255, 255, 0.85),
-        inset 0 -4px 7px rgba(230, 81, 0, 0.22);
-      transition: transform 0.13s ease, box-shadow 0.13s ease;
+      gap: 6px;
+      min-width: 0;
+      transition: transform 0.12s ease;
     }
-    .cls-3d-tile:active { transform: translateY(1.5px) scale(0.94); }
-    .dark .cls-3d-tile {
-      background: linear-gradient(160deg, rgba(154, 52, 18, 0.88), rgba(124, 45, 18, 0.94));
-      border-color: rgba(253, 186, 116, 0.35);
-      color: #FFEDD5;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.36), inset 0 1.5px 2px rgba(255, 255, 255, 0.18), inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+    .home-sq-card:active { transform: scale(0.96); }
+    .dark .home-sq-card {
+      background: #24333c;
+      border-color: rgba(255, 255, 255, 0.09);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.30);
     }
-    .cls-3d-icon {
+    .sq-orb {
       position: relative;
-      width: 36px;
-      height: 36px;
-      border-radius: 13px;
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
       display: grid;
       place-items: center;
-      font-size: 18px;
-      background: linear-gradient(145deg, #FF9800 0%, #FB8C00 45%, #E65100 100%);
+      color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.55);
-      box-shadow:
-        0 5px 10px rgba(230, 81, 0, 0.35),
-        inset 0 2px 2px rgba(255, 255, 255, 0.65),
-        inset 0 -3px 5px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14), inset 0 2px 3px rgba(255, 255, 255, 0.65), inset 0 -4px 7px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
     }
-    .cls-3d-icon::after {
+    .sq-orb::after {
       content: "";
       position: absolute;
       top: 2px;
@@ -607,105 +206,141 @@
       width: 72%;
       height: 36%;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.60), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+    .sq-blue { background: linear-gradient(145deg, #60a5fa 0%, #2563eb 55%, #1d4ed8 100%); }
+    .sq-pink { background: linear-gradient(145deg, #f472b6 0%, #ec4899 55%, #be185d 100%); }
+    .sq-orange { background: linear-gradient(145deg, #fb923c 0%, #f97316 55%, #c2410c 100%); }
+
+    /* Row 2: Single Pure White Horizontal Classifieds Card (~10% wider visual emphasis) */
+    .home-cls-card {
+      width: min(110%, calc(100vw - 16px));
+      margin-left: 50%;
+      transform: translateX(-50%);
+      box-sizing: border-box;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 12px 16px;
+      border: 1px solid #eef0f2;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: left;
+      transition: transform 0.12s ease;
+    }
+    .home-cls-card:active { transform: translateX(-50%) scale(0.98); }
+    .dark .home-cls-card {
+      background: #24333c;
+      border-color: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+    }
+    .cls-gold-orb {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12), inset 0 2px 3px rgba(255, 255, 255, 0.75), inset 0 -4px 7px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+    .cls-gold-orb::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 16%;
+      width: 68%;
+      height: 36%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0));
       pointer-events: none;
     }
 
-    /* 4 Enlarged & Prominent Lower Action Tabs + Tight Scaling When Star Review Expands */
-    .lower-actions-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      padding-top: 2px;
-      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .lower-action-card {
+    /* Row 3: 6 Circular Glossy 3D Mini Icons (42x42px) */
+    .mini-orb {
       position: relative;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-height: 66px;
-      padding: 11px 10px;
-      border-radius: 20px;
-      text-align: left;
-      text-decoration: none;
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
-      box-shadow:
-        0 9px 20px rgba(7, 94, 84, 0.14),
-        inset 0 2px 2px rgba(255, 255, 255, 0.90),
-        inset 0 -5px 10px rgba(0, 0, 0, 0.08);
-      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .lower-action-card:active { transform: scale(0.96); }
-    .la-ico {
-      width: 38px;
-      height: 38px;
-      border-radius: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
-      font-size: 19px;
-      flex-shrink: 0;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.20), inset 0 2px 2px rgba(255, 255, 255, 0.65);
-      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      color: #ffffff;
+      font-size: 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12), inset 0 2px 2px rgba(255, 255, 255, 0.68), inset 0 -3px 6px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
     }
-    .la-title {
+    .mini-orb::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 16%;
+      width: 68%;
+      height: 35%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.60), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    /* Row 4: 2 Clean Pure White Pill Buttons */
+    .home-white-pill {
+      height: 40px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #eceff1;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      color: #111827;
       font-size: 12px;
       font-weight: 800;
-      line-height: 1.2;
-      transition: font-size 0.24s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease;
     }
-    .la-sub {
-      font-size: 9.8px;
-      font-weight: 600;
-      opacity: 0.80;
-      margin-top: 2px;
-      line-height: 1.15;
-      transition: all 0.24s ease;
+    .home-white-pill:active { transform: scale(0.96); }
+    .dark .home-white-pill {
+      background: #24333c;
+      border-color: rgba(255, 255, 255, 0.10);
+      color: #f1f5f9;
     }
 
-    /* COMPACT SCALED-DOWN MODE WHEN STAR REVIEW IS OPEN/EXPANDED */
-    #appShell.review-expanded .lower-actions-grid {
-      gap: 4px !important;
-      transform: scale(0.96);
-      transform-origin: top center;
-    }
-    #appShell.review-expanded .lower-action-card {
-      min-height: 36px !important;
-      padding: 5px 7px !important;
-      border-radius: 13px !important;
-      gap: 6px !important;
-      box-shadow: 0 3px 8px rgba(7, 94, 84, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
-    }
-    #appShell.review-expanded .la-ico {
-      width: 24px !important;
-      height: 24px !important;
-      border-radius: 8px !important;
-      font-size: 13px !important;
-    }
-    #appShell.review-expanded .la-title { font-size: 10.5px !important; }
-    #appShell.review-expanded .la-sub { display: none !important; }
-
-    /* Interactive 3D Golden Star-Rating Widget (Just Above Search Bar) */
+    /* Feedback Bubble & Pure White Pills (ZERO green/pink fills) */
     .star-dock-card {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(243, 250, 243, 0.90));
-      backdrop-filter: blur(20px) saturate(190%);
-      -webkit-backdrop-filter: blur(20px) saturate(190%);
-      border: 1.5px solid rgba(255, 255, 255, 0.98);
-      border-radius: 20px;
-      padding: 9px 11px;
-      box-shadow:
-        0 10px 24px rgba(7, 94, 84, 0.16),
-        inset 0 2px 0 rgba(255, 255, 255, 1),
-        inset 0 -4px 10px rgba(37, 211, 102, 0.08);
-      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #ffffff;
+      border: 1px solid #eceff1;
+      border-radius: 22px 22px 22px 6px;
+      padding: 10px 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
     }
     .dark .star-dock-card {
-      background: linear-gradient(155deg, rgba(32, 44, 51, 0.95), rgba(17, 27, 33, 0.92));
-      border-color: rgba(255, 255, 255, 0.15);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+      background: #1f2c34;
+      border-color: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
     }
+    .fb-white-pill {
+      background: #ffffff;
+      border: 1px solid #e8ecef;
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: #111827;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      transition: transform 0.12s ease;
+    }
+    .fb-white-pill:active { transform: scale(0.96); }
+    .dark .fb-white-pill {
+      background: #24333c;
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #f1f5f9;
+    }
+
     .gold-star-3d {
       font-size: 32px;
       line-height: 1;
@@ -713,168 +348,224 @@
       background: none;
       cursor: pointer;
       padding: 2px 3px;
-      color: #CBD5E1;
-      text-shadow: 0 2px 3px rgba(15, 23, 42, 0.16);
-      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease, filter 0.15s ease;
+      color: #cbd5e1;
+      transition: transform 0.15s ease, color 0.15s ease;
     }
     .dark .gold-star-3d { color: #475569; }
     .gold-star-3d.lit {
-      color: #F59E0B;
-      background: linear-gradient(180deg, #FEF08A 0%, #FACC15 38%, #F59E0B 72%, #D97706 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 6px rgba(245, 158, 11, 0.55));
+      color: #f59e0b;
       transform: scale(1.12);
     }
-    .gold-star-3d:active { transform: scale(1.28); }
     .fb-tag-btn {
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      border: 1px solid rgba(7, 94, 84, 0.20);
-      background: rgba(255, 255, 255, 0.88);
-      color: #064E3B;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      color: #111827;
       transition: all 0.14s ease;
     }
     .dark .fb-tag-btn {
-      background: rgba(30, 41, 59, 0.88);
-      border-color: rgba(255, 255, 255, 0.16);
-      color: #E2F5EC;
+      background: #24333c;
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
     }
     .fb-tag-btn.active {
-      background: linear-gradient(135deg, #075E54, #10B981);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.30);
+      background: #117563;
+      color: #ffffff;
+      border-color: #117563;
     }
 
-    /* =========================================================================
-       FINAL HOME SCREEN VISUAL REFRESH (CLEAN WHATSAPP DOODLE + AIRY LIQUID GLASS)
-    ========================================================================= */
-    html, body { overflow-x: hidden; }
-    #chatThread { overflow-x: hidden; }
-    .wa-glass-wall {
-      background-color: #ebe5dc !important;
-      background-image:
-        radial-gradient(at 15% 12%, rgba(255, 255, 255, 0.38) 0px, transparent 52%),
-        radial-gradient(at 85% 85%, rgba(17, 117, 99, 0.08) 0px, transparent 54%),
-        url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23075E54' stroke-opacity='0.075' stroke-width='1.3'%3E%3Ccircle cx='18' cy='18' r='6'/%3E%3Cpath d='M56 14h14v10H61l-5 4z'/%3E%3Cpath d='M16 64l6-10 6 10z'/%3E%3Crect x='54' y='52' width='13' height='13' rx='3'/%3E%3Cpath d='M38 38a4 4 0 1 1 8 0c0 3-4 6-4 6s-4-3-4-6z'/%3E%3C/g%3E%3C/svg%3E") !important;
-    }
-    .dark .wa-glass-wall {
-      background-color: #0b141a !important;
-      background-image:
-        radial-gradient(at 15% 15%, rgba(0, 168, 132, 0.12) 0px, transparent 50%),
-        radial-gradient(at 85% 85%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
-        url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9EDEF' stroke-opacity='0.05' stroke-width='1.3'%3E%3Ccircle cx='18' cy='18' r='6'/%3E%3Cpath d='M56 14h14v10H61l-5 4z'/%3E%3Cpath d='M16 64l6-10 6 10z'/%3E%3Crect x='54' y='52' width='13' height='13' rx='3'/%3E%3C/g%3E%3C/svg%3E") !important;
-    }
-
-    /* Airy Translucent White Liquid Glass Main Bubble */
-    .main-menu-bubble {
-      background: rgba(255, 255, 255, 0.88) !important;
-      backdrop-filter: blur(20px) saturate(185%) !important;
-      -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
-      box-shadow:
-        0 14px 34px rgba(11, 20, 26, 0.10),
-        0 2px 6px rgba(11, 20, 26, 0.05),
-        inset 0 2px 0 rgba(255, 255, 255, 1) !important;
-      overflow: visible !important;
-    }
-    .dark .main-menu-bubble {
-      background: rgba(32, 44, 51, 0.88) !important;
-      border-color: rgba(255, 255, 255, 0.12) !important;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), inset 0 1.5px 0 rgba(255, 255, 255, 0.10) !important;
-    }
-
-    /* Glossy 3D Liquid Glass Highlights for 3 Top Squircle Tiles, 6 Mini Orbs & Soft Action Pills */
-    .main-menu-bubble .grid-cols-3 > button.glass-tile {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.70)) !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
-      box-shadow:
-        0 10px 22px rgba(11, 20, 26, 0.09),
-        inset 0 2px 1px rgba(255, 255, 255, 1),
-        inset 0 -6px 12px rgba(17, 117, 99, 0.05) !important;
-    }
-    .dark .main-menu-bubble .grid-cols-3 > button.glass-tile {
-      background: linear-gradient(155deg, rgba(38, 52, 60, 0.90), rgba(20, 30, 36, 0.78)) !important;
-      border-color: rgba(255, 255, 255, 0.14) !important;
-    }
-    .main-menu-bubble .grid-cols-3 > button.glass-tile > div:first-child {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 8px 16px rgba(11, 20, 26, 0.20), inset 0 2px 3px rgba(255, 255, 255, 0.75), inset 0 -4px 7px rgba(0, 0, 0, 0.18) !important;
-    }
-    .main-menu-bubble .grid-cols-3 > button.glass-tile > div:first-child::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 14%;
-      width: 72%;
-      height: 38%;
+    /* Quick Chips Above Search Bar — 3 Pure White Rounded Pills */
+    .quick-chip-pill {
+      background: #ffffff;
+      border: 1px solid #eceff1;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0));
-      pointer-events: none;
-    }
-    .main-menu-bubble .grid-cols-6 > button > div:first-child {
-      position: relative;
+      padding: 7px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #111827;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      white-space: nowrap;
       overflow: hidden;
-      border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
-      box-shadow: 0 7px 14px rgba(11, 20, 26, 0.18), inset 0 2px 3px rgba(255, 255, 255, 0.78), inset 0 -4px 6px rgba(0, 0, 0, 0.18) !important;
+      text-overflow: ellipsis;
+      text-align: center;
+      transition: transform 0.12s ease;
     }
-    .main-menu-bubble .grid-cols-6 > button > div:first-child::after {
+    .quick-chip-pill:active { transform: scale(0.96); }
+    .dark .quick-chip-pill {
+      background: #1f2c34;
+      border-color: rgba(255, 255, 255, 0.10);
+      color: #f1f5f9;
+    }
+
+    /* Pure White Search Input Capsule */
+    .wa-input-capsule {
+      background: #ffffff;
+      border: 1px solid #eceff1;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    }
+    .dark .wa-input-capsule {
+      background: #1f2c34;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+    }
+    #chatForm button[type="submit"] {
+      background: linear-gradient(145deg, #34d399 0%, #25d366 48%, #0d9460 100%) !important;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14), inset 0 2px 2px rgba(255, 255, 255, 0.55) !important;
+    }
+
+    /* Pure White Bottom Floating Dock (ZERO greenish tint/glow, exact 4 buttons untouched) */
+    .dock-glass {
+      background: #ffffff;
+      border: 1px solid #eceff1;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+    .dark .dock-glass {
+      background: #1f2c34;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+    #dock {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 8px;
+      width: auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: center;
+      box-sizing: border-box;
+      border-radius: 34px;
+      padding: 6px 8px;
+      z-index: 25;
+    }
+    .dk {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+      width: 100%;
+      height: 68px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #111827;
+      background: none;
+      border: 0;
+      padding: 0;
+      transition: transform 0.12s ease;
+    }
+    .dark .dk { color: #f1f5f9; }
+    .dk:active { transform: scale(0.94); }
+    .dk-orb {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16), inset 0 2.5px 3px rgba(255, 255, 255, 0.75), inset 0 -4px 8px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+    }
+    .dk-orb::after {
       content: "";
       position: absolute;
-      top: 2px;
+      top: 3px;
       left: 16%;
       width: 68%;
-      height: 36%;
+      height: 38%;
       border-radius: 999px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
       pointer-events: none;
     }
-    .lower-action-card {
-      box-shadow:
-        0 10px 22px rgba(11, 20, 26, 0.10),
-        inset 0 2px 2px rgba(255, 255, 255, 0.96),
-        inset 0 -5px 10px rgba(0, 0, 0, 0.06) !important;
+    .dk-blue { background: linear-gradient(145deg, #60a5fa 0%, #2563eb 55%, #1d4ed8 100%); }
+    .dk-green { background: linear-gradient(145deg, #4ade80 0%, #22c55e 55%, #15803d 100%); }
+    .dk-orange { background: linear-gradient(145deg, #fb923c 0%, #f97316 55%, #c2410c 100%); }
+    .dk-emerald { background: linear-gradient(145deg, #34d399 0%, #10b981 55%, #047857 100%); }
+
+    /* Category Drawer — Pure White & Neutral Grey */
+    .cat-drawer-backdrop {
+      position: absolute; inset: 0; z-index: 55;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex; align-items: flex-end;
+    }
+    .cat-drawer-sheet {
+      width: 100%; height: 78%;
+      border-radius: 28px 28px 0 0;
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #ffffff;
+      border-top: 1px solid #eceff1;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+      color: #111827;
+    }
+    .dark .cat-drawer-sheet {
+      background: #142027;
+      border-top-color: rgba(255, 255, 255, 0.12);
+      color: #f1f5f9;
+    }
+    .cat-tab-active {
+      background: #f3f4f6;
+      border-right: 3px solid #117563;
+      color: #117563;
+    }
+    .dark .cat-tab-active {
+      background: #1f2c34;
+      border-right-color: #25d366;
+      color: #6ee7b7;
     }
 
-    /* Horizontal Classifieds Card (~10% wider than inner column grid, zero horizontal scroll) */
-    .main-menu-bubble .cls-warm-wrap {
-      width: min(110%, calc(100vw - 16px)) !important;
-      margin-left: 50% !important;
-      transform: translateX(-50%) !important;
-      box-sizing: border-box !important;
+    /* Full-Screen Overlay Panels (Grow, Report, Staff Desk) — Pure White */
+    .gp {
+      position: absolute; inset: 0; z-index: 60; overflow-y: auto; padding: 16px 16px 32px; color: #111827;
+      background: #ffffff;
     }
+    .dark .gp { color: #f1f5f9; background: #0b141a; }
+    .gi {
+      width: 100%; padding: 9px 12px; border-radius: 14px; font-size: 13.5px; color: #111827;
+      background: #ffffff; border: 1px solid #d1d5db;
+    }
+    .dark .gi { color: #f1f5f9; background: #1f2c34; border-color: rgba(255, 255, 255, 0.14); }
+    .gl { display: block; font-size: 11.5px; font-weight: 800; margin: 9px 0 3px; }
 
-    /* Airy White Frosted 3D Liquid Glass Styling for Bottom Dock & Orbs (Zero Functional Changes) */
-    .dock-glass {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.72)) !important;
-      backdrop-filter: blur(24px) saturate(200%) !important;
-      -webkit-backdrop-filter: blur(24px) saturate(200%) !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
-      box-shadow:
-        0 14px 34px rgba(11, 20, 26, 0.15),
-        0 3px 10px rgba(11, 20, 26, 0.08),
-        inset 0 2px 0 rgba(255, 255, 255, 1),
-        inset 0 -3px 8px rgba(17, 117, 99, 0.05) !important;
+    .star-btn { font-size: 22px; line-height: 1; transition: transform 0.12s, color 0.12s; cursor: pointer; background: none; border: 0; padding: 2px; }
+    .star-btn:active { transform: scale(1.25); }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(6px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .dark .dock-glass {
-      background: linear-gradient(180deg, rgba(32, 44, 51, 0.92), rgba(17, 27, 33, 0.84)) !important;
-      border-color: rgba(255, 255, 255, 0.16) !important;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.14) !important;
+    .msg-pop { animation: popIn 0.2s ease-out forwards; }
+    @keyframes dotPulse {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+      30% { transform: translateY(-3px); opacity: 1; }
     }
+    .t-dot-1 { animation: dotPulse 0.9s infinite 0s; }
+    .t-dot-2 { animation: dotPulse 0.9s infinite 0.15s; }
+    .t-dot-3 { animation: dotPulse 0.9s infinite 0.3s; }
+    @keyframes badgePop { 0% { transform: scale(1); } 45% { transform: scale(1.2); } 100% { transform: scale(1); } }
+    .rating-flash { animation: badgePop 0.35s ease; }
+
+    .sap .lf { transform-box: fill-box; transform-origin: bottom center; animation: sprout 3.6s ease-in-out infinite; }
+    .sap .l2 { animation-delay: 0.5s; }
+    @keyframes sprout { 0%, 100% { transform: scale(0.84) rotate(-4deg); } 50% { transform: scale(1) rotate(3deg); } }
+    @media (prefers-reduced-motion: reduce) { .sap .lf { animation: none; } }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 
-<body class="font-sans bg-slate-950 text-slate-900 dark:text-slate-100 min-h-[100dvh] flex items-center justify-center sm:p-4 overflow-hidden select-none">
+<body class="font-sans bg-white dark:bg-[#0b141a] text-slate-900 dark:text-slate-100 min-h-[100dvh] flex items-center justify-center sm:p-4 overflow-hidden select-none">
 
   <!-- =========================================================================
        WHATSAPP × iPHONE LIQUID GLASS PHONE SHELL
   ========================================================================= -->
-  <div id="appShell" class="wa-glass-wall relative w-full sm:max-w-[436px] h-[100dvh] sm:h-[92dvh] sm:max-h-[865px] flex flex-col sm:rounded-[34px] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.5)] sm:border sm:border-white/20">
+  <div id="appShell" class="wa-glass-wall relative w-full sm:max-w-[436px] h-[100dvh] sm:h-[92dvh] sm:max-h-[865px] flex flex-col sm:rounded-[34px] overflow-hidden shadow-[0_8px_28px_rgba(0,0,0,0.08)] sm:border sm:border-[#eceff1] dark:sm:border-white/15">
 
     <!-- 1. AUTHENTIC WHATSAPP TEAL HEADER (WITH CUSTOM TRADEMARK MASCOT DP) -->
     <header class="wa-header-glass text-white px-2 py-2 flex items-center justify-between gap-1 z-20 shrink-0">
@@ -937,11 +628,17 @@
       <!-- Date Pill + WhatsApp Chat Bubbles render here -->
     </main>
 
-    <!-- 4. FLOATING WHATSAPP × LIQUID GLASS INPUT BAR + STAR REVIEW DOCK + 3D BOTTOM DOCK -->
-    <div class="pointer-events-none absolute bottom-0 inset-x-0 z-20 px-2.5 pb-[98px] pt-3 bg-gradient-to-t from-[#ebe5dc] via-[#ebe5dc]/90 to-transparent dark:from-[#0b141a] dark:via-[#0b141a]/88">
-      <!-- Interactive 5-Star Feedback Widget (Just Above Search Bar) -->
+    <!-- 4. PURE WHITE BOTTOM BAR: FEEDBACK BUBBLE + 3 QUICK CHIPS + SEARCH BAR + WHITE DOCK -->
+    <div class="pointer-events-none absolute bottom-0 inset-x-0 z-20 px-2.5 pb-[90px] pt-2 bg-[#f8f9fa] dark:bg-[#0b141a]">
+      <!-- Feedback Bubble (Pure White Pills Only) -->
       <div id="starReviewDock" class="pointer-events-auto mb-2 hidden"></div>
-      <!-- Authentic WhatsApp Capsule + Round Green Send Button -->
+      <!-- 3 Pure White Quick-Chip Pills Above Search Bar -->
+      <div id="homeQuickChips" class="pointer-events-auto grid grid-cols-3 gap-1.5 mb-2">
+        <button type="button" onclick="selectServiceCategory('shadi')" class="quick-chip-pill">💍 शादी ऑफर</button>
+        <button type="button" onclick="openGrow()" class="quick-chip-pill">🌱 अपना बिज़नेस जोड़ें</button>
+        <button type="button" onclick="shareMeraCity()" class="quick-chip-pill">📤 शेयर करें</button>
+      </div>
+      <!-- Pure White Search Pill + Glossy Green Send Button -->
       <form id="chatForm" onsubmit="handleUserSubmit(event)" class="pointer-events-auto flex items-center gap-2">
         <div class="flex-1 wa-input-capsule rounded-full px-3.5 py-2 flex items-center gap-2">
           <input
@@ -1011,11 +708,13 @@
           <button onclick="toggleOwnerModal(false)" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xl leading-none">&times;</button>
         </div>
 
-        <!-- PWA Standalone Install Item inside ⋮ Menu -->
-        <button type="button" onclick="triggerPwaInstall()" class="w-full px-4 py-2.5 bg-emerald-50/95 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border-b border-emerald-200/80 dark:border-emerald-800/80 text-left text-[12.5px] font-extrabold text-[#117563] dark:text-emerald-300 flex items-center justify-between active:scale-[0.99] transition shrink-0">
-          <span>📲 ऐप इंस्टॉल करें (फ़ुल-स्क्रीन)</span>
-          <span class="text-[11px] opacity-80">→</span>
-        </button>
+        <!-- Quick Actions inside ⋮ Menu (Report, Staff Desk, WhatsApp Contact, Full-Screen Install) -->
+        <div class="grid grid-cols-2 gap-1.5 p-2.5 bg-[#f8f9fa] dark:bg-slate-800/80 border-b border-[#eceff1] dark:border-slate-700 shrink-0">
+          <button type="button" onclick="toggleOwnerModal(false); openCentralReportPanel();" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#eceff1] dark:border-slate-700 text-left text-[11.5px] font-extrabold text-slate-900 dark:text-slate-100 shadow-2xs active:scale-95 transition">🚨 रिपोर्ट करें</button>
+          <button type="button" onclick="toggleOwnerModal(false); openStaffDeskModal();" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#eceff1] dark:border-slate-700 text-left text-[11.5px] font-extrabold text-slate-900 dark:text-slate-100 shadow-2xs active:scale-95 transition">🩸 ब्लड डोनर अपडेट (Staff Desk)</button>
+          <a target="_blank" rel="noopener noreferrer" href="https://wa.me/919044201881?text=Hi" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#eceff1] dark:border-slate-700 text-left text-[11.5px] font-extrabold text-slate-900 dark:text-slate-100 shadow-2xs active:scale-95 transition block">💬 संपर्क करें (WhatsApp)</a>
+          <button type="button" onclick="triggerPwaInstall()" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#eceff1] dark:border-slate-700 text-left text-[11.5px] font-extrabold text-[#117563] dark:text-emerald-300 shadow-2xs active:scale-95 transition">📲 ऐप इंस्टॉल करें (फ़ुल-स्क्रीन)</button>
+        </div>
 
         <!-- Tabs -->
         <div class="flex border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-bold shrink-0">
@@ -1207,7 +906,7 @@
     const DEFAULT_CONFIG = {
       cityName: 'देवरिया',
       brandMark: '🤗📍', // टेक्स्ट मैसेज में हग + लोकेशन पिन ट्रेडमार्क कॉम्बो (क्योंकि WhatsApp टेक्स्ट में केवल मानक यूनिकोड इमोजी चलते हैं)
-      botPhone: '919140291472', // ⋮ पैनल → सेटिंग में अपना असली मेरा देवरिया नंबर डालें
+      botPhone: '919044201881', // ⋮ पैनल → सेटिंग में अपना असली मेरा देवरिया नंबर डालें
       siteDomain: 'meradeoria.in',
       sheetCsvUrl: '',
       shopFormUrl: '',
@@ -8360,7 +8059,7 @@
     let cityConfig = { ...DEFAULT_CONFIG, ...loadJSON(STORAGE_KEYS.CONFIG, DEFAULT_CONFIG) };
     if (!cityConfig.brandMark || cityConfig.brandMark === '🔰') cityConfig.brandMark = DEFAULT_CONFIG.brandMark;
     if (String(cityConfig.botPhone || '').replace(/\D/g, '') === '919838000000') cityConfig.botPhone = DEFAULT_CONFIG.botPhone;
-    if (localStorage.getItem('mera_deoria_v4_bot_ver') !== 'v2') { cityConfig.botPhone = DEFAULT_CONFIG.botPhone; saveJSON(STORAGE_KEYS.CONFIG, cityConfig); try { localStorage.setItem('mera_deoria_v4_bot_ver', 'v2'); } catch (e) {} }
+    if (localStorage.getItem('mera_deoria_v4_bot_ver') !== 'v3') { cityConfig.botPhone = DEFAULT_CONFIG.botPhone; saveJSON(STORAGE_KEYS.CONFIG, cityConfig); try { localStorage.setItem('mera_deoria_v4_bot_ver', 'v3'); } catch (e) {} }
 
     let vendors = loadJSON(STORAGE_KEYS.VENDORS, REAL_DEORIA_VENDORS);
     const savedDataVersion = localStorage.getItem(STORAGE_KEYS.DATA_VERSION);
@@ -8683,7 +8382,7 @@
       const d = String(cityConfig.botPhone || '').replace(/\D/g, '');
       if (d.length === 12 && d.startsWith('91')) return d;
       if (d.length === 10) return '91' + d;
-      return '919140291472';
+      return '919044201881';
     }
 
     function getClickableBotPhone() { return `+${getCleanBotPhoneDigits()}`; }
@@ -8698,7 +8397,7 @@
 
     function buildSmartProviderMessage(vendor, subCtx = '') {
       const bizName = (vendor && vendor.name ? vendor.name : '').trim();
-      return `नमस्ते ${bizName}, मैंने आपका नंबर मेरा देवरिया पर देखा — मुझे जानकारी चाहिए थी।\n\n👉 देवरिया की मुफ़्त लिस्टिंग देखें व नंबर सेव करें:\n${APP_CHAT_GATE_URL}`;
+      return `नमस्ते ${bizName}, मैंने आपका नंबर मेरा देवरिया पर देखा — मुझे जानकारी चाहिए थी।\n\n👇 देवरिया की मुफ़्त लिस्टिंग देखें व नंबर सेव करें:\n${APP_CHAT_GATE_URL}`;
     }
 
     function buildOlxBuyerMessage(item) {
@@ -8936,121 +8635,87 @@
     function buildMainMenu() {
       const wrap = document.createElement('div');
       wrap.dataset.mainMenu = '1';
-      wrap.className = 'mt-2 space-y-2 w-full box-border';
-      const byId = Object.fromEntries(CITY_CATEGORIES.map(c => [c.id, c]));
+      wrap.className = 'mt-1 space-y-3 w-full box-border';
       const cnt = id => vendors.filter(v => v.category === id).length;
-      const mk = (cls, html, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html; b.onclick = fn; return b; };
+      const mk = (cls, htmlStr, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = htmlStr; b.onclick = fn; return b; };
 
-      // Tier 1: Clean Emergency Desk (Blood & Ambulance)
+      // ROW 1 — 3 Clean Pure White Squircle Cards (डॉक्टर, शादी, रेस्टोरेंट)
+      const row1 = document.createElement('div');
+      row1.className = 'grid grid-cols-3 gap-[10px] w-full box-border';
+      const pillars = [
+        {
+          id: 'doctor',
+          label: 'डॉक्टर',
+          orbCls: 'sq-blue',
+          svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v5a5 5 0 0010 0V4"/><path d="M3.5 4H6.5M13.5 4H16.5"/><path d="M10 14v3a4 4 0 008 0v-2.5"/><circle cx="18" cy="12" r="2.2" fill="#fff" stroke="none"/></svg>'
+        },
+        {
+          id: 'shadi',
+          label: 'शादी',
+          orbCls: 'sq-pink',
+          svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5L12 2l2.5 2.5L12 7 9.5 4.5z" fill="#fff"/><circle cx="12" cy="14" r="6.5"/></svg>'
+        },
+        {
+          id: 'restaurant',
+          label: 'रेस्टोरेंट',
+          orbCls: 'sq-orange',
+          svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v7a2.5 2.5 0 005 0V3M7.5 3v18"/><path d="M16 3v18M16 3c2.5 0 3.5 2.2 3.5 5.5S18.5 13 16 13"/></svg>'
+        }
+      ];
+      pillars.forEach(p => {
+        row1.appendChild(mk(
+          'home-sq-card',
+          `<span class="sq-orb ${p.orbCls}">${p.svg}</span>
+           <div class="font-extrabold text-[13px] leading-tight text-center text-slate-900 dark:text-white">${p.label}</div>
+           <div data-pillar-cnt="${p.id}" class="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400">${cnt(p.id)} विकल्प</div>`,
+          () => selectServiceCategory(p.id)
+        ));
+      });
+      wrap.appendChild(row1);
+
+      // ROW 2 — SINGLE Clean PURE WHITE Horizontal Classifieds Card (~10% wider visual emphasis)
       wrap.appendChild(mk(
-        'relative overflow-hidden w-full text-left px-3.5 py-3.5 rounded-3xl bg-gradient-to-br from-rose-600 to-red-700 text-white shadow-lg border border-white/30 active:scale-[0.97] transition flex items-center gap-3',
-        `<div class="absolute inset-x-0 top-0 h-1/2 bg-white/15 pointer-events-none"></div>
-         <div class="relative w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-2xl shrink-0">🚑</div>
-         <div class="relative">
-           <div class="font-extrabold text-[15.5px] leading-tight">आपातकालीन • ब्लड एवं एम्बुलेंस</div>
-           <div class="text-[11px] opacity-95">108 / 102 / 112 • एम्बुलेंस • ब्लड सेंटर व डोनर</div>
+        'home-cls-card',
+        `<span class="cls-gold-orb">
+           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+             <path d="M11.6 3.5H5.8A2.3 2.3 0 003.5 5.8v5.8c0 .62.25 1.21.68 1.64l6.8 6.8a2.3 2.3 0 003.25 0l5.8-5.8a2.3 2.3 0 000-3.25l-6.8-6.8a2.3 2.3 0 00-1.63-.69z" fill="#ffffff"/>
+             <circle cx="8.2" cy="8.2" r="1.8" fill="#d97706"/>
+           </svg>
+         </span>
+         <div class="min-w-0 flex-1">
+           <div class="font-extrabold text-[15px] text-slate-900 dark:text-white leading-tight">क्लासीफाइड</div>
+           <div class="text-[11px] font-medium text-slate-500 dark:text-slate-300 mt-0.5 truncate">वर-वधू • शादी ऑफर • किराया • नौकरी • बिक्री</div>
          </div>`,
-        () => openEmergencyHub()
+        () => openClassifieds('all')
       ));
 
-      // Tier 2: 3 High-Priority Local Pillars
-      const big = document.createElement('div');
-      big.className = 'grid grid-cols-3 gap-2 w-full box-border';
-      ['doctor', 'shadi', 'restaurant'].forEach(id => {
-        const c = byId[id];
-        big.appendChild(mk(
-          'glass-tile rounded-3xl py-3 px-1 flex flex-col items-center gap-1.5 min-w-0 active:scale-95 transition',
-          `<div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${c.grad} text-white flex items-center justify-center text-xl">${c.icon}</div>
-           <div class="font-extrabold text-[12px] leading-tight text-center text-slate-900 dark:text-white">${c.title.split(' /')[0]}</div>
-           <div data-pillar-cnt="${id}" class="text-[10px] text-slate-500 dark:text-slate-400">${cnt(id)} विकल्प</div>`,
-          () => selectServiceCategory(id)
-        ));
-      });
-      wrap.appendChild(big);
-
-      // Tier 3: Warm Container with 5 SEPARATE Darker Warm Amber-Orange 3D Classified Tiles
-      const clsWrap = document.createElement('div');
-      clsWrap.className = 'cls-warm-wrap w-full box-border space-y-2';
-      const clsHdr = document.createElement('div');
-      clsHdr.className = 'flex items-center justify-between px-1';
-      clsHdr.innerHTML = `
-        <span class="font-extrabold text-[12.5px] text-[#BF360C] dark:text-amber-200">🏷️ क्लासीफाइड • 5 विभाग</span>
-        <button type="button" id="btnAllCls" class="text-[10.5px] font-extrabold text-[#E65100] dark:text-amber-300 underline">सभी देखें →</button>`;
-      clsHdr.querySelector('#btnAllCls').onclick = () => openClassifieds('all');
-      clsWrap.appendChild(clsHdr);
-
-      const clsGrid = document.createElement('div');
-      clsGrid.className = 'grid grid-cols-5 gap-1.5 w-full box-border';
-      const clsFive = [
-        { key: 'varvadhu', icon: '💍', label: 'वर-वधू' },
-        { key: 'buy_ad',   icon: '🛍️', label: 'खरीदें' },
-        { key: 'sale',     icon: '🏷️', label: 'बेचें' },
-        { key: 'rent',     icon: '🏠', label: 'किराया' },
-        { key: 'job',      icon: '💼', label: 'नौकरी' }
+      // ROW 3 — 6 Circular Glossy 3D Mini Icons (42x42px equal grid)
+      const row3 = document.createElement('div');
+      row3.className = 'grid grid-cols-6 gap-1 pt-0.5 w-full box-border';
+      const miniItems = [
+        { id: 'travel',  label: 'कार/बस',  icon: '🚗', bg: 'linear-gradient(145deg,#60a5fa,#2563eb)' },
+        { id: 'parlour', label: 'पार्लर',   icon: '💇', bg: 'linear-gradient(145deg,#c084fc,#9333ea)' },
+        { id: 'buy',     label: 'मिठाई',    icon: '🍰', bg: 'linear-gradient(145deg,#34d399,#059669)' },
+        { id: 'repair',  label: 'रिपेयर',   icon: '🔧', bg: 'linear-gradient(145deg,#64748b,#334155)' },
+        { id: 'medical', label: 'मेडिकल',  icon: '💊', bg: 'linear-gradient(145deg,#2dd4bf,#0d9488)' },
+        { id: 'csc',     label: 'CSC',      icon: '🏛️', bg: 'linear-gradient(145deg,#fbbf24,#d97706)' }
       ];
-      clsFive.forEach(item => {
-        clsGrid.appendChild(mk(
-          'cls-3d-tile min-w-0',
-          `<span class="cls-3d-icon">${item.icon}</span>
-           <span class="text-[10.5px] font-extrabold leading-tight text-center truncate w-full">${item.label}</span>`,
-          () => openClassifieds(item.key)
-        ));
-      });
-      clsWrap.appendChild(clsGrid);
-      wrap.appendChild(clsWrap);
-
-      // Tier 4: 6 Everyday Utility Orbs
-      const small = document.createElement('div');
-      small.className = 'grid grid-cols-6 gap-1 pt-0.5 w-full box-border';
-      const lbl = { travel: 'कार/बस', parlour: 'पार्लर', buy: 'मिठाई', repair: 'रिपेयर', medical: 'मेडिकल', csc: 'CSC' };
-      Object.keys(lbl).forEach(id => {
-        const c = byId[id];
-        small.appendChild(mk(
+      miniItems.forEach(m => {
+        row3.appendChild(mk(
           'flex flex-col items-center gap-1 min-w-0 active:scale-90 transition',
-          `<div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br ${c.grad} text-white flex items-center justify-center text-base sm:text-lg shadow-sm border border-white/40">${c.icon}</div>
-           <div class="text-[9.5px] sm:text-[10px] font-bold leading-tight text-center truncate w-full text-slate-800 dark:text-slate-200">${lbl[id]}</div>`,
-          () => selectServiceCategory(id)
+          `<span class="mini-orb" style="background:${m.bg};">${m.icon}</span>
+           <span class="text-[10px] font-bold leading-tight text-center truncate w-full text-slate-800 dark:text-slate-200">${m.label}</span>`,
+          () => selectServiceCategory(m.id)
         ));
       });
-      wrap.appendChild(small);
+      wrap.appendChild(row3);
 
-      // Tier 5: 4 ENLARGED & PROMINENT LOWER ACTION TABS (auto-scale down smoothly when Star Review expands)
-      const lowerActions = document.createElement('div');
-      lowerActions.id = 'lowerActionTabs';
-      lowerActions.className = 'lower-actions-grid w-full box-border';
-      lowerActions.innerHTML = `
-        <button type="button" id="laAddShop" class="lower-action-card" style="background:linear-gradient(145deg,#ECFDF5,#D1FAE5);color:#064E3B;">
-          <span class="la-ico" style="background:linear-gradient(145deg,#10B981,#075E54);">🏪</span>
-          <span class="min-w-0 flex-1">
-            <div class="la-title">दुकान / सेवा जोड़ें</div>
-            <div class="la-sub">मुफ़्त लिस्टिंग व बायोडाटा</div>
-          </span>
-        </button>
-        <button type="button" id="laReport" class="lower-action-card" style="background:linear-gradient(145deg,#FFF7ED,#FFEDD5);color:#9A3412;">
-          <span class="la-ico" style="background:linear-gradient(145deg,#FB923C,#EA580C);">🚨</span>
-          <span class="min-w-0 flex-1">
-            <div class="la-title">रिपोर्ट करें</div>
-            <div class="la-sub">गलत नंबर / फ़्रॉड शिकायत</div>
-          </span>
-        </button>
-        <a id="laContactWa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${getCleanBotPhoneDigits()}?text=Hi" class="lower-action-card" style="background:linear-gradient(145deg,#E8F5E9,#C8E6C9);color:#064E3B;">
-          <span class="la-ico" style="background:linear-gradient(145deg,#43E682,#128C7E);">${SVG_ICONS.whatsapp}</span>
-          <span class="min-w-0 flex-1">
-            <div class="la-title">संपर्क करें</div>
-            <div class="la-sub">सीधा WhatsApp सपोर्ट</div>
-          </span>
-        </a>
-        <button type="button" id="laStaffDesk" class="lower-action-card" style="background:linear-gradient(145deg,#FFF1F2,#FFE4E6);color:#881337;">
-          <span class="la-ico" style="background:linear-gradient(145deg,#FB7185,#BE123C);">🩸</span>
-          <span class="min-w-0 flex-1">
-            <div class="la-title">ब्लड डोनर अपडेट</div>
-            <div class="la-sub">Staff Desk • PIN एंट्री</div>
-          </span>
-        </button>`;
-      lowerActions.querySelector('#laAddShop').onclick = () => openGrow('shop');
-      lowerActions.querySelector('#laReport').onclick = () => openCentralReportPanel();
-      lowerActions.querySelector('#laStaffDesk').onclick = () => openStaffDeskModal();
-      wrap.appendChild(lowerActions);
+      // ROW 4 — ONLY 2 Clean Pure White Pill Buttons
+      const row4 = document.createElement('div');
+      row4.className = 'grid grid-cols-2 gap-[10px] pt-0.5 w-full box-border';
+      row4.appendChild(mk('home-white-pill', '<span>🏪 दुकान जोड़ें</span>', () => openGrow()));
+      row4.appendChild(mk('home-white-pill', '<span>📤 शेयर करें</span>', () => shareMeraCity()));
+      wrap.appendChild(row4);
 
       return wrap;
     }
@@ -9646,7 +9311,7 @@
             <button type="button" id="catDrawerClose" aria-label="बंद करें" class="w-9 h-9 rounded-full glass-tile text-lg flex items-center justify-center">✕</button>
           </div>
           <div class="flex flex-1 min-h-0 overflow-hidden">
-            <div id="catDrawerTabs" class="w-[39%] border-r border-slate-200/70 dark:border-white/10 overflow-y-auto no-scrollbar py-1.5 bg-white/45 dark:bg-slate-900/40"></div>
+            <div id="catDrawerTabs" class="w-[39%] border-r border-slate-200/70 dark:border-white/10 overflow-y-auto no-scrollbar py-1.5 bg-[#f8f9fa] dark:bg-slate-900/60"></div>
             <div id="catDrawerPane" class="w-[61%] overflow-y-auto p-3 space-y-3"></div>
           </div>
         </div>`;
@@ -10323,7 +9988,7 @@
           </div>
           <div class="mt-4 rounded-3xl p-3.5 bg-green-50/95 dark:bg-emerald-950/50 border border-green-200/90 dark:border-emerald-800/70 space-y-2">
             <div class="text-[12px] font-extrabold text-emerald-900 dark:text-emerald-200">सीधे हमारी टीम से जुड़ें</div>
-            <a target="_blank" rel="noopener noreferrer" href="https://wa.me/919140291472?text=Hi" class="w-full py-2.5 px-3.5 rounded-2xl bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white font-extrabold text-[13.5px] shadow-md flex items-center justify-center gap-2.5 active:scale-95 transition">
+            <a target="_blank" rel="noopener noreferrer" href="https://wa.me/919044201881?text=Hi" class="w-full py-2.5 px-3.5 rounded-2xl bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white font-extrabold text-[13.5px] shadow-md flex items-center justify-center gap-2.5 active:scale-95 transition">
               <img src="${logoSrc}" alt="मेरा देवरिया" class="w-8 h-8 rounded-full bg-white p-[1px] object-contain shadow-xs shrink-0" />
               <span class="text-xl leading-none">🤝</span>
               <span>हमसे जुड़ें • WhatsApp करें</span>
@@ -10655,10 +10320,10 @@
                   <div class="text-[20px] font-black text-[#075E54] dark:text-wa-green">${escapeHTML(code)}</div>
                 </div>
                 <div><b>1)</b> नीचे बटन से WhatsApp पर <b>Verify ${escapeHTML(code)}</b> भेजें।</div>
-                <div><b>2)</b> हमारे नंबर <b>+91 91402 91472</b> को फ़ोन में सेव रखें ताकि आपात सूचना पहुँच सके।</div>
+                <div><b>2)</b> हमारे नंबर <b>+91 90442 01881</b> को फ़ोन में सेव रखें ताकि आपात सूचना पहुँच सके।</div>
               </div>
               <a target="_blank" rel="noopener noreferrer" href="${waBot(`Verify ${code}`)}" class="w-full mt-3 py-3 px-4 rounded-2xl bg-[#25D366] text-slate-950 font-extrabold text-[13.5px] shadow-md flex items-center justify-center gap-2 active:scale-95 transition">${SVG_ICONS.whatsapp}<span>WhatsApp पर Verify ${escapeHTML(code)} भेजें</span></a>
-              <a href="mera-deoria.vcf" download="mera-deoria.vcf" class="w-full mt-2 py-2.5 px-4 rounded-2xl bg-[#075E54] text-white font-extrabold text-[12.5px] flex items-center justify-center gap-2 active:scale-95 transition">📥 +91 91402 91472 सेव करें (.vcf)</a>
+              <a href="mera-deoria.vcf" download="mera-deoria.vcf" class="w-full mt-2 py-2.5 px-4 rounded-2xl bg-[#075E54] text-white font-extrabold text-[12.5px] flex items-center justify-center gap-2 active:scale-95 transition">📥 +91 90442 01881 सेव करें (.vcf)</a>
               <button type="button" id="emDoneClose" class="w-full mt-2 py-2 text-[12px] font-bold opacity-80">बंद करें</button>`;
             el.querySelector('#emX').onclick = close;
             el.querySelector('#emDoneClose').onclick = close;
@@ -11212,7 +10877,7 @@
     function restartChat() { startConversation(); }
 
     function shareMeraCity() {
-      const msg = "अपने देवरिया का बड़ा काम का नंबर है — सेव करके रख लें, कभी भी काम आ सकता है 😊\n\nडॉक्टर/मेडिकल, लाइट-प्लंबर, मैकेनिक, दुकानें, नौकरी या शादी बायोडाटा — सब एक ही जगह, बिल्कुल फ्री\n\n📌 *Mera Deoria - मेरा देवरिया*\n📞 +91 91402 91472\n\n👇 1-क्लिक में सेव करें:\nhttps://meradeoria007.github.io/mera-deoria/chat.html";
+      const msg = "अपने देवरिया का बड़ा काम का नंबर है — सेव करके रख लें, कभी भी काम आ सकता है 😊\n\nडॉक्टर/मेडिकल, लाइट-प्लंबर, मैकेनिक, दुकानें, नौकरी या शादी बायोडाटा — सब एक ही जगह, बिल्कुल फ्री\n\n📌 *Mera Deoria - मेरा देवरिया*\n📞 +91 90442 01881\n\n👇 1-क्लिक में सेव करें:\nhttps://meradeoria007.github.io/mera-deoria/chat.html";
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
@@ -11755,10 +11420,10 @@
               </div>
               <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">${escapeHTML(timeStr)}</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" id="fbBtnGood" class="flex-1 py-1.5 px-2.5 rounded-xl bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white font-extrabold text-[11.5px] shadow-xs active:scale-95 transition">👍 बढ़िया</button>
-              <button type="button" id="fbBtnBad" class="flex-1 py-1.5 px-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 font-extrabold text-[11.5px] active:scale-95 transition">👎 ठीक नहीं</button>
-              <button type="button" id="fbBtnLater" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-[11px] active:scale-95 transition">बाद में</button>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" id="fbBtnGood" class="fb-white-pill">👍 बढ़िया</button>
+              <button type="button" id="fbBtnBad" class="fb-white-pill">👎 ठीक नहीं</button>
+              <button type="button" id="fbBtnLater" class="fb-white-pill">बाद में</button>
             </div>
           </div>`;
 
