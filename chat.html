@@ -8,12 +8,14 @@
   <meta property="og:title" content="नंबर सेव करें: Mera Deoria (+91 90442 01881)" />
   <meta property="og:description" content="अपने देवरिया का काम का नंबर (+91 90442 01881) — डॉक्टर, प्लंबर, मैकेनिक, दुकानें, नौकरी और शादी बायोडाटा एक ही जगह, बिल्कुल मुफ़्त।" />
   <meta property="og:url" content="https://meradeoria007.github.io/mera-deoria/chat.html" />
-  <meta property="og:image" content="https://meradeoria007.github.io/mera-deoria/og-card.png" />
+  <meta property="og:image" content="https://meradeoria007.github.io/mera-deoria/og-card-90442.png?v=20261220" />
+  <meta property="og:image:secure_url" content="https://meradeoria007.github.io/mera-deoria/og-card-90442.png?v=20261220" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="मेरा देवरिया लोकल डायरेक्टरी" />
+  <meta property="og:image:alt" content="मेरा देवरिया लोकल डायरेक्टरी (+91 90442 01881)" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://meradeoria007.github.io/mera-deoria/og-card-90442.png?v=20261220" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#117563" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -340,6 +342,56 @@
       .fear-card, .live-dot { animation: none; }
     }
   </style>
+  <script>
+    (function() {
+      var devToastMsg = '';
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var devParam = sp.get('dev');
+        if (devParam === '1') {
+          localStorage.setItem('md_is_dev', '1');
+          devToastMsg = 'Dev mode ON: tracking paused';
+        } else if (devParam === '0') {
+          localStorage.removeItem('md_is_dev');
+          devToastMsg = 'Tracking resumed';
+        }
+        if (devToastMsg) {
+          document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+              if (typeof window.showToast === 'function') {
+                window.showToast(devToastMsg);
+              } else {
+                var t = document.createElement('div');
+                t.textContent = devToastMsg;
+                t.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111827;color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;z-index:99999;box-shadow:0 8px 20px rgba(0,0,0,0.22);';
+                document.body.appendChild(t);
+                setTimeout(function() { if (t.parentNode) t.parentNode.removeChild(t); }, 2600);
+              }
+            }, 250);
+          });
+        }
+        window.mdTrack = function(name, params) {
+          try {
+            if (localStorage.getItem('md_is_dev') !== '1' && typeof window.gtag === 'function') {
+              window.gtag('event', name, params || {});
+            }
+          } catch (e) {}
+        };
+        if (localStorage.getItem('md_is_dev') !== '1') {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function(){ window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', 'G-C7995T3E84');
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-C7995T3E84';
+          document.head.appendChild(s);
+        }
+      } catch (e) {
+        window.mdTrack = function() {};
+      }
+    })();
+  </script>
 </head>
 <body>
   <main class="phone-card">
@@ -409,7 +461,7 @@
   <script>
     const PHONE_RAW = '919044201881';
     const PHONE_FMT = '+91 90442 01881';
-    const SHARE_TEXT = "अपने देवरिया का बड़ा काम का नंबर है — सेव करके रख लें, कभी भी काम आ सकता है 😊\n\nडॉक्टर/मेडिकल, लाइट-प्लंबर, मैकेनिक, दुकानें, नौकरी या शादी बायोडाटा — सब एक ही जगह, बिल्कुल फ्री\n\n📌 *Mera Deoria - मेरा देवरिया*\n📞 +91 90442 01881\n\n👇 1-क्लिक में सेव करें:\nhttps://meradeoria007.github.io/mera-deoria/chat.html";
+    const SHARE_TEXT = "अपने देवरिया का बड़ा काम का नंबर है — सेव करके रख लें, कभी भी काम आ सकता है 😊\n\nडॉक्टर/मेडिकल, लाइट-प्लंबर, मैकेनिक, दुकानें, नौकरी या शादी बायोडाटा — सब एक ही जगह, बिल्कुल फ्री\n\n📌 *Mera Deoria - मेरा देवरिया*\n📞 +91 90442 01881\n\n👇 1-क्लिक में सेव करें:\nhttps://meradeoria007.github.io/mera-deoria/chat.html?v=90442";
 
     const CRISIS_MOMENTS = [
       'रात 2:14 — बच्चे को तेज़ बुख़ार है — कौन-सा डॉक्टर अभी खुला है?',
@@ -506,6 +558,17 @@
         }
       }
       window.open('https://wa.me/?text=' + encodeURIComponent(SHARE_TEXT), '_blank', 'noopener,noreferrer');
+    });
+
+    // Privacy-safe GA4 event delegation (zero personal data)
+    document.addEventListener('click', (e) => {
+      const target = e.target && e.target.closest ? e.target.closest('a, button') : null;
+      if (!target || typeof window.mdTrack !== 'function') return;
+      if (target.id === 'saveVcfHero' || target.id === 'saveVcfMini') window.mdTrack('save_vcf_click');
+      else if (target.classList.contains('band-green')) window.mdTrack('open_app_click');
+      else if (target.id === 'copyNumBtn') window.mdTrack('copy_number_click');
+      else if (target.id === 'shareCardBtn') window.mdTrack('share_click');
+      else if (target.tagName === 'A' && /wa\.me\/919044201881/i.test(target.getAttribute('href') || '')) window.mdTrack('whatsapp_hi_click');
     });
   </script>
 </body>

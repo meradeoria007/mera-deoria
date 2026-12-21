@@ -5,15 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="मेरा देवरिया • Mera Deoria" />
-  <meta property="og:title" content="मेरा देवरिया" />
+  <meta property="og:title" content="मेरा देवरिया (+91 90442 01881)" />
   <meta property="og:description" content="डॉक्टर, शादी, रेस्टोरेंट, रिपेयर, मेडिकल और 670+ सेवाएँ — सीधे WhatsApp (+91 90442 01881) पर संपर्क करें" />
   <meta property="og:url" content="https://meradeoria007.github.io/mera-deoria/" />
-  <meta property="og:image" content="https://meradeoria007.github.io/mera-deoria/og-card.png" />
+  <meta property="og:image" content="https://meradeoria007.github.io/mera-deoria/og-card-90442.png?v=20261220" />
+  <meta property="og:image:secure_url" content="https://meradeoria007.github.io/mera-deoria/og-card-90442.png?v=20261220" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="मेरा देवरिया लोकल डायरेक्टरी" />
+  <meta property="og:image:alt" content="मेरा देवरिया लोकल डायरेक्टरी (+91 90442 01881)" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://meradeoria007.github.io/mera-deoria/og-card-90442.png?v=20261220" />
   <link rel="icon" type="image/png" href="logo-512.png" />
   <link rel="apple-touch-icon" href="logo-512.png" />
   <title>मेरा देवरिया</title>
@@ -649,6 +651,56 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <script>
+    (function() {
+      var devToastMsg = '';
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var devParam = sp.get('dev');
+        if (devParam === '1') {
+          localStorage.setItem('md_is_dev', '1');
+          devToastMsg = 'Dev mode ON: tracking paused';
+        } else if (devParam === '0') {
+          localStorage.removeItem('md_is_dev');
+          devToastMsg = 'Tracking resumed';
+        }
+        if (devToastMsg) {
+          document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+              if (typeof window.showToast === 'function') {
+                window.showToast(devToastMsg);
+              } else {
+                var t = document.createElement('div');
+                t.textContent = devToastMsg;
+                t.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111827;color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;z-index:99999;box-shadow:0 8px 20px rgba(0,0,0,0.22);';
+                document.body.appendChild(t);
+                setTimeout(function() { if (t.parentNode) t.parentNode.removeChild(t); }, 2600);
+              }
+            }, 350);
+          });
+        }
+        window.mdTrack = function(name, params) {
+          try {
+            if (localStorage.getItem('md_is_dev') !== '1' && typeof window.gtag === 'function') {
+              window.gtag('event', name, params || {});
+            }
+          } catch (e) {}
+        };
+        if (localStorage.getItem('md_is_dev') !== '1') {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function(){ window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', 'G-C7995T3E84');
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-C7995T3E84';
+          document.head.appendChild(s);
+        }
+      } catch (e) {
+        window.mdTrack = function() {};
+      }
+    })();
+  </script>
 </head>
 
 <body class="font-sans bg-white dark:bg-[#0b141a] text-slate-900 dark:text-slate-100 min-h-[100dvh] flex items-center justify-center sm:p-4 overflow-hidden select-none">
@@ -11045,8 +11097,10 @@
         (v.other_category || '').toLowerCase().includes(q)
       );
       if (hits.length > 0) {
+        if (typeof window.mdTrack === 'function') window.mdTrack('search_submit', { results_count: hits.length });
         return botReplyWithTyping(() => addBotBubble(`<b>${hits.length} विकल्प</b> • "${escapeHTML(raw)}"`, buildPaginatedVendorCards(hits, raw)), 170);
       }
+      if (typeof window.mdTrack === 'function') window.mdTrack('search_submit', { results_count: 0 });
       botReplyWithTyping(() => addBotBubble(`"${escapeHTML(raw)}" नहीं मिला — नीचे से चुनें:`, buildMainMenu()), 170);
     }
 
@@ -11060,7 +11114,7 @@
     function restartChat() { startConversation(); }
 
     function shareMeraCity() {
-      const msg = "अपने देवरिया का बड़ा काम का नंबर है — सेव करके रख लें, कभी भी काम आ सकता है 😊\n\nडॉक्टर/मेडिकल, लाइट-प्लंबर, मैकेनिक, दुकानें, नौकरी या शादी बायोडाटा — सब एक ही जगह, बिल्कुल फ्री\n\n📌 *Mera Deoria - मेरा देवरिया*\n📞 +91 90442 01881\n\n👇 1-क्लिक में सेव करें:\nhttps://meradeoria007.github.io/mera-deoria/chat.html";
+      const msg = "अपने देवरिया का बड़ा काम का नंबर है — सेव करके रख लें, कभी भी काम आ सकता है 😊\n\nडॉक्टर/मेडिकल, लाइट-प्लंबर, मैकेनिक, दुकानें, नौकरी या शादी बायोडाटा — सब एक ही जगह, बिल्कुल फ्री\n\n📌 *Mera Deoria - मेरा देवरिया*\n📞 +91 90442 01881\n\n👇 1-क्लिक में सेव करें:\nhttps://meradeoria007.github.io/mera-deoria/chat.html?v=90442";
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
@@ -11983,6 +12037,78 @@
       toggleOwnerModal(false);
       showToast('Chrome मेन्यू (⋮) में "Add to Home Screen" दबाकर फ़ुल-स्क्रीन इंस्टॉल करें 📲');
     }
+
+    // =========================================================================
+    // PRIVACY-SAFE GA4 EVENT HOOKS (NO NAMES, NO PHONES, NO RAW FORM TEXT)
+    // =========================================================================
+    (function wireGa4Hooks() {
+      const wrap = (fnName, onCall) => {
+        const orig = window[fnName];
+        if (typeof orig !== 'function') return;
+        window[fnName] = function() {
+          try { onCall.apply(this, arguments); } catch (e) {}
+          return orig.apply(this, arguments);
+        };
+      };
+
+      wrap('recordLeadClick', (v, actionType) => {
+        const cat = String((v && v.category) || 'other');
+        if (actionType === 'कॉल') window.mdTrack('call_click', { category: cat });
+        else if (actionType === 'WhatsApp') window.mdTrack('whatsapp_vendor_click', { category: cat });
+      });
+      wrap('openEmergencyHub', (expandBlood) => {
+        window.mdTrack('sos_open');
+        if (expandBlood) window.mdTrack('blood_open');
+      });
+      wrap('selectServiceCategory', (catId) => {
+        window.mdTrack('category_open', { category: String(catId || 'all') });
+      });
+      wrap('navigateToCategoryListings', (opts) => {
+        window.mdTrack('category_open', { category: String((opts && opts.category) || 'all') });
+      });
+      wrap('openCategoryDrawer', () => {
+        window.mdTrack('category_open', { category: 'drawer' });
+      });
+      wrap('openClassifieds', (filter) => {
+        window.mdTrack('classifieds_open', { tab: String(filter || 'all') });
+      });
+      wrap('selectArea', (areaChoice) => {
+        window.mdTrack('area_change', { area: String(areaChoice || 'ALL') });
+      });
+      wrap('openGrow', () => {
+        window.mdTrack('add_business_open');
+      });
+      wrap('shareMeraCity', () => {
+        window.mdTrack('share_click');
+      });
+      wrap('openCentralReportPanel', () => {
+        window.mdTrack('report_open');
+      });
+      wrap('openReportModal', () => {
+        window.mdTrack('report_open');
+      });
+      wrap('addStarRating', (_vendorRef, stars) => {
+        const sc = Math.min(5, Math.max(1, parseInt(stars, 10) || 5));
+        window.mdTrack('feedback_rate', { stars: sc });
+      });
+
+      document.addEventListener('change', (e) => {
+        if (e.target && e.target.id === 'emAreaSelect') {
+          window.mdTrack('area_change', { area: String(e.target.value || 'ALL') });
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const el = e.target && e.target.closest ? e.target.closest('a, button') : null;
+        if (!el) return;
+        if (el.tagName === 'A' && !el.classList.contains('lead-link') && /^tel:/i.test(el.getAttribute('href') || '')) {
+          window.mdTrack('call_click', { category: 'emergency' });
+        }
+        if (el.querySelector && el.querySelector('#bloodCardChev')) {
+          window.mdTrack('blood_open');
+        }
+      });
+    })();
 
     window.onload = function () {
       if (localStorage.getItem(STORAGE_KEYS.THEME) === 'dark') document.documentElement.classList.add('dark');

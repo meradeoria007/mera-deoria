@@ -6,14 +6,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="मेरा देवरिया" />
   <meta property="og:title" content="🩸 रक्तदान एवं ब्लड सहायता — मेरा देवरिया (+91 90442 01881)" />
-  <meta property="og:description" content="देवरिया में स्वैच्छिक रक्तदान, ब्लड अनुरोध व e-RaktKosh सहायता — पूरी तरह निःशुल्क।" />
+  <meta property="og:description" content="देवरिया में स्वैच्छिक रक्तदान, ब्लड अनुरोध व e-RaktKosh सहायता (+91 90442 01881) — पूरी तरह निःशुल्क।" />
   <meta property="og:url" content="https://meradeoria007.github.io/mera-deoria/blood.html" />
-  <meta property="og:image" content="https://meradeoria007.github.io/mera-deoria/og-card.png" />
+  <meta property="og:image" content="https://meradeoria007.github.io/mera-deoria/og-card-90442.png?v=20261220" />
+  <meta property="og:image:secure_url" content="https://meradeoria007.github.io/mera-deoria/og-card-90442.png?v=20261220" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="मेरा देवरिया ब्लड सहायता" />
+  <meta property="og:image:alt" content="मेरा देवरिया ब्लड सहायता (+91 90442 01881)" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://meradeoria007.github.io/mera-deoria/og-card-90442.png?v=20261220" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#117563" />
   <link rel="icon" type="image/png" href="logo-512.png" />
@@ -208,6 +210,52 @@
     }
     .loading { text-align: center; padding: 30px 10px; color: #117563; font-weight: 700; font-size: 13.5px; }
   </style>
+  <script>
+    (function() {
+      var devToastMsg = '';
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var devParam = sp.get('dev');
+        if (devParam === '1') {
+          localStorage.setItem('md_is_dev', '1');
+          devToastMsg = 'Dev mode ON: tracking paused';
+        } else if (devParam === '0') {
+          localStorage.removeItem('md_is_dev');
+          devToastMsg = 'Tracking resumed';
+        }
+        if (devToastMsg) {
+          document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+              var t = document.createElement('div');
+              t.textContent = devToastMsg;
+              t.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111827;color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;z-index:99999;box-shadow:0 8px 20px rgba(0,0,0,0.22);';
+              document.body.appendChild(t);
+              setTimeout(function() { if (t.parentNode) t.parentNode.removeChild(t); }, 2600);
+            }, 250);
+          });
+        }
+        window.mdTrack = function(name, params) {
+          try {
+            if (localStorage.getItem('md_is_dev') !== '1' && typeof window.gtag === 'function') {
+              window.gtag('event', name, params || {});
+            }
+          } catch (e) {}
+        };
+        if (localStorage.getItem('md_is_dev') !== '1') {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function(){ window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', 'G-C7995T3E84');
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-C7995T3E84';
+          document.head.appendChild(s);
+        }
+      } catch (e) {
+        window.mdTrack = function() {};
+      }
+    })();
+  </script>
 </head>
 <body>
   <main class="shell">
@@ -557,6 +605,16 @@
         renderState('ERROR', 'नेटवर्क त्रुटि — यह टिकट अभी लोड नहीं हो सका।');
       }
     }
+
+    // Privacy-safe GA4 event delegation (zero personal data)
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!a || typeof window.mdTrack !== 'function') return;
+      const href = a.getAttribute('href') || '';
+      if (href.includes('mode=donor') || a.classList.contains('act-donor')) window.mdTrack('donor_register_click');
+      else if (href.includes('mode=request') || a.classList.contains('act-req')) window.mdTrack('blood_request_click');
+      else if (/eraktkosh\.mohfw\.gov\.in/i.test(href)) window.mdTrack('eraktkosh_click');
+    });
 
     init();
   </script>
